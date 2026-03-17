@@ -1,0 +1,203 @@
+#include "screen.h"
+#include "utils.h"
+#include "gameplay.h"
+#include "choice.h"
+#include <iostream>
+#include <string_view>
+#include <string>
+#include <cstdlib>
+#include <vector>
+
+void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<std::string> player_equipment) {
+	bool ok = false;
+	do {
+		clean();
+
+		std::cout << "===========================\n"
+		<< "  Akt: " << chapter << " / 4\n"
+		<< "  Mora: " << player_mora << "\n"
+		<< "  Poziom postaci: " << player_lvl << "\n"
+		<< "  HP: " << player_hp << " / 100\n"
+		<< "===========================\n\n\n"
+		<< "  1. Walka\n"
+		<< "  2. Leczenie\n"
+		<< "  3. Ekwipunek\n"
+		<< "  4. Informacje\n"
+		<< "  0. Wyjscie\n";
+
+		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+
+	} while (!ok);
+}
+
+void loading_screen_s(int dot) {
+	std::cout << " L O A D I N G" << std::endl;
+	std::cout << "[ ";
+
+	for (int i = 1; i <= 11; ++i) {
+		std::cout << "." << std::flush;
+		wait_s(dot);
+	}
+
+	std::cout << " ]";
+}
+
+void loading_screen_ms(int dot) {
+	std::cout << " L O A D I N G" << std::endl;
+	std::cout << "[ ";
+
+	for (int i = 1; i <= 11; ++i) {
+		std::cout << "." << std::flush;
+		wait_ms(dot);
+	}
+
+	std::cout << " ]";
+}
+
+void welcome_screen(const std::vector<std::string> GAME_NAME) {
+	clean();
+	std::string space = " ";
+
+	for (char c : GAME_NAME[1]) {
+		std::cout << space << c << std::flush << std::endl;
+		space += " ";
+		wait_ms(350);
+	}
+
+	wait_s(3);
+
+	clean();
+}
+
+void start_history(std::string& player_nickname, const std::vector<std::string> GAME_NAME, const std::string STUDIO) {
+	clean();
+
+	std::string text1 = "Pewnego razu " + player_nickname + ", najlepszy wojownik krolestwa,\ndostal zadanie od dowodcy: zabic smoka zwanego Kribblerem,\nktory terroryzowal pobliskie wioski.\nZadanie bylo ekstremalnie niebezpieczne,\nale on nie zawahal sie ani przez chwile.";
+
+	std::string text2 = "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli, gdzies na poludnie od Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie.";
+
+	std::string text3 = "W trakcie wyprawy napotkal wiele niebezpieczenstw.\nBy pokonac przerazajacego Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany...";
+
+	std::string text4 = "Gra " + GAME_NAME[0] + " opiera sie na klasycznym systemie RPG.\nProducentem i wydawca jest studio " + STUDIO + "\nWszelkie prawa zastrzezone.";
+
+	std::string text5 = "Powodzenia, " + player_nickname + "!";
+
+	int load_time_1 = 65 + rand() % 21;
+
+	for (char c : text1) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	wait_s(2);
+
+	for (char c : text2) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	wait_s(2);
+
+	for (char c : text3) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	wait_s(1);
+
+	loading_screen_ms(load_time_1);
+
+	wait_s(3);
+
+	clean();
+
+	for (char c : text4) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	wait_s(4);
+
+	clean();
+
+	for (char c : text5) {
+		std::cout << c << std::flush;
+		wait_ms(65);
+	}
+
+	wait_s(1);
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	loading_screen_s(1);
+
+	wait_s(3);
+
+	clean();
+}
+
+void game_over_screen(std::string& player_nickname, const std::vector<std::string> GAME_NAME, const std::string STUDIO) {
+	clean();
+
+	std::string text1 = "Mimo ze " + player_nickname + " polegl podczas swojej\nbohaterskiej wedrowki, jego odwaga pozostanie w pamieci.\nKrolestwo oplakuje swojego najlepszego wojownika.";
+
+	std::string text2 = "Kribbler, smok z piekla rodem, odebral mu zycie w\nkrwawej potyczce kolo Torneg.\nAle legenda o dzielnym lowcy Ghuli nigdy nie zginie.";
+
+	std::string text3 = "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player_nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni.";
+
+	std::string text4 = "Dziekujemy za zagranie w " + GAME_NAME[0] + ".\nCale studio " + STUDIO + " docenia Twoja odwage i poswiecenie dla krolestwa!";
+
+	for (char c : text1) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	wait_s(2);
+
+	for (char c : text2) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	for (int i = 0; i <= 3; ++i) {
+		std::cout << "\n";
+	}
+
+	wait_s(2);
+
+	for (char c : text3) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	wait_s(5);
+
+	clean();
+
+	for (char c : text4) {
+		std::cout << c << std::flush;
+		wait_ms(50);
+	}
+
+	std::cout << std::endl;
+
+	exit(EXIT_SUCCESS);
+}

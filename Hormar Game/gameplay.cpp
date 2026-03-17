@@ -1,0 +1,140 @@
+#include "gameplay.h"
+#include "utils.h"
+#include "screen.h"
+#include <iostream>
+#include <vector>
+#include <string>
+#include <array>
+#include <string_view>
+
+void loot_system(std::vector<std::string>& player_equipment) {
+
+    bool all_slots_full = true;
+
+    for (auto& slot : player_equipment) {
+        if (slot.empty()) {
+            all_slots_full = false;
+            break;
+        }
+    }
+
+    const std::array<std::string, 5> LOOT_ITEMS = { "Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze" };
+
+    size_t loot_idx = rand() % random(1, LOOT_ITEMS.size());
+    for (auto& slot : player_equipment) {
+        if (slot.empty()) {
+            slot = LOOT_ITEMS[loot_idx];
+            return;
+        }
+    }
+
+}
+
+void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_hit_power, int& enemy_hit_power, unsigned int& chapter) {
+    if (player_exp >= 3500) {
+        player_lvl += 1;
+        player_hit_power += 5;
+        enemy_hit_power += 2;
+        player_exp = 0;
+    }
+
+    if (player_lvl == 5 || player_lvl == 10 || player_lvl == 15) {
+        chapter += 1;
+    } else if (player_lvl > 15) {
+        chapter = 4;
+    }
+}
+
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<std::string>& player_equipment) {
+    int enemy_hp = 100;
+    constexpr int player_min_hp = 0;
+    const char combat_button = 'X';
+
+    while (true) {
+        char player_choice;
+
+        std::cout << "Aktualnie zadac mozesz: " << player_hit_power << " pkt obrazen!" << std::endl;
+        std::cout << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt obrazen!" << std::endl;
+        std::cout << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl;
+
+        if (std::cin >> player_choice) {
+            if (player_choice == combat_button) {
+                std::cout << "Walka!" << std::endl;
+                clean();
+                break;
+            }
+        }
+        input_clean();
+        clean();
+    }
+
+    size_t tura = 1;
+
+    do {
+        std::cout << "TURA " << tura << "\n\n";
+
+        wait_s(1);
+
+        if (player_hp > player_min_hp && enemy_hp > 0) {
+            std::cout << "Gracz atakuje i zadaje przeciwnikowi " << player_hit_power << " pkt obrazen!" << std::endl;
+            enemy_hp -= player_hit_power;
+        }
+
+        wait_s(1);
+
+        if (enemy_hp > 0) {
+            std::cout << "Przeciwnikowi zostalo " << enemy_hp << " hp!" << std::endl;
+        }
+        else {
+            std::cout << "Przeciwnikowi zostalo 0 hp!" << std::endl;
+        }
+
+        wait_s(1);
+
+        if (enemy_hp > 0) {
+            std::cout << "\n";
+            std::cout << "Przeciwnik atakuje i zadaje graczowi " << enemy_hit_power << " pkt obrazen!" << std::endl;
+            player_hp -= enemy_hit_power;
+            if (player_hp < player_min_hp) player_hp = player_min_hp;
+        }
+
+        wait_s(1);
+
+        if (player_hp > player_min_hp) {
+            std::cout << "Graczowi zostalo " << player_hp << " hp!" << std::endl;
+        }
+        else {
+            std::cout << "Graczowi zostalo 0 hp!" << std::endl;
+        }
+
+        wait_s(2);
+        clean();
+        ++tura;
+
+    } while (player_hp > player_min_hp && enemy_hp > 0);
+
+    if (player_hp > enemy_hp) {
+        std::cout << "Zwyciezko z walki wyszedl Gracz!\n" << std::endl;
+        mora_random_add_system(500, 2000, player_mora);
+        std::cout << "\n";
+        exp_random_add_system(1000, 3000, player_exp);
+        loot_system(player_equipment);
+    }
+    else if (player_hp < enemy_hp) {
+        std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
+        game_over_screen(player_nickname, GAME_NAME, STUDIO);
+    }
+    else {
+        std::cout << "Walka zakonczyla sie remisem!\n" << std::endl;
+        mora_random_add_system(500, 1000, player_mora);
+        std::cout << "\n";
+        exp_random_add_system(250, 500, player_exp);
+    }
+
+    std::cout << "\n\n\nKliknij dowolny przycisk aby wyjsc" << std::endl;
+
+    std::cin.get();
+
+    input_clean();
+    clean();
+}

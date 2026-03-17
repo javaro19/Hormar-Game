@@ -1,0 +1,120 @@
+#include "choice.h"
+#include "utils.h"
+#include "gameplay.h"
+#include <iostream>
+#include <string>
+#include <string_view>
+#include <array>
+#include <vector>
+
+void player_nickname_choice(std::string& player_nickname, int& player_hit_power) {
+    bool player_account = false;
+    std::string nickname_helper;
+
+    constexpr std::array<std::string_view, 10> banned_nickname = {
+        "admin","developer","null",
+        "javar","javarek","javaro",
+        "system","console","homar","game"
+    };
+
+    size_t special_nick = 0;
+
+    do {
+        std::cout << "Podaj nazwe swojej postaci: ";
+
+        if (!(std::cin >> player_nickname)) {
+            input_clean();
+            std::cerr << "ERROR: Nie uda³o siê wczytac danych!\n";
+            wait_s(2);
+            clean();
+            continue;
+        }
+
+        if (player_nickname.empty()) {
+            std::cerr << "ERROR: Musisz podac nazwe postaci!\n";
+            wait_s(2);
+            clean();
+            continue;
+        }
+
+        if (player_nickname.length() < 3 || player_nickname.length() > 25) {
+            std::cerr << "ERROR: Nazwa musi mieæ 3-25 znaków!\n";
+            wait_s(2);
+            clean();
+            continue;
+        }
+
+        nickname_helper = player_nickname;
+        to_lower(nickname_helper);
+
+        bool banned = false;
+
+        for (auto& c : banned_nickname) {
+            if (nickname_helper == c) {
+                banned = true;
+                break;
+            }
+        }
+
+        if (banned) {
+            std::cerr << "ERROR: Nazwa znajduje sie na zakazanej liscie!\n";
+            wait_s(2);
+            clean();
+            continue;
+        }
+
+        if (nickname_helper == "javarowo") {
+            ++special_nick;
+
+            clean();
+
+            if (special_nick == 3) {
+                player_nickname = "JavarOwO";
+                player_account = true;
+                break;
+            }
+
+            continue;
+        }
+
+        if (nickname_helper == "dev") {
+            ++special_nick;
+
+            clean();
+
+            if (special_nick == 3) {
+                player_nickname = "dev";
+                player_hit_power = 987654321;
+                player_account = true;
+                break;
+            }
+
+            continue;
+        }
+
+        player_account = true;
+
+    } while (!player_account);
+}
+
+bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<std::string>& player_equipment) {
+
+    int choice;
+
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        return false;
+    }
+
+    switch (choice) {
+    case 1: 
+        clean();
+        combat_system(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+        return true;
+    }
+
+    return true;
+}
