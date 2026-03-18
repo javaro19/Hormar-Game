@@ -7,28 +7,18 @@
 #include <array>
 #include <string_view>
 
-void loot_system(std::vector<std::string>& player_equipment) {
+void loot_system(std::array<int, 6>& player_equipment) {
+    //std::vector<std::string> LOOT_ITEMS = {
+    //"Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze"
+    //};
 
-    bool all_slots_full = true;
-
-    for (auto& slot : player_equipment) {
-        if (slot.empty()) {
-            all_slots_full = false;
-            break;
-        }
+    for (auto& c : player_equipment) {
+        int loot_idx = random(1, 5);
+        c = loot_idx;
     }
-
-    const std::array<std::string, 5> LOOT_ITEMS = { "Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze" };
-
-    size_t loot_idx = rand() % random(1, LOOT_ITEMS.size());
-    for (auto& slot : player_equipment) {
-        if (slot.empty()) {
-            slot = LOOT_ITEMS[loot_idx];
-            return;
-        }
-    }
-
+    std::cout << "hejka";
 }
+
 
 void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_hit_power, int& enemy_hit_power, unsigned int& chapter) {
     if (player_exp >= 3500) {
@@ -45,7 +35,7 @@ void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_
     }
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<std::string>& player_equipment) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::array<int, 6>& player_equipment) {
     int enemy_hp = 100;
     constexpr int player_min_hp = 0;
     const char combat_button = 'X';
@@ -118,6 +108,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         mora_random_add_system(500, 2000, player_mora);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player_exp);
+        std::cout << "[DEBUG] Wchodzimy do loot_system\n";
         loot_system(player_equipment);
     }
     else if (player_hp < enemy_hp) {

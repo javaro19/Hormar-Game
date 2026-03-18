@@ -1,5 +1,4 @@
-#ifndef UTILS_H
-#define UTILS_H
+#pragma once
 #include <iostream>
 #include <limits>
 #include <chrono>
@@ -26,5 +25,3 @@ int licence_check_system(unsigned long long licence_key);
 void mora_random_add_system(unsigned int x, unsigned int y, unsigned int& player_mora);
 void exp_random_add_system(unsigned int x, unsigned int y, unsigned int& player_exp);
 void dev_opti();
-
-#endif
