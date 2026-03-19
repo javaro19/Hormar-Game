@@ -1,8 +1,8 @@
 # Homar Game
-**Project Name:** Homar Game
-**Genre:** Console RPG
-**Language:** C++
-**Developer:** Karol Kołodziej (JavarOwO)
+**Project Name:** Homar Game<br>
+**Genre:** Console RPG<br>
+**Language:** C++<br>
+**Developer:** Karol Kołodziej (JavarOwO)<br>
 
 ## About
 Early version of modern Homar Game based on classic RPG systems
