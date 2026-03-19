@@ -5,7 +5,7 @@
 **Developer:** Karol Kołodziej (JavarOwO)<br>
 
 ## About
-Early version of modern Homar Game based on classic RPG systems
+Early version of modern Homar Game based on classic RPG systems<br>
 **Actively in development**
 
 ## Tech
