@@ -3,7 +3,6 @@
 #include "gameplay.h"
 #include <iostream>
 #include <string>
-#include <string_view>
 #include <array>
 #include <vector>
 
@@ -11,10 +10,11 @@ void player_nickname_choice(std::string& player_nickname, int& player_hit_power)
     bool player_account = false;
     std::string nickname_helper;
 
-    constexpr std::array<std::string_view, 10> banned_nickname = {
+    const std::array<std::string, 12> banned_nickname = {
         "admin","developer","null",
         "javar","javarek","javaro",
-        "system","console","homar","game"
+        "system","console","homar",
+        "game","szifu","szifuu",
     };
 
     size_t special_nick = 0;
@@ -97,7 +97,7 @@ void player_nickname_choice(std::string& player_nickname, int& player_hit_power)
     } while (!player_account);
 }
 
-bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::array<int, 6>& player_equipment) {
+bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
 
     int choice;
 

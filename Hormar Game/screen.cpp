@@ -3,12 +3,11 @@
 #include "gameplay.h"
 #include "choice.h"
 #include <iostream>
-#include <string_view>
 #include <string>
 #include <cstdlib>
 #include <vector>
 
-void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::array<int, 6>& player_equipment) {
+void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
 	bool ok = false;
 	do {
 		clean();
@@ -74,7 +73,7 @@ void start_history(std::string& player_nickname, const std::vector<std::string> 
 
 	std::string text1 = "Pewnego razu " + player_nickname + ", najlepszy wojownik krolestwa,\ndostal zadanie od dowodcy: zabic smoka zwanego Kribblerem,\nktory terroryzowal pobliskie wioski.\nZadanie bylo ekstremalnie niebezpieczne,\nale on nie zawahal sie ani przez chwile.";
 
-	std::string text2 = "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli, gdzies na poludnie od Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie.";
+	std::string text2 = "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli,\ngdzies na poludnie od miasta zwanego Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie.";
 
 	std::string text3 = "W trakcie wyprawy napotkal wiele niebezpieczenstw.\nBy pokonac przerazajacego Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany...";
 
@@ -116,6 +115,12 @@ void start_history(std::string& player_nickname, const std::vector<std::string> 
 	}
 
 	wait_s(1);
+
+	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
+
+	std::cin.get();
+
+	input_clean();
 
 	loading_screen_ms(load_time_1);
 

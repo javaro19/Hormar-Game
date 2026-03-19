@@ -21,9 +21,14 @@ void clean() {
 	CONSOLE_SCREEN_BUFFER_INFO info;
 	if (GetConsoleScreenBufferInfo(h, &info)) {
 		DWORD charsWritten;
+		DWORD size = info.dwSize.X * info.dwSize.Y;
 		COORD pos = { 0,0 };
-		FillConsoleOutputCharacter(h, ' ', info.dwSize.X * info.dwSize.Y, pos, &charsWritten);
+		FillConsoleOutputCharacter(h, ' ', size, pos, &charsWritten);
+		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &charsWritten);
 		SetConsoleCursorPosition(h, pos);
+	}
+	else {
+		std::cout << "\033[2J\033[H";
 	}
 #else
 	std::cout << "\033[2J\033[H";
@@ -64,8 +69,7 @@ void windows_default() {
 }
 
 int random(int x, int y) {
-	std::random_device rd;
-	std::mt19937 gen(rd());
+	static std::mt19937 gen(std::random_device{}());
 	std::uniform_int_distribution<> disc(x, y);
 	return disc(gen);
 }
@@ -86,11 +90,8 @@ void uid(int& player_uid, const std::string& PLAYER_NICKNAME) {
 	if (PLAYER_NICKNAME == "JavarOwO") {
 		player_uid = 1902009;
 	}
-	else if (PLAYER_NICKNAME == "admin") {
-		player_uid = 1000000;
-	}
 	else {
-		player_uid = random(10000, 900000);
+		player_uid = random(10000, 999999);
 	}
 
 	uid_registry(player_uid, PLAYER_NICKNAME);

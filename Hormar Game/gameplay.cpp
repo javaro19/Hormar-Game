@@ -4,19 +4,22 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <array>
-#include <string_view>
 
-void loot_system(std::array<int, 6>& player_equipment) {
-    //std::vector<std::string> LOOT_ITEMS = {
-    //"Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze"
-    //};
+void loot_system(std::vector<int>& player_equipment) {
+    bool all_slots_full = true;
+    std::vector<size_t> empty_slots;
 
-    for (auto& c : player_equipment) {
-        int loot_idx = random(1, 5);
-        c = loot_idx;
+    for (size_t i = 0; i < player_equipment.size(); ++i) {
+        if (player_equipment[i] == 0) {
+            all_slots_full = false;
+            empty_slots.push_back(i);
+        }
     }
-    std::cout << "hejka";
+
+    if (!all_slots_full && !empty_slots.empty()) {
+        size_t random_empty_idx = empty_slots[random(0, empty_slots.size() - 1)];
+        player_equipment[random_empty_idx] = random(1, 6);
+    }
 }
 
 
@@ -35,9 +38,9 @@ void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_
     }
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::array<int, 6>& player_equipment) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
     int enemy_hp = 100;
-    constexpr int player_min_hp = 0;
+    const int player_min_hp = 0;
     const char combat_button = 'X';
 
     while (true) {
@@ -108,10 +111,9 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         mora_random_add_system(500, 2000, player_mora);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player_exp);
-        std::cout << "[DEBUG] Wchodzimy do loot_system\n";
+        std::cout << "\n\n[DEBUG] OPEN LOOT SYSTEM\n\n";
         loot_system(player_equipment);
-    }
-    else if (player_hp < enemy_hp) {
+    } else if (player_hp < enemy_hp) {
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
         game_over_screen(player_nickname, GAME_NAME, STUDIO);
     }
