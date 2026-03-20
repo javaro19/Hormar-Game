@@ -8,9 +8,8 @@
 #include "screen.h"
 #include "gameplay.h"
 
-// - NAPRAWA LOOTU
 // - UPORZĄDKOWANIE KODU
-// - OPTYMALIZACJA KODU
+// - ADD: LVL SYSTEM
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
@@ -23,7 +22,7 @@ int main() {
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
-	const double GAME_VERSION = 0.1;
+	const double GAME_VERSION = 0.2;
 	std::string player_nickname;
 	int player_uid;
 	unsigned int player_mora = 1000;
@@ -47,10 +46,6 @@ int main() {
 	start_history(player_nickname, GAME_NAME, STUDIO);
 
 	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
-
-	for (auto& c : player_equipment) {
-		std::cout << c << " ";
-	}
 
 	return 0;
 }

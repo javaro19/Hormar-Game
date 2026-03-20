@@ -38,7 +38,7 @@ void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_
     }
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
@@ -106,18 +106,17 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
 
     } while (player_hp > player_min_hp && enemy_hp > 0);
 
-    if (player_hp > enemy_hp) {
+    if (player_hp > enemy_hp) { // PLAYER WIN
         std::cout << "Zwyciezko z walki wyszedl Gracz!\n" << std::endl;
         mora_random_add_system(500, 2000, player_mora);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player_exp);
-        std::cout << "\n\n[DEBUG] OPEN LOOT SYSTEM\n\n";
         loot_system(player_equipment);
-    } else if (player_hp < enemy_hp) {
+    } else if (player_hp < enemy_hp) { // ENEMY WIN
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
         game_over_screen(player_nickname, GAME_NAME, STUDIO);
     }
-    else {
+    else { // DRAW
         std::cout << "Walka zakonczyla sie remisem!\n" << std::endl;
         mora_random_add_system(500, 1000, player_mora);
         std::cout << "\n";
@@ -130,4 +129,6 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
 
     input_clean();
     clean();
+
+    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
 }

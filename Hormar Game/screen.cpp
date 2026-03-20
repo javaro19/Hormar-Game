@@ -24,7 +24,7 @@ void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter,
 		<< "  4. Informacje\n"
 		<< "  0. Wyjscie\n";
 
-		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl);
 
 	} while (!ok);
 }
