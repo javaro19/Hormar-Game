@@ -1,6 +1,6 @@
-#include "gameplay.h"
-#include "utils.h"
-#include "screen.h"
+#include "gameplay.hpp"
+#include "utils.hpp"
+#include "screen.hpp"
 #include <iostream>
 #include <vector>
 #include <string>

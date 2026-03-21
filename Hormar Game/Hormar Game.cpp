@@ -3,10 +3,12 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "utils.h"
-#include "choice.h"
-#include "screen.h"
-#include "gameplay.h"
+#include "utils.hpp"
+#include "choice.hpp"
+#include "screen.hpp"
+#include "gameplay.hpp"
+
+// ADD - exitcodes.hpp
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
@@ -19,7 +21,7 @@ int main() {
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
-	const double GAME_VERSION = 0.2;
+	const double GAME_VERSION = 0.3;
 	std::string player_nickname;
 	int player_uid;
 	unsigned int player_mora = 1000;

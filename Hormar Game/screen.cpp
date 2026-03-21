@@ -1,7 +1,7 @@
-#include "screen.h"
-#include "utils.h"
-#include "gameplay.h"
-#include "choice.h"
+#include "screen.hpp"
+#include "utils.hpp"
+#include "gameplay.hpp"
+#include "choice.hpp"
 #include <iostream>
 #include <string>
 #include <cstdlib>

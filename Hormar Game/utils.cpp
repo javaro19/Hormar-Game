@@ -1,5 +1,5 @@
-#include "utils.h"
-#include "screen.h"
+#include "utils.hpp"
+#include "screen.hpp"
 #include <iostream>
 #include <limits>
 #include <chrono>

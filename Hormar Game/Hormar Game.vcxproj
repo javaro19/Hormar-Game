@@ -141,10 +141,10 @@
     <ClCompile Include="utils.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="choice.h" />
-    <ClInclude Include="gameplay.h" />
-    <ClInclude Include="screen.h" />
-    <ClInclude Include="utils.h" />
+    <ClInclude Include="choice.hpp" />
+    <ClInclude Include="gameplay.hpp" />
+    <ClInclude Include="screen.hpp" />
+    <ClInclude Include="utils.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="licence.dat">

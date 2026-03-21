@@ -1,6 +1,6 @@
-#include "choice.h"
-#include "utils.h"
-#include "gameplay.h"
+#include "choice.hpp"
+#include "utils.hpp"
+#include "gameplay.hpp"
 #include <iostream>
 #include <string>
 #include <array>
