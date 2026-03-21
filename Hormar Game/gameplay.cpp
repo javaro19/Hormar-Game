@@ -28,17 +28,15 @@ void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_
         player_lvl += 1;
         player_hit_power += 5;
         enemy_hit_power += 2;
-        player_exp = 0;
-    }
+        player_exp -= 3500;
 
-    if (player_lvl == 5 || player_lvl == 10 || player_lvl == 15) {
-        chapter += 1;
-    } else if (player_lvl > 15) {
-        chapter = 4;
+        if (player_lvl == 5) chapter = 2;
+        else if (player_lvl == 10) chapter = 3;
+        else if (player_lvl >= 15) chapter = 4;
     }
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, int player_uid) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
@@ -46,9 +44,9 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     while (true) {
         char player_choice;
 
-        std::cout << "Aktualnie zadac mozesz: " << player_hit_power << " pkt obrazen!" << std::endl;
-        std::cout << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt obrazen!" << std::endl;
-        std::cout << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl;
+        std::cout << "Aktualnie zadac mozesz: " << player_hit_power << " pkt obrazen!" << "\n"
+            << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt obrazen!" << "\n"
+            << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl;
 
         if (std::cin >> player_choice) {
             if (player_choice == combat_button) {
@@ -85,8 +83,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::cout << "\n";
-            std::cout << "Przeciwnik atakuje i zadaje graczowi " << enemy_hit_power << " pkt obrazen!" << std::endl;
+            std::cout << "\nPrzeciwnik atakuje i zadaje graczowi " << enemy_hit_power << " pkt obrazen!" << std::endl;
             player_hp -= enemy_hit_power;
             if (player_hp < player_min_hp) player_hp = player_min_hp;
         }
@@ -123,6 +120,8 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         exp_random_add_system(250, 500, player_exp);
     }
 
+    lvl_system(player_exp, player_lvl, player_hit_power, enemy_hit_power, chapter);
+
     std::cout << "\n\n\nKliknij dowolny przycisk aby wyjsc" << std::endl;
 
     std::cin.get();
@@ -130,5 +129,5 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     input_clean();
     clean();
 
-    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid);
 }

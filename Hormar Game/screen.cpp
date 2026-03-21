@@ -7,24 +7,24 @@
 #include <cstdlib>
 #include <vector>
 
-void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
+void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, int player_uid) {
 	bool ok = false;
 	do {
 		clean();
 
 		std::cout << "===========================\n"
-		<< "  Akt: " << chapter << " / 4\n"
-		<< "  Mora: " << player_mora << "\n"
-		<< "  Poziom postaci: " << player_lvl << "\n"
-		<< "  HP: " << player_hp << " / 100\n"
-		<< "===========================\n\n\n"
-		<< "  1. Walka\n"
-		<< "  2. Leczenie\n"
-		<< "  3. Ekwipunek\n"
-		<< "  4. Informacje\n"
-		<< "  0. Wyjscie\n";
+			<< "  Akt: " << chapter << " / 4\n"
+			<< "  Mora: " << player_mora << "\n"
+			<< "  Poziom postaci: " << player_lvl << "\n"
+			<< "  HP: " << player_hp << " / 100\n"
+			<< "===========================\n\n\n"
+			<< "  1. Walka\n"
+			<< "  2. Leczenie\n"
+			<< "  3. Ekwipunek\n"
+			<< "  4. Informacje\n"
+			<< "  0. Wyjscie\n";
 
-		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl);
+		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl, player_uid);
 
 	} while (!ok);
 }
@@ -121,6 +121,8 @@ void start_history(std::string& player_nickname, const std::vector<std::string> 
 	std::cin.get();
 
 	input_clean();
+
+	clean();
 
 	loading_screen_ms(load_time_1);
 

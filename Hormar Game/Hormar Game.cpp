@@ -8,9 +8,6 @@
 #include "screen.h"
 #include "gameplay.h"
 
-// - UPORZĄDKOWANIE KODU
-// - ADD: LVL SYSTEM
-
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
 }
@@ -45,7 +42,7 @@ int main() {
 
 	start_history(player_nickname, GAME_NAME, STUDIO);
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid);
 
 	return 0;
 }

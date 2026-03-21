@@ -97,7 +97,7 @@ void player_nickname_choice(std::string& player_nickname, int& player_hit_power)
     } while (!player_account);
 }
 
-bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl) {
+bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, int player_uid) {
 
     int choice;
 
@@ -112,8 +112,25 @@ bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_
     switch (choice) {
     case 1: 
         clean();
-        combat_system(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl);
+        combat_system(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl, player_uid);
         return true;
+    case 0:
+        clean();
+        exit(EXIT_SUCCESS);
+        return true;
+    case 19062009:
+        if (player_nickname == "dev") {
+            clean();
+            dev_info(player_uid, player_nickname, player_mora, player_hp, chapter, player_lvl, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment);
+            return true;
+        }
+        else {
+            clean();
+            return false;
+        }
+    default:
+        clean();
+        return false;
     }
 
     return true;

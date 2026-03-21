@@ -1,4 +1,5 @@
 #include "utils.h"
+#include "screen.h"
 #include <iostream>
 #include <limits>
 #include <chrono>
@@ -64,8 +65,6 @@ void windows_default() {
 	SetConsoleTitle(L"Homar Game");
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
-
-	srand(time(0));
 }
 
 int random(int x, int y) {
@@ -91,7 +90,7 @@ void uid(int& player_uid, const std::string& PLAYER_NICKNAME) {
 		player_uid = 1902009;
 	}
 	else {
-		player_uid = random(10000, 999999);
+		player_uid = random(100000, 999999);
 	}
 
 	uid_registry(player_uid, PLAYER_NICKNAME);
@@ -159,4 +158,24 @@ void dev_opti() {
 	else if (fps > 1000) std::cout << fps / 1000 << "K";
 	else std::cout << (int)fps;
 	std::cout << std::endl;
+}
+
+void dev_info(int player_uid, std::string player_nickname, unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment) {
+	std::cout << "\n\n\n ============================================= \n\n\n";
+
+	std::cout << "PL_UID : " << player_uid << "\n"
+		<< "PL_NickName : " << player_nickname << "\n"
+		<< "PL_Exp : " << player_exp << "\n"
+		<< "PL_Equipment : ";
+	for (auto& slot : player_equipment) {
+		std::cout << slot << " | ";
+	}
+
+	std::cout << "\n\n\n ============================================= \n\n\n";
+
+	std::cin.get();
+	input_clean();
+	clean();
+
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid);
 }
