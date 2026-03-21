@@ -2,12 +2,13 @@
 #include "utils.hpp"
 #include "gameplay.hpp"
 #include "choice.hpp"
+#include "exitcodes.hpp"
 #include <iostream>
 #include <string>
 #include <cstdlib>
 #include <vector>
 
-void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, int player_uid) {
+void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions) {
 	bool ok = false;
 	do {
 		clean();
@@ -21,10 +22,11 @@ void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter,
 			<< "  1. Walka\n"
 			<< "  2. Leczenie\n"
 			<< "  3. Ekwipunek\n"
-			<< "  4. Informacje\n"
+			<< "  4. Rynek\n"
+			<< "  5. Informacje\n"
 			<< "  0. Wyjscie\n";
 
-		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl, player_uid);
+		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl, player_uid, player_health_potions);
 
 	} while (!ok);
 }
@@ -206,5 +208,52 @@ void game_over_screen(std::string& player_nickname, const std::vector<std::strin
 
 	std::cout << std::endl;
 
-	exit(EXIT_SUCCESS);
+	exit(OK);
+}
+
+void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions) {
+	clean();
+
+	size_t sztylet_count = 0,
+		kusza_count = 0,
+		jad_potwora_count = 0,
+		kolczuga_count = 0,
+		ostrze_count = 0;
+
+	for (auto& slot : player_equipment) {
+		switch (slot) {
+		case 1:
+			sztylet_count += 1;
+			break;
+		case 2:
+			kusza_count += 1;
+			break;
+		case 3:
+			jad_potwora_count += 1;
+			break;
+		case 4:
+			kolczuga_count += 1;
+			break;
+		case 5:
+			ostrze_count += 1;
+			break;
+		}
+	}
+
+	std::cout << "===========================\n"
+		<< "        EKWIPUNEK     \n"
+		<< "===========================\n\n"
+		<< "  Mikstura zdrowia: x" << player_health_potions << "\n"
+		<< "  Sztylet: x" << sztylet_count << "\n"
+		<< "  Kusza: x" << kusza_count << "\n"
+		<< "  Jad Potwora: x" << jad_potwora_count << "\n"
+		<< "  Kolczuga: x" << kolczuga_count << "\n"
+		<< "  Ostrze: x" << ostrze_count << "\n"
+		<< "===========================\n\n"
+		<< "  1. Powrot\n";
+
+	std::cin.get();
+	input_clean();
+
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
 }

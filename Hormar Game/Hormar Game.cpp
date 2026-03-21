@@ -7,8 +7,10 @@
 #include "choice.hpp"
 #include "screen.hpp"
 #include "gameplay.hpp"
+#include "exitcodes.hpp"
 
-// ADD - exitcodes.hpp
+// ADD: HEALING SYSTEM
+// ADD: EQ SYSTEM
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
@@ -23,28 +25,29 @@ int main() {
 	const unsigned long long LICENCE_KEY = 816785631;
 	const double GAME_VERSION = 0.3;
 	std::string player_nickname;
-	int player_uid;
+	unsigned int player_uid;
 	unsigned int player_mora = 1000;
 	int player_hp = 100;
 	unsigned int player_exp = 100;
 	unsigned int player_lvl = 1;
-	int player_hit_power = 15;
-	int enemy_hit_power = 5 + random(1,10);
+	unsigned int player_health_potions = 1;
+	unsigned int player_hit_power = 15;
+	unsigned int enemy_hit_power = 5 + random(1,10);
 	unsigned int chapter = 1;
 	std::vector<int> player_equipment(6);
 
 	int result = licence_check_system(LICENCE_KEY);
-	if (result != 0) return result;
+	if (result != OK) return result;
 
-	welcome_screen(GAME_NAME);
+	//welcome_screen(GAME_NAME);
 
 	player_nickname_choice(player_nickname, player_hit_power);
 
 	uid(player_uid, player_nickname);
 
-	start_history(player_nickname, GAME_NAME, STUDIO);
+	//start_history(player_nickname, GAME_NAME, STUDIO);
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
 
-	return 0;
+	return OK;
 }

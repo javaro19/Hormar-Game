@@ -1,0 +1,12 @@
+#pragma once
+
+enum ExitCodes {
+	OK = 0,
+	CIN_FAIL = 1,
+	LICENCE_FAIL = 2,
+	INVALID_NICKNAME = 3,
+	GAME_INIT_FAIL = 4,
+	OPEN_FILE_FAIL = 5,
+	FILE_NOT_FOUND = 6,
+	LICENSE_FILE_CORRUPT = 7,
+};

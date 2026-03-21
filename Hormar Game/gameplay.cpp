@@ -1,6 +1,7 @@
 #include "gameplay.hpp"
 #include "utils.hpp"
 #include "screen.hpp"
+#include "exitcodes.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -8,6 +9,7 @@
 void loot_system(std::vector<int>& player_equipment) {
     bool all_slots_full = true;
     std::vector<size_t> empty_slots;
+    const std::vector<std::string> LOOT_ITEMS = { "Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze" };
 
     for (size_t i = 0; i < player_equipment.size(); ++i) {
         if (player_equipment[i] == 0) {
@@ -17,13 +19,32 @@ void loot_system(std::vector<int>& player_equipment) {
     }
 
     if (!all_slots_full && !empty_slots.empty()) {
-        size_t random_empty_idx = empty_slots[random(0, empty_slots.size() - 1)];
-        player_equipment[random_empty_idx] = random(1, 6);
+        size_t random_empty_id = empty_slots[random(0, empty_slots.size() - 1)];
+        size_t loot_id = random(1, 5);
+        player_equipment[random_empty_id] = loot_id;
+
+        switch (loot_id) {
+        case 1:
+            std::cout << "+ " << LOOT_ITEMS[0] << " x1" << std::endl;
+            break;
+        case 2:
+            std::cout << "+ " << LOOT_ITEMS[1] << " x1" << std::endl;
+            break;
+        case 3:
+            std::cout << "+ " << LOOT_ITEMS[2] << " x1" << std::endl;
+            break;
+        case 4:
+            std::cout << "+ " << LOOT_ITEMS[3] << " x1" << std::endl;
+            break;
+        case 5:
+            std::cout << "+ " << LOOT_ITEMS[4] << " x1" << std::endl;
+            break;
+        }
     }
 }
 
 
-void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_hit_power, int& enemy_hit_power, unsigned int& chapter) {
+void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& chapter) {
     if (player_exp >= 3500) {
         player_lvl += 1;
         player_hit_power += 5;
@@ -36,7 +57,27 @@ void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, int& player_
     }
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, int& player_hit_power, int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, int player_uid) {
+void mora_random_add_system(unsigned int x, unsigned int y, unsigned int& player_mora) {
+    int add_mora = 0;
+
+    add_mora = random(x, y);
+
+    std::cout << "+ " << add_mora << " MORA" << std::endl;
+
+    player_mora += add_mora;
+}
+
+void exp_random_add_system(unsigned int x, unsigned int y, unsigned int& player_exp) {
+    int add_exp = 0;
+
+    add_exp = random(x, y);
+
+    std::cout << "+ " << add_exp << " EXP" << std::endl;
+
+    player_exp += add_exp;
+}
+
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
@@ -108,6 +149,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         mora_random_add_system(500, 2000, player_mora);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player_exp);
+        std::cout << "\n";
         loot_system(player_equipment);
     } else if (player_hp < enemy_hp) { // ENEMY WIN
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
@@ -129,5 +171,5 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     input_clean();
     clean();
 
-    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid);
+    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
 }
