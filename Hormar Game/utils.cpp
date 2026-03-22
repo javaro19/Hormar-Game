@@ -141,7 +141,7 @@ void dev_opti() {
 	std::cout << std::endl;
 }
 
-void dev_info(unsigned int player_uid, std::string player_nickname, unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_health_potions) {
+void dev_info(unsigned int player_uid, std::string player_nickname, unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
 	std::cout << "\n\n\n ============================================= \n\n\n";
 
 	std::cout << "   PL_UID : " << player_uid << "\n"
@@ -164,5 +164,5 @@ void dev_info(unsigned int player_uid, std::string player_nickname, unsigned int
 	input_clean();
 	clean();
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
 }

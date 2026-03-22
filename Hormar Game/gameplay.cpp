@@ -77,7 +77,7 @@ void exp_random_add_system(unsigned int x, unsigned int y, unsigned int& player_
     player_exp += add_exp;
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
@@ -95,6 +95,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         if (std::cin >> player_choice) {
             if (player_choice == combat_button) {
                 std::cout << "Walka!" << std::endl;
+                ++player_matches;
                 clean();
                 break;
             }
@@ -154,6 +155,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         exp_random_add_system(1000, 3000, player_exp);
         std::cout << "\n";
         loot_system(player_equipment);
+        ++player_wins;
     } else if (player_hp < enemy_hp) { // ENEMY WIN
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
@@ -167,6 +169,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         mora_random_add_system(500, 1000, player_mora);
         std::cout << "\n";
         exp_random_add_system(250, 500, player_exp);
+        ++player_draws;
     }
 
     lvl_system(player_exp, player_lvl, player_hit_power, enemy_hit_power, chapter);
@@ -178,5 +181,5 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     input_clean();
     clean();
 
-    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
+    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
 }
