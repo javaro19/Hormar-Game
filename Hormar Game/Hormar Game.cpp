@@ -34,6 +34,11 @@ int main() {
 	unsigned int player_hit_power = 15;
 	unsigned int enemy_hit_power = 5 + random(1,10);
 	unsigned int chapter = 1;
+	unsigned int player_matches = 0;
+	unsigned int player_wins = 0;
+	unsigned int player_draws = 0;
+	unsigned int player_mora_spent = 0;
+	unsigned int player_heal = 0;
 	std::vector<int> player_equipment(6);
 
 	int result = licence_check_system(LICENCE_KEY);
