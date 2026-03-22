@@ -81,12 +81,15 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
+    const std::vector<std::string> enemies = { "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Oz", "Szkielet", "Szerp" };
+    size_t enemy_id = random(0, 9);
 
     while (true) {
         char player_choice;
 
-        std::cout << "Aktualnie zadac mozesz: " << player_hit_power << " pkt obrazen!" << "\n"
-            << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt obrazen!" << "\n"
+        std::cout << "Aktualny przeciwnik: " << enemies[enemy_id] << "\n"
+            << "Aktualnie zadac mozesz: " << player_hit_power << " pkt. obrazen!" << "\n"
+            << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!" << "\n\n\n"
             << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl;
 
         if (std::cin >> player_choice) {
@@ -145,7 +148,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     } while (player_hp > player_min_hp && enemy_hp > 0);
 
     if (player_hp > enemy_hp) { // PLAYER WIN
-        std::cout << "Zwyciezko z walki wyszedl Gracz!\n" << std::endl;
+        std::cout << "Zwyciezko z walki wyszedl Gracz!\n\n\n" << std::endl;
         mora_random_add_system(500, 2000, player_mora);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player_exp);
@@ -153,10 +156,14 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         loot_system(player_equipment);
     } else if (player_hp < enemy_hp) { // ENEMY WIN
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cin.get();
+        input_clean();
+        clean();
         game_over_screen(player_nickname, GAME_NAME, STUDIO);
     }
     else { // DRAW
-        std::cout << "Walka zakonczyla sie remisem!\n" << std::endl;
+        std::cout << "Walka zakonczyla sie remisem!\n\n\n" << std::endl;
         mora_random_add_system(500, 1000, player_mora);
         std::cout << "\n";
         exp_random_add_system(250, 500, player_exp);
@@ -164,7 +171,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
 
     lvl_system(player_exp, player_lvl, player_hit_power, enemy_hit_power, chapter);
 
-    std::cout << "\n\n\nKliknij dowolny przycisk aby wyjsc" << std::endl;
+    std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
     std::cin.get();
 

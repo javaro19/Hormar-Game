@@ -25,7 +25,7 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
 
         if (!(std::cin >> player_nickname)) {
             input_clean();
-            std::cerr << "ERROR: Nie uda³o siê wczytac danych!\n";
+            std::cerr << "ERROR: Nie udalo siê wczytac danych!\n";
             wait_s(2);
             clean();
             continue;

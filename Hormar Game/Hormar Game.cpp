@@ -10,7 +10,7 @@
 #include "exitcodes.hpp"
 
 // ADD: HEALING SYSTEM
-// ADD: EQ SYSTEM
+// ADD: ACCOUNT STATS
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
@@ -39,13 +39,13 @@ int main() {
 	int result = licence_check_system(LICENCE_KEY);
 	if (result != OK) return result;
 
-	//welcome_screen(GAME_NAME);
+	welcome_screen(GAME_NAME);
 
 	player_nickname_choice(player_nickname, player_hit_power);
 
 	uid(player_uid, player_nickname);
 
-	//start_history(player_nickname, GAME_NAME, STUDIO);
+	start_history(player_nickname, GAME_NAME, STUDIO);
 
 	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
 

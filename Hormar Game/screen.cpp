@@ -77,7 +77,7 @@ void start_history(std::string& player_nickname, const std::vector<std::string> 
 
 	std::string text2 = "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli,\ngdzies na poludnie od miasta zwanego Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie.";
 
-	std::string text3 = "W trakcie wyprawy napotkal wiele niebezpieczenstw.\nBy pokonac przerazajacego Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany...";
+	std::string text3 = "W trakcie wyprawy napotkal on jednak wiele niebezpieczenstw.\nBy pokonac Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany...";
 
 	std::string text4 = "Gra " + GAME_NAME[0] + " opiera sie na klasycznym systemie RPG.\nProducentem i wydawca jest studio " + STUDIO + "\nWszelkie prawa zastrzezone.";
 
@@ -164,7 +164,7 @@ void game_over_screen(std::string& player_nickname, const std::vector<std::strin
 
 	std::string text1 = "Mimo ze " + player_nickname + " polegl podczas swojej\nbohaterskiej wedrowki, jego odwaga pozostanie w pamieci.\nKrolestwo oplakuje swojego najlepszego wojownika.";
 
-	std::string text2 = "Kribbler, smok z piekla rodem, odebral mu zycie w\nkrwawej potyczce kolo Torneg.\nAle legenda o dzielnym lowcy Ghuli nigdy nie zginie.";
+	std::string text2 = "Kribbler, smok z piekla rodem, odebral mu zycie.\nAle legenda o dzielnym lowcy potworow nigdy nie zginie.";
 
 	std::string text3 = "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player_nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni.";
 
@@ -197,7 +197,11 @@ void game_over_screen(std::string& player_nickname, const std::vector<std::strin
 		wait_ms(50);
 	}
 
-	wait_s(5);
+	wait_s(1);
+
+	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
+
+	std::cin.get();
 
 	clean();
 
@@ -214,11 +218,7 @@ void game_over_screen(std::string& player_nickname, const std::vector<std::strin
 void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions) {
 	clean();
 
-	size_t sztylet_count = 0,
-		kusza_count = 0,
-		jad_potwora_count = 0,
-		kolczuga_count = 0,
-		ostrze_count = 0;
+	size_t sztylet_count = 0, kusza_count = 0, jad_potwora_count = 0, kolczuga_count = 0, ostrze_count = 0;
 
 	for (auto& slot : player_equipment) {
 		switch (slot) {
@@ -249,8 +249,8 @@ void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter,
 		<< "  Jad Potwora: x" << jad_potwora_count << "\n"
 		<< "  Kolczuga: x" << kolczuga_count << "\n"
 		<< "  Ostrze: x" << ostrze_count << "\n"
-		<< "===========================\n\n"
-		<< "  1. Powrot\n";
+		<< "===========================\n\n\n\n"
+		<< "Kliknij dowolny przycisk aby wrocic\n";
 
 	std::cin.get();
 	input_clean();
