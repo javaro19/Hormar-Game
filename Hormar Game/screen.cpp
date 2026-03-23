@@ -8,25 +8,31 @@
 #include <cstdlib>
 #include <vector>
 
-void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions) {
+void game_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
 	bool ok = false;
+	std::string header_game_name = GAME_NAME[0];
+	to_upper(header_game_name);
+
 	do {
 		clean();
 
 		std::cout << "===========================\n"
+			<< "         " << header_game_name << "\n"
+			<< "===========================\n\n"
+			<< "  Postac: " << player_nickname << "\n"
 			<< "  Akt: " << chapter << " / 4\n"
 			<< "  Mora: " << player_mora << "\n"
 			<< "  Poziom postaci: " << player_lvl << "\n"
-			<< "  HP: " << player_hp << " / 100\n"
+			<< "  HP: " << player_hp << " / 100\n\n"
 			<< "===========================\n\n\n"
 			<< "  1. Walka\n"
-			<< "  2. Leczenie\n"
+			<< "  2. Apteczka\n"
 			<< "  3. Ekwipunek\n"
-			<< "  4. Rynek\n"
-			<< "  5. Informacje\n"
+			<< "  4. Bazar\n"
+			<< "  5. Statystyki\n"
 			<< "  0. Wyjscie\n";
 
-		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, chapter, player_lvl, player_uid, player_health_potions);
+		ok = menu_choice(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, chapter, player_lvl, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
 
 	} while (!ok);
 }
@@ -215,7 +221,7 @@ void game_over_screen(std::string& player_nickname, const std::vector<std::strin
 	exit(OK);
 }
 
-void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions) {
+void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
 	clean();
 
 	size_t sztylet_count = 0, kusza_count = 0, jad_potwora_count = 0, kolczuga_count = 0, ostrze_count = 0;
@@ -248,12 +254,57 @@ void equipment(unsigned int& player_mora, int& player_hp, unsigned int& chapter,
 		<< "  Kusza: x" << kusza_count << "\n"
 		<< "  Jad Potwora: x" << jad_potwora_count << "\n"
 		<< "  Kolczuga: x" << kolczuga_count << "\n"
-		<< "  Ostrze: x" << ostrze_count << "\n"
+		<< "  Ostrze: x" << ostrze_count << "\n\n"
 		<< "===========================\n\n\n\n"
 		<< "Kliknij dowolny przycisk aby wrocic\n";
 
 	std::cin.get();
 	input_clean();
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+}
+
+void stats(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
+
+	std::cout << "=====================================\n"
+		<< "         STATYSTYKI     \n"
+		<< "=====================================\n\n"
+		<< "  Nick: " << player_nickname << "\n"
+		<< "  Akt: " << chapter << "\n"
+		<< "  Mora: " << player_mora << "\n"
+		<< "  Poziom postaci: " << player_lvl << "\n"
+		<< "  Punkty doswiadczenia: " << player_exp << "\n"
+		<< "  HP: " << player_hp << " / 100\n"
+		<< "  Moc uderzenia: " << player_hit_power << "\n"
+		<< "  Rozegrane walki: " << player_matches << "\n"
+		<< "  Wygrane walki: " << player_wins << "\n"
+		<< "  Zremisowane walki: " << player_draws << "\n"
+		<< "  Uzyte mikstury leczace: " << player_heal << "\n\n"
+		<< "=====================================\n\n\n\n"
+		<< "Kliknij dowolny przycisk aby wrocic\n";
+
+	std::cin.get();
+	input_clean();
+
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+}
+
+void healing_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
+	bool ok = false;
+
+	do {
+		clean();
+
+		std::cout << "===========================\n"
+			<< "        APTECZKA     \n"
+			<< "===========================\n\n"
+			<< "  HP: " << player_hp << " / 100\n"
+			<< "  Mikstura zdrowia: x" << player_health_potions << "\n\n"
+			<< "===========================\n\n\n"
+			<< "  1. Uzyj mikstury\n"
+			<< "  2. Powrot\n";
+
+		ok = healing_choice(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+
+	} while (!ok);
 }
