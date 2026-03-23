@@ -9,13 +9,12 @@
 #include "gameplay.hpp"
 #include "exitcodes.hpp"
 
-// ADD: HEALING SYSTEM
-// ADD: ACCOUNT STATS
+// ADD: BAZAR SYSTEM
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
 }
-
+ 
 int main() {
 	windows_default();
 
@@ -32,7 +31,7 @@ int main() {
 	unsigned int player_lvl = 1;
 	unsigned int player_health_potions = 1;
 	unsigned int player_hit_power = 15;
-	unsigned int enemy_hit_power = 5 + random(1,10);
+	unsigned int enemy_hit_power_base = 5;
 	unsigned int chapter = 1;
 	unsigned int player_matches = 0;
 	unsigned int player_wins = 0;
@@ -49,9 +48,9 @@ int main() {
 
 	uid(player_uid, player_nickname);
 
-	//start_history(player_nickname, GAME_NAME, STUDIO);
+	start_history(player_nickname, GAME_NAME, STUDIO);
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
 
 	return OK;
 }

@@ -44,11 +44,11 @@ void loot_system(std::vector<int>& player_equipment) {
 }
 
 
-void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& chapter) {
+void lvl_system(unsigned int& player_exp, unsigned int& player_lvl, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& chapter) {
     if (player_exp >= 3500) {
         player_lvl += 1;
         player_hit_power += 5;
-        enemy_hit_power += 2;
+        enemy_hit_power_base += 2;
         player_exp -= 3500;
 
         if (player_lvl == 5) chapter = 2;
@@ -77,26 +77,35 @@ void exp_random_add_system(unsigned int x, unsigned int y, unsigned int& player_
     player_exp += add_exp;
 }
 
-void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
+void combat_system(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
+    const char escape_button = 'E';
     const std::vector<std::string> enemies = { "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Oz", "Szkielet", "Szerp" };
     size_t enemy_id = random(0, 9);
+    unsigned int enemy_hit_power = enemy_hit_power_base + random(1, 10);
 
     while (true) {
         char player_choice;
 
-        std::cout << "Aktualny przeciwnik: " << enemies[enemy_id] << "\n"
+        std::cout << "Przeciwnik: " << enemies[enemy_id] << "\n"
             << "Aktualnie zadac mozesz: " << player_hit_power << " pkt. obrazen!" << "\n"
             << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!" << "\n\n\n"
-            << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl;
+            << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl
+            << "Kliknij [ " << "E" << " ] aby uciec z pola walki" << std::endl;
 
         if (std::cin >> player_choice) {
             if (player_choice == combat_button) {
                 std::cout << "Walka!" << std::endl;
                 ++player_matches;
                 clean();
+                break;
+            }
+            else if (player_choice == escape_button) {
+                std::cout << "Ucieczka!" << std::endl;
+                clean();
+                game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
                 break;
             }
         }
@@ -172,7 +181,7 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
         ++player_draws;
     }
 
-    lvl_system(player_exp, player_lvl, player_hit_power, enemy_hit_power, chapter);
+    lvl_system(player_exp, player_lvl, player_hit_power, enemy_hit_power_base, chapter);
 
     std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
@@ -181,5 +190,22 @@ void combat_system(int& player_hp, unsigned int& player_mora, std::string& playe
     input_clean();
     clean();
 
-    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+    game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+}
+
+void healing_system(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal) {
+    if (player_hp != 100) {
+        if (player_health_potions > 0) {
+            player_health_potions -= 1;
+            player_hp = 100;
+            ++player_heal;
+        }
+        else {
+            clean();
+            std::cerr << "ERROR: Nie posiadasz leczacych mikstur!" << std::endl;
+            wait_s(2);
+        }
+    }
+
+    healing_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
 }
