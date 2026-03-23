@@ -23,7 +23,7 @@ int main() {
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
-	const double GAME_VERSION = 0.3;
+	const double GAME_VERSION = 0.4;
 	std::string player_nickname;
 	unsigned int player_uid;
 	unsigned int player_mora = 1000;
