@@ -22,7 +22,7 @@ int main() {
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
-	const double GAME_VERSION = 0.4;
+	const double GAME_VERSION = 0.5;
 	std::string player_nickname;
 	unsigned int player_uid;
 	unsigned int player_mora = 1000;
@@ -36,6 +36,7 @@ int main() {
 	unsigned int player_matches = 0;
 	unsigned int player_wins = 0;
 	unsigned int player_draws = 0;
+	unsigned int player_escape = 0;
 	unsigned int player_heal = 0;
 	std::vector<int> player_equipment(6);
 
@@ -48,9 +49,9 @@ int main() {
 
 	uid(player_uid, player_nickname);
 
-	start_history(player_nickname, GAME_NAME, STUDIO);
+	//start_history(player_nickname, GAME_NAME, STUDIO);
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal);
+	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
 
 	return OK;
 }
