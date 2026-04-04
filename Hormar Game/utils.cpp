@@ -63,7 +63,7 @@ void to_upper(std::string& s) {
 }
 
 void windows_default() {
-	SetConsoleTitle(L"Homar Game");
+	SetConsoleTitle(L"Hormar Game");
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
 }
@@ -118,7 +118,7 @@ int licence_check_system(unsigned long long licence_key) {
 	}
 	else {
 		std::cerr << "ERROR: Niepoprawny klucz licencji!" << std::endl;
-		std::cerr << "\nZakup pelna wersje gry na stronie HomarRPG.pl" << std::endl;
+		std::cerr << "\nZakup pelna wersje gry na stronie HormarRPG.pl" << std::endl;
 		return LICENCE_FAIL;
 	}
 

@@ -136,7 +136,7 @@
   <ItemGroup>
     <ClCompile Include="choice.cpp" />
     <ClCompile Include="gameplay.cpp" />
-    <ClCompile Include="Hormar Game.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="screen.cpp" />
     <ClCompile Include="utils.cpp" />
   </ItemGroup>

@@ -18,7 +18,7 @@ static void signature() {
 int main() {
 	windows_default();
 
-	const std::vector<std::string> GAME_NAME = { "Homar Game", "Homar - Game" };
+	const std::vector<std::string> GAME_NAME = { "Hormar Game", "Hormar - Game" };
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
