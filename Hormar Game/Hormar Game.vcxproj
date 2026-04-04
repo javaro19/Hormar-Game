@@ -146,7 +146,7 @@
     <ClInclude Include="choice.hpp" />
     <ClInclude Include="exitcodes.hpp" />
     <ClInclude Include="gameplay.hpp" />
-    <ClInclude Include="player.hpp" />
+    <ClInclude Include="objects.hpp" />
     <ClInclude Include="screen.hpp" />
     <ClInclude Include="utils.hpp" />
   </ItemGroup>

@@ -1,6 +1,7 @@
 #include "utils.hpp"
 #include "screen.hpp"
 #include "exitcodes.hpp"
+#include "objects.hpp"
 #include <iostream>
 #include <limits>
 #include <chrono>
@@ -74,30 +75,30 @@ int random(int x, int y) {
 	return disc(gen);
 }
 
-void uid_registry(unsigned int& player_uid, const std::string& PLAYER_NICKNAME) {
+void uid_registry(Player& player) {
 	std::ofstream file("registry.dat", std::ios::app);
 	if (!file.is_open()) {
 		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!" << std::endl;
 		exit(OPEN_FILE_FAIL);
 	}
 
-	file << PLAYER_NICKNAME << " : " << player_uid << std::endl;
+	file << player.nickname << " : " << player.uid << std::endl;
 
 	file.close();
 }
 
-void uid(unsigned int& player_uid, const std::string& PLAYER_NICKNAME) {
-	if (PLAYER_NICKNAME == "JavarOwO") {
-		player_uid = 1902009;
+void uid(Player& player) {
+	if (player.nickname == "JavarOwO") {
+		player.uid = 1902009;
 	}
 	else {
-		player_uid = random(100000, 999999);
+		player.uid = random(100000, 999999);
 	}
 
-	uid_registry(player_uid, PLAYER_NICKNAME);
+	uid_registry(player);
 }
 
-int licence_check_system(unsigned long long licence_key) {
+int licence_check_system(Game& game) {
 	std::ifstream file("licence.dat");
 	if (!file.is_open()) {
 		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego klucz licencji!" << std::endl;
@@ -113,7 +114,7 @@ int licence_check_system(unsigned long long licence_key) {
 
 	file.close();
 
-	if (licence_key_from_file == licence_key) {
+	if (licence_key_from_file == game.LICENCE_KEY) {
 		return OK;
 	}
 	else {
@@ -141,25 +142,25 @@ void dev_opti() {
 	std::cout << std::endl;
 }
 
-void dev_info(unsigned int player_uid, std::string player_nickname, unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
+void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 	std::cout << "\n\n\n ============================================= \n\n\n";
 
-	std::cout << "   PL_UID : " << player_uid << "\n"
-		<< "   PL_NickName : " << player_nickname << "\n"
-		<< "   PL_Lvl : " << player_lvl << "\n"
-		<< "   PL_Exp : " << player_exp << "\n"
-		<< "   PL_Mora : " << player_mora << "\n"
-		<< "   PL_Hp : " << player_hp << "\n"
-		<< "   PL_Health_Potions : " << player_health_potions << "\n"
-		<< "   PL_Hit_Power : " << player_hit_power << "\n"
-		<< "   PL_Matches : " << player_matches << "\n"
-		<< "   PL_Wins : " << player_wins << "\n"
-		<< "   PL_Draws : " << player_draws << "\n"
-		<< "   PL_Escape : " << player_escape << "\n"
-		<< "   PL_Health : " << player_heal << "\n"
-		<< "   Game_Chapter : " << chapter << "\n"
+	std::cout << "   PL_UID : " << player.uid << "\n"
+		<< "   PL_NickName : " << player.nickname << "\n"
+		<< "   PL_Lvl : " << player.lvl << "\n"
+		<< "   PL_Exp : " << player.exp << "\n"
+		<< "   PL_Mora : " << player.mora << "\n"
+		<< "   PL_Hp : " << player.hp << "\n"
+		<< "   PL_Health_Potions : " << player.health_potions << "\n"
+		<< "   PL_Hit_Power : " << player.hit_power << "\n"
+		<< "   PL_Matches : " << player.matches << "\n"
+		<< "   PL_Wins : " << player.wins << "\n"
+		<< "   PL_Draws : " << player.draws << "\n"
+		<< "   PL_Escape : " << player.escape << "\n"
+		<< "   PL_Health : " << player.heal << "\n"
+		<< "   Game_Chapter : " << game.chapter << "\n"
 		<< "   PL_Equipment : ";
-	for (auto& slot : player_equipment) {
+	for (auto& slot : player.equipment) {
 		std::cout << slot << " | ";
 	}
 
@@ -169,5 +170,5 @@ void dev_info(unsigned int player_uid, std::string player_nickname, unsigned int
 	input_clean();
 	clean();
 
-	game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+	game_menu(player, game, enemy, bprice);
 }

@@ -1,13 +1,15 @@
 #include "choice.hpp"
 #include "utils.hpp"
 #include "gameplay.hpp"
+#include "bazar.hpp"
 #include "exitcodes.hpp"
+#include "objects.hpp"
 #include <iostream>
 #include <string>
 #include <array>
 #include <vector>
 
-void player_nickname_choice(std::string& player_nickname, unsigned int& player_hit_power) {
+void player_nickname_choice(Player& player) {
     bool player_account = false;
     std::string nickname_helper;
 
@@ -23,7 +25,7 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
     do {
         std::cout << "Podaj nazwe swojej postaci: ";
 
-        if (!(std::cin >> player_nickname)) {
+        if (!(std::cin >> player.nickname)) {
             input_clean();
             std::cerr << "ERROR: Nie udalo siê wczytac danych!\n";
             wait_s(2);
@@ -31,21 +33,21 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
             continue;
         }
 
-        if (player_nickname.empty()) {
+        if (player.nickname.empty()) {
             std::cerr << "ERROR: Musisz podac nazwe postaci!\n";
             wait_s(2);
             clean();
             continue;
         }
 
-        if (player_nickname.length() < 3 || player_nickname.length() > 25) {
+        if (player.nickname.length() < 3 || player.nickname.length() > 25) {
             std::cerr << "ERROR: Nazwa musi mieæ 3-25 znaków!\n";
             wait_s(2);
             clean();
             continue;
         }
 
-        nickname_helper = player_nickname;
+        nickname_helper = player.nickname;
         to_lower(nickname_helper);
 
         bool banned = false;
@@ -70,7 +72,7 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
             clean();
 
             if (special_nick == 3) {
-                player_nickname = "JavarOwO";
+                player.nickname = "JavarOwO";
                 player_account = true;
                 break;
             }
@@ -84,8 +86,8 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
             clean();
 
             if (special_nick == 3) {
-                player_nickname = "dev";
-                player_hit_power = 987654321;
+                player.nickname = "dev";
+                player.hit_power = 987654321;
                 player_account = true;
                 break;
             }
@@ -98,7 +100,7 @@ void player_nickname_choice(std::string& player_nickname, unsigned int& player_h
     } while (!player_account);
 }
 
-bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int chapter, unsigned int player_lvl, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
+bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -112,34 +114,34 @@ bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_
     switch (choice) {
     case 1: 
         clean();
-        combat_system(player_hp, player_mora, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, chapter, player_lvl, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        combat_system(player, game, enemy, bprice);
         return true;
     case 2:
         clean();
-        healing_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        healing_menu(player, game, enemy, bprice);
         return true;
     case 3:
         clean();
-        equipment(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        equipment(player, game, enemy, bprice);
         return true;
     case 4:
         clean();
-        bazar_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_menu(player, game, enemy, bprice);
         return true;
     case 5:
         clean();
-        stats(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        stats(player, game, enemy, bprice);
         return true;
     case 0:
         clean();
-        std::cout << "Dziekujemy za gre w " + GAME_NAME[0] << "!\n"
+        std::cout << "Dziekujemy za gre w " + game.NAME[0] << "!\n"
             << "Mamy nadzieje ze jeszcze do nas wrocisz :3" << std::endl;
         exit(OK);
         return true;
     case 19062009:
-        if (player_nickname == "dev") {
+        if (player.nickname == "dev") {
             clean();
-            dev_info(player_uid, player_nickname, player_mora, player_hp, chapter, player_lvl, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+            dev_info(player, game, enemy, bprice);
             return true;
         }
         else {
@@ -154,7 +156,7 @@ bool menu_choice(int& player_hp, unsigned int& player_mora, std::string& player_
     return true;
 }
 
-bool healing_choice(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
+bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -168,11 +170,11 @@ bool healing_choice(unsigned int& player_mora, int& player_hp, unsigned int& cha
     switch (choice) {
     case 1:
         clean();
-        healing_system(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        healing_system(player, game, enemy, bprice);
         return true;
     case 2:
         clean();
-        game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        game_menu(player, game, enemy, bprice);
         return true;
     default:
         clean();
@@ -182,7 +184,7 @@ bool healing_choice(unsigned int& player_mora, int& player_hp, unsigned int& cha
     return true;
 }
 
-bool bazar_choice(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
+bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -196,7 +198,7 @@ bool bazar_choice(unsigned int& player_mora, int& player_hp, unsigned int& chapt
     switch (choice) {
     case 1:
         clean();
-        bazar_smith(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_smith(player, game, enemy, bprice);
         return true;
     case 2:
         clean();
@@ -216,7 +218,7 @@ bool bazar_choice(unsigned int& player_mora, int& player_hp, unsigned int& chapt
         return true;
     case 0:
         clean();
-        game_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        game_menu(player, game, enemy, bprice);
         return true;
     default:
         clean();

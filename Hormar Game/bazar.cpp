@@ -1,8 +1,8 @@
 #include "bazar.hpp"
+#include "objects.hpp"
 #include <iostream>
 
-void bazar_smith(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
-    const int OSTRZE_PRICE = 145, SZTYLET_PRICE = 145;
+void bazar_smith(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 	bool ok = false;
 
 	do {
@@ -16,11 +16,11 @@ void bazar_smith(unsigned int& player_mora, int& player_hp, unsigned int& chapte
 			<< "  2. Sztylet\n"
 			<< "  0. Powrot\n";
 
-		ok = bazar_smith_choice(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+		ok = bazar_smith_choice(player, game, enemy, bprice);
 	} while (!ok);
 }
 
-bool bazar_smith_choice(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
+bool bazar_smith_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -34,10 +34,11 @@ bool bazar_smith_choice(unsigned int& player_mora, int& player_hp, unsigned int&
     switch (choice) {
     case 1:
         clean();
-
+        bazar_smith_ostrze(player, game, enemy, bprice);
+        return true;
     case 0:
         clean();
-        bazar_menu(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_menu(player, game, enemy, bprice);
         return true;
     default:
         clean();
@@ -47,10 +48,10 @@ bool bazar_smith_choice(unsigned int& player_mora, int& player_hp, unsigned int&
     return true;
 }
 
-void bazar_smith_ostrze(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape, const int OSTRZE_PRICE) {
+void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     size_t sztylet_count = 0, ostrze_count = 0;
 
-    for (auto& slot : player_equipment) {
+    for (auto& slot : player.equipment) {
         switch (slot) {
         case 1:
             sztylet_count += 1;
@@ -68,24 +69,24 @@ void bazar_smith_ostrze(unsigned int& player_mora, int& player_hp, unsigned int&
         << "          BAZAR       \n"
         << "       Kowal Borko       \n"
         << "===========================\n"
-        << "   Ostrze x1 = " << OSTRZE_PRICE << " MORA\n"
+        << "   Ostrze x1 = " << bprice.OSTRZE << " MORA\n"
         << "   Posiadasz Ostrze: x" << ostrze_count << "\n"
         << "===========================\n\n\n"
-        << " Borko: Dam ci " << OSTRZE_PRICE << " za sztuke. Ile ich dla mnie masz? : ";
+        << " Borko: Dam ci " << bprice.OSTRZE << " za sztuke. Ile ich dla mnie masz? : ";
 
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
         std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
         wait_s(2);
-        bazar_smith(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_smith(player, game, enemy, bprice);
     }
 
     if (choice > 0 && ostrze_count >= choice) {
         clean();
         size_t removed_count = 0;
 
-        for (auto& slot : player_equipment) {
+        for (auto& slot : player.equipment) {
             if (removed_count == choice) break;
 
             if (slot == 5) {
@@ -94,8 +95,8 @@ void bazar_smith_ostrze(unsigned int& player_mora, int& player_hp, unsigned int&
             }
         }
 
-        unsigned int profit = choice * OSTRZE_PRICE;
-        player_mora += profit;
+        unsigned int profit = choice * bprice.OSTRZE;
+        player.mora += profit;
 
         std::cout << "- Ostrze x" << choice << std::endl;
         std::cout << "\n";
@@ -104,16 +105,16 @@ void bazar_smith_ostrze(unsigned int& player_mora, int& player_hp, unsigned int&
         input_clean();
         std::cin.get();
         clean();
-        bazar_smith(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_smith(player, game, enemy, bprice);
     }
     else if (choice == 0) {
         clean();
-        bazar_smith(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_smith(player, game, enemy, bprice);
     }
     else {
         clean();
-        std::cout << " Borko: Chesz sprzedac cos, czego nie masz? Nie ze mna te numery!" << std::endl;
+        std::cout << " Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!" << std::endl;
         wait_s(3);
-        bazar_smith(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
+        bazar_smith_ostrze(player, game, enemy, bprice);
     }
 }

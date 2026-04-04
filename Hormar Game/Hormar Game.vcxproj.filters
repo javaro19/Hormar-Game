@@ -53,7 +53,7 @@
     <ClInclude Include="bazar.hpp">
       <Filter>Pliki nagłówkowe</Filter>
     </ClInclude>
-    <ClInclude Include="player.hpp">
+    <ClInclude Include="objects.hpp">
       <Filter>Pliki nagłówkowe</Filter>
     </ClInclude>
   </ItemGroup>
