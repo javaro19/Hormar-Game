@@ -330,21 +330,3 @@ void bazar_menu(unsigned int& player_mora, int& player_hp, unsigned int& chapter
 
 	} while (!ok);
 }
-
-void bazar_smith(unsigned int& player_mora, int& player_hp, unsigned int& chapter, unsigned int& player_lvl, std::string& player_nickname, const std::vector<std::string>& GAME_NAME, const std::string& STUDIO, unsigned int& player_hit_power, unsigned int& enemy_hit_power_base, unsigned int& player_exp, std::vector<int>& player_equipment, unsigned int player_uid, unsigned int player_health_potions, unsigned int& player_matches, unsigned int& player_wins, unsigned int& player_draws, unsigned int& player_heal, unsigned int& player_escape) {
-	bool ok = false;
-
-	do {
-		clean();
-
-		std::cout << "===========================\n"
-			<< "          BAZAR       \n"
-			<< "       Kowal Borko       \n"
-			<< "===========================\n\n\n"
-			<< "  1. Ostrze\n"
-			<< "  2. Sztylet\n"
-			<< "  0. Powrot\n";
-
-		ok = bazar_smith_choice(player_mora, player_hp, chapter, player_lvl, player_nickname, GAME_NAME, STUDIO, player_hit_power, enemy_hit_power_base, player_exp, player_equipment, player_uid, player_health_potions, player_matches, player_wins, player_draws, player_heal, player_escape);
-	} while (!ok);
-}

@@ -8,6 +8,7 @@
 #include "screen.hpp"
 #include "gameplay.hpp"
 #include "exitcodes.hpp"
+#include "player.hpp"
 
 // ADD: BAZAR SYSTEM
 

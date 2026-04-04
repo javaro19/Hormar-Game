@@ -134,6 +134,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bazar.cpp" />
     <ClCompile Include="choice.cpp" />
     <ClCompile Include="gameplay.cpp" />
     <ClCompile Include="main.cpp" />
@@ -141,9 +142,11 @@
     <ClCompile Include="utils.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="bazar.hpp" />
     <ClInclude Include="choice.hpp" />
     <ClInclude Include="exitcodes.hpp" />
     <ClInclude Include="gameplay.hpp" />
+    <ClInclude Include="player.hpp" />
     <ClInclude Include="screen.hpp" />
     <ClInclude Include="utils.hpp" />
   </ItemGroup>

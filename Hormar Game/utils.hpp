@@ -1,5 +1,4 @@
 #pragma once
-#include "utils.hpp"
 #include "screen.hpp"
 #include "exitcodes.hpp"
 #include <iostream>
