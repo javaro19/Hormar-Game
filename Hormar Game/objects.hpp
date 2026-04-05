@@ -1,6 +1,8 @@
 #pragma once
 #include <vector>
 #include <string>
+#include <string_view>
+#include <array>
 
 struct Player {
 	std::string nickname;
@@ -22,7 +24,7 @@ struct Player {
 };
 
 struct Game {
-	const std::vector<std::string> NAME = { "Hormar Game", "Hormar - Game" };
+	const std::array<std::string, 2> NAME = { "Hormar Game", "Hormar - Game" };
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
@@ -32,9 +34,20 @@ struct Game {
 
 struct Enemy {
 	unsigned int hit_power_base = 5;
+	const std::array<std::string_view, 10> ENEMIES_LIST = { "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Oz", "Szkielet", "Szerp" };
+	const std::array<std::string_view, 5> HEROES_LIST = { "Lunar Ecalim", "Prime Domine", "Javar", "Yuki Myska", "Eder" };
 };
 
 struct BazarPrice {
 	const int OSTRZE = 145;
 	const int SZTYLET = 170;
+};
+
+enum itemID {
+	EMPTY_ID = 0,
+	SZTYLET_ID = 1,
+	KUSZA_ID = 2,
+	JAD_POTWORA_ID = 3,
+	KOLCZUGA_ID = 4,
+	OSTRZE_ID = 5,
 };

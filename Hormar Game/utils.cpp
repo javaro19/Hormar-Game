@@ -2,6 +2,7 @@
 #include "screen.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
 #include <iostream>
 #include <limits>
 #include <chrono>
@@ -12,8 +13,9 @@
 #include <ctime>
 #include <fstream>
 #include <random>
+
 #ifdef _WIN32
-#include <windows.h>
+#	include <windows.h>
 #undef max
 #endif
 

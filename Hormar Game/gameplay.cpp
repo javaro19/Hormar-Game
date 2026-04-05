@@ -3,6 +3,7 @@
 #include "screen.hpp"
 #include "objects.hpp"
 #include "exitcodes.hpp"
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -36,7 +37,7 @@ void loot_system(Player& player) {
             break;
         case 4:
             std::cout << "+ " << LOOT_ITEMS[3] << " x1" << std::endl;
-            break;
+            break; 
         case 5:
             std::cout << "+ " << LOOT_ITEMS[4] << " x1" << std::endl;
             break;
@@ -83,14 +84,13 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice)
     const int player_min_hp = 0;
     const char combat_button = 'X';
     const char escape_button = 'E';
-    const std::vector<std::string> enemies = { "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Oz", "Szkielet", "Szerp" };
     size_t enemy_id = random(0, 9);
     unsigned int enemy_hit_power = enemy.hit_power_base + random(1, 10);
 
     while (true) {
         char player_choice;
 
-        std::cout << "Przeciwnik: " << enemies[enemy_id] << "\n"
+        std::cout << "Przeciwnik: " << enemy.ENEMIES_LIST[enemy_id] << "\n"
             << "Aktualnie zadac mozesz: " << player.hit_power << " pkt. obrazen!" << "\n"
             << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!" << "\n\n\n"
             << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl

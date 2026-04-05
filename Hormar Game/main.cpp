@@ -1,8 +1,5 @@
 ﻿// Przedmiot ostateczny: Pazur Kribblera
 
-#include <iostream>
-#include <vector>
-#include <string>
 #include "utils.hpp"
 #include "choice.hpp"
 #include "screen.hpp"
@@ -10,7 +7,9 @@
 #include "exitcodes.hpp"
 #include "objects.hpp"
 
-// ADD: BAZAR SYSTEM
+#include <iostream>
+#include <vector>
+#include <string>
 
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
@@ -33,7 +32,7 @@ int main() {
 
 	uid(player);
 
-	//start_history(player_nickname, GAME_NAME, STUDIO);
+	start_history(player, game);
 
 	game_menu(player, game, enemy, bprice);
 

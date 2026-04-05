@@ -1,8 +1,10 @@
 #pragma once
+
 #include "utils.hpp"
 #include "screen.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
 #include <iostream>
 #include <vector>
 #include <string>

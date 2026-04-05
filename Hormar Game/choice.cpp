@@ -4,6 +4,7 @@
 #include "bazar.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
 #include <iostream>
 #include <string>
 #include <array>

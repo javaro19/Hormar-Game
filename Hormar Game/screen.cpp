@@ -4,6 +4,7 @@
 #include "choice.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
 #include <iostream>
 #include <string>
 #include <cstdlib>
@@ -229,20 +230,20 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 
 	for (auto& slot : player.equipment) {
 		switch (slot) {
-		case 1:
-			sztylet_count += 1;
+		case SZTYLET_ID:
+			sztylet_count++;
 			break;
-		case 2:
-			kusza_count += 1;
+		case KUSZA_ID:
+			kusza_count++;
 			break;
-		case 3:
-			jad_potwora_count += 1;
+		case JAD_POTWORA_ID:
+			jad_potwora_count++;
 			break;
-		case 4:
-			kolczuga_count += 1;
+		case KOLCZUGA_ID:
+			kolczuga_count++;
 			break;
-		case 5:
-			ostrze_count += 1;
+		case OSTRZE_ID:
+			ostrze_count++;
 			break;
 		}
 	}

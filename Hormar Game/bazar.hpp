@@ -1,12 +1,15 @@
 #pragma once
+
 #include "screen.hpp"
 #include "utils.hpp"
 #include "gameplay.hpp"
 #include "choice.hpp"
 #include "objects.hpp"
 #include "exitcodes.hpp"
+
 #include <iostream>
 
 void bazar_smith(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice);
 bool bazar_smith_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice);
 void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice);
+void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice);

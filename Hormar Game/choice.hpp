@@ -1,9 +1,11 @@
 #pragma once
+
 #include "utils.hpp"
 #include "gameplay.hpp"
 #include "bazar.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
 #include <iostream>
 #include <string>
 #include <array>
