@@ -277,6 +277,7 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 		<< "  Punkty doswiadczenia: " << player.exp << "\n"
 		<< "  HP: " << player.hp << " / 100\n"
 		<< "  Moc uderzenia: " << player.hit_power << "\n"
+		<< "  Wskaznik mocy: " << player.power_score << "\n"
 		<< "  Rozegrane walki: " << player.matches << "\n"
 		<< "  Wygrane walki: " << player.wins << "\n"
 		<< "  Zremisowane walki: " << player.draws << "\n"
