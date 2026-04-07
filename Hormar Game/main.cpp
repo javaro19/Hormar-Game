@@ -32,7 +32,7 @@ int main() {
 
 	uid(player);
 
-	start_history(player, game);
+	//start_history(player, game);
 
 	game_menu(player, game, enemy, bprice);
 

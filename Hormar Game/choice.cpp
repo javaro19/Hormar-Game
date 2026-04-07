@@ -101,7 +101,7 @@ void player_nickname_choice(Player& player) {
     } while (!player_account);
 }
 
-bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -157,7 +157,7 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
     return true;
 }
 
-bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -185,7 +185,7 @@ bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice
     return true;
 }
 
-bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice;
 
     if (!(std::cin >> choice)) {
@@ -203,7 +203,7 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) 
         return true;
     case 2:
         clean();
-        // MAG
+        bazar_wizard(player, game, enemy, bprice);
         return true;
     case 3:
         clean();

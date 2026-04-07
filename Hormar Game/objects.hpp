@@ -1,4 +1,5 @@
 #pragma once
+
 #include <vector>
 #include <string>
 #include <string_view>
@@ -19,6 +20,7 @@ struct Player {
 	unsigned int draws = 0;
 	unsigned int escape = 0;
 	unsigned int heal = 0;
+	int reputation = 100;
 	double power_score = (double)hit_power * hit_power / (max_hp + 50);
 	std::vector<int> equipment = { 0,0,0,0,0,0 };
 };
@@ -39,8 +41,12 @@ struct Enemy {
 };
 
 struct BazarPrice {
-	const int OSTRZE = 145;
-	const int SZTYLET = 170;
+	const int SZTYLET = 260;
+	const int KUSZA = 713;
+	const int JAD_POTWORA = 415;
+	const int KOLCZUGA = 432;
+	const int OSTRZE = 245;
+	const int HEAL_POTION = 450;
 };
 
 enum itemID {

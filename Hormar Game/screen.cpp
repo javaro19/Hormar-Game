@@ -10,7 +10,7 @@
 #include <cstdlib>
 #include <vector>
 
-void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	bool ok = false;
 	std::string header_game_name = game.NAME[0];
 	to_upper(header_game_name);
@@ -223,7 +223,7 @@ void game_over_screen(Player& player, Game& game) {
 	exit(OK);
 }
 
-void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	clean();
 
 	size_t sztylet_count = 0, kusza_count = 0, jad_potwora_count = 0, kolczuga_count = 0, ostrze_count = 0;
@@ -266,7 +266,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 	game_menu(player, game, enemy, bprice);
 }
 
-void stats(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
 	std::cout << "=====================================\n"
 		<< "         STATYSTYKI     \n"
@@ -293,7 +293,7 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 	game_menu(player, game, enemy, bprice);
 }
 
-void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	bool ok = false;
 
 	do {
@@ -313,7 +313,7 @@ void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) 
 	} while (!ok);
 }
 
-void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	bool ok = false;
 
 	do {
@@ -325,7 +325,7 @@ void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
 			<< "  1. Kowal Borko\n"
 			<< "  2. Mag Lahib\n"
 			<< "  3. Tropicielka Zireael\n"
-			<< "  4. Sprzedawca Mietek\n"
+			<< "  4. Lichwiarz Mietek\n"
 			<< "  5. Alchemik Ronin\n"
 			<< "  0. Powrot\n";
 

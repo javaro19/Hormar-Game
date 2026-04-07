@@ -51,6 +51,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
         player.lvl += 1;
         player.hit_power += 5;
         enemy.hit_power_base += 2;
+        player.mora += 1500;
         player.exp -= 3500;
 
         if (player.lvl == 5) game.chapter = 2;
@@ -79,7 +80,7 @@ void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
     player.exp += add_exp;
 }
 
-void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
     const char combat_button = 'X';
@@ -195,7 +196,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice)
     game_menu(player, game, enemy, bprice);
 }
 
-void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     if (player.hp != 100) {
         if (player.health_potions > 0) {
             player.health_potions -= 1;

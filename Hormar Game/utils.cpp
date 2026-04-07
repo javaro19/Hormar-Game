@@ -144,7 +144,7 @@ void dev_opti() {
 	std::cout << std::endl;
 }
 
-void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice& bprice) {
+void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	std::cout << "\n\n\n ============================================= \n\n\n";
 
 	std::cout << "   PL_UID : " << player.uid << "\n"
