@@ -1,5 +1,9 @@
-#include "bazar.hpp"
+#include "screen.hpp"
+#include "utils.hpp"
+#include "gameplay.hpp"
+#include "choice.hpp"
 #include "objects.hpp"
+#include "exitcodes.hpp"
 
 #include <iostream>
 
@@ -288,4 +292,8 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         wait_s(3);
         bazar_wizard_venom(player, game, enemy, bprice);
     }
+}
+
+void hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+
 }

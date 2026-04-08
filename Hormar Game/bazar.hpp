@@ -17,3 +17,5 @@ void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
 void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+
+void hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);

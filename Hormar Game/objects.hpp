@@ -14,6 +14,7 @@ struct Player {
 	unsigned int exp = 100;
 	unsigned int lvl = 1;
 	unsigned int health_potions = 1;
+	unsigned int lottery_tickets = 0;
 	unsigned int hit_power = 15;
 	unsigned int matches = 0;
 	unsigned int wins = 0;
@@ -47,6 +48,7 @@ struct BazarPrice {
 	const int KOLCZUGA = 432;
 	const int OSTRZE = 245;
 	const int HEAL_POTION = 450;
+	const int LOTTERY_TICKET = 250;
 };
 
 enum itemID {

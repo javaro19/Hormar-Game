@@ -35,6 +35,7 @@ void player_nickname_choice(Player& player) {
         }
 
         if (player.nickname.empty()) {
+            input_clean();
             std::cerr << "ERROR: Musisz podac nazwe postaci!\n";
             wait_s(2);
             clean();
@@ -42,6 +43,7 @@ void player_nickname_choice(Player& player) {
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
+            input_clean();
             std::cerr << "ERROR: Nazwa musi mieæ 3-25 znaków!\n";
             wait_s(2);
             clean();
@@ -211,7 +213,7 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return true;
     case 4:
         clean();
-        // SPRZEDAWCA
+        // KANCIARZ
         return true;
     case 5:
         clean();

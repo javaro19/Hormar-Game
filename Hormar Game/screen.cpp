@@ -252,6 +252,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		<< "        EKWIPUNEK     \n"
 		<< "===========================\n\n"
 		<< "  Mikstura zdrowia: x" << player.health_potions << "\n"
+		<< "  Los na loterie: x" << player.lottery_tickets << "\n"
 		<< "  Sztylet: x" << sztylet_count << "\n"
 		<< "  Kusza: x" << kusza_count << "\n"
 		<< "  Jad Potwora: x" << jad_potwora_count << "\n"
@@ -325,7 +326,7 @@ void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			<< "  1. Kowal Borko\n"
 			<< "  2. Mag Lahib\n"
 			<< "  3. Tropicielka Zireael\n"
-			<< "  4. Lichwiarz Mietek\n"
+			<< "  4. Kanciarz Mietek\n"
 			<< "  5. Alchemik Ronin\n"
 			<< "  0. Powrot\n";
 

@@ -3,6 +3,7 @@
 #include "screen.hpp"
 #include "objects.hpp"
 #include "exitcodes.hpp"
+#include "bazar.hpp"
 
 #include <iostream>
 #include <vector>
@@ -44,7 +45,6 @@ void loot_system(Player& player) {
         }
     }
 }
-
 
 void lvl_system(Player& player, Game& game, Enemy& enemy) {
     if (player.exp >= 3500) {
@@ -216,4 +216,73 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     }
 
     healing_menu(player, game, enemy, bprice);
+}
+
+void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    unsigned int choice;
+    unsigned int win_number;
+    const unsigned int WIN_REWAND = 1500;
+    std::cout << " Mietek: Jaka liczbe od 1 do 10 obstawiasz? : ";
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        lottery_system(player, game, enemy, bprice);
+    }
+
+    if (choice < 1 || choice > 10) {
+        input_clean();
+        clean();
+        std::cerr << " Mietek: Obstaw liczbe od 1 do 10! Chyba wyraznie mowie.\n";
+        wait_s(2);
+        lottery_system(player, game, enemy, bprice);
+    }
+
+    clean();
+
+    --player.lottery_tickets;
+
+    std::cout << "- Los na loterie x1";
+
+    wait_s(2);
+
+    clean();
+
+    win_number = random(1, 10);
+
+    if (choice == win_number) {
+        std::cout << "\n Obstawiona liczba: " << choice << "\n"
+            << " Wylosowana liczba: " << win_number << "\n";
+        std::cout << " Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram ja!" << std::endl;
+
+        player.mora += WIN_REWAND;
+
+        std::cout << "\n\n+ " << WIN_REWAND << " MORA" << std::endl;
+
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+
+        std::cin.get();
+
+        input_clean();
+        clean();
+
+        hustler(player, game, enemy, bprice);
+    }
+    else {
+        std::cout << "\n Obstawiona liczba: " << choice << "\n"
+            << " Wylosowana liczba: " << win_number << "\n";
+        std::cout << " Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!" << std::endl;
+
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+
+        std::cin.get();
+
+        input_clean();
+        clean();
+
+        hustler(player, game, enemy, bprice);
+    }
+
+    hustler(player, game, enemy, bprice);
 }

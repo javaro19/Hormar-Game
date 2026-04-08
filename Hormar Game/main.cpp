@@ -11,6 +11,31 @@
 #include <vector>
 #include <string>
 
+/* HORMAR GAME - BAZAR INFO
+
+Kowal{
+   SELL : OSTRZE
+   SELL : SZTYLET
+}
+
+Mag{
+   SELL : JAD_POTWORA
+}
+
+Tropicielka{
+   SELL : KOLCZUGA
+   SELL : KUSZA
+}
+
+Kanciarz{
+   BUY : LOS_NA_LOTERIE
+}
+
+Alchemik{
+   BUY : MIKSTURA_LECZENIA
+} 
+*/
+
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
 }

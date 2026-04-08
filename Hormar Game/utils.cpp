@@ -154,6 +154,7 @@ void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		<< "   PL_Mora : " << player.mora << "\n"
 		<< "   PL_Hp : " << player.hp << "\n"
 		<< "   PL_Health_Potions : " << player.health_potions << "\n"
+		<< "   PL_Lottery_Tickets : " << player.lottery_tickets << "\n"
 		<< "   PL_Hit_Power : " << player.hit_power << "\n"
 		<< "   PL_Power_Score : " << player.power_score << "\n"
 		<< "   PL_Matches : " << player.matches << "\n"
