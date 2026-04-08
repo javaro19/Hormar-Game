@@ -8,6 +8,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <array>
 
 void loot_system(Player& player) {
     bool all_slots_full = true;
@@ -83,8 +84,8 @@ void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
 void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int enemy_hp = 100;
     const int player_min_hp = 0;
-    const char combat_button = 'X';
-    const char escape_button = 'E';
+    const std::array<char, 2> COMBAT_BUTTON = { 'X', 'x' };
+    const std::array<char, 2> ESCAPE_BUTTON = { 'E', 'e' };
     size_t enemy_id = random(0, 9);
     unsigned int enemy_hit_power = enemy.hit_power_base + random(1, 10);
 
@@ -94,17 +95,17 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         std::cout << "Przeciwnik: " << enemy.ENEMIES_LIST[enemy_id] << "\n"
             << "Aktualnie zadac mozesz: " << player.hit_power << " pkt. obrazen!" << "\n"
             << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!" << "\n\n\n"
-            << "Kliknij [ " << combat_button << " ] aby rozpoczac walke" << std::endl
-            << "Kliknij [ " << "E" << " ] aby uciec z pola walki" << std::endl;
+            << "Kliknij [ " << COMBAT_BUTTON[0] << " ] aby rozpoczac walke" << std::endl
+            << "Kliknij [ " << ESCAPE_BUTTON[0] << " ] aby uciec z pola walki" << std::endl;
 
         if (std::cin >> player_choice) {
-            if (player_choice == combat_button) {
+            if (player_choice == COMBAT_BUTTON[0] || player_choice == COMBAT_BUTTON[1]) {
                 std::cout << "Walka!" << std::endl;
                 ++player.matches;
                 clean();
                 break;
             }
-            else if (player_choice == escape_button) {
+            else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
                 std::cout << "Ucieczka!" << std::endl;
                 ++player.escape;
                 clean();
@@ -220,8 +221,11 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 
 void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     unsigned int choice;
-    unsigned int win_number;
+    unsigned int win_number = random(1, 10);
     const unsigned int WIN_REWAND = 1500;
+
+    clean();
+
     std::cout << " Mietek: Jaka liczbe od 1 do 10 obstawiasz? : ";
     if (!(std::cin >> choice)) {
         input_clean();
@@ -243,22 +247,26 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 
     --player.lottery_tickets;
 
-    std::cout << "- Los na loterie x1";
+    std::cout << "\n- Los na loterie x1";
 
     wait_s(2);
 
     clean();
 
-    win_number = random(1, 10);
+    std::cout << "\n Obstawiona liczba: " << choice << "\n\n";
+
+    wait_s(3);
+
+    std::cout << " Wylosowana liczba: " << win_number << "\n\n\n";
+
+    wait_s(1);
 
     if (choice == win_number) {
-        std::cout << "\n Obstawiona liczba: " << choice << "\n"
-            << " Wylosowana liczba: " << win_number << "\n";
-        std::cout << " Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram ja!" << std::endl;
+        std::cout << " Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!" << std::endl;
 
         player.mora += WIN_REWAND;
 
-        std::cout << "\n\n+ " << WIN_REWAND << " MORA" << std::endl;
+        std::cout << "\n\n\n+ " << WIN_REWAND << " MORA" << std::endl;
 
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
@@ -267,11 +275,9 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         input_clean();
         clean();
 
-        hustler(player, game, enemy, bprice);
+        bazar_hustler(player, game, enemy, bprice);
     }
     else {
-        std::cout << "\n Obstawiona liczba: " << choice << "\n"
-            << " Wylosowana liczba: " << win_number << "\n";
         std::cout << " Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!" << std::endl;
 
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
@@ -281,8 +287,8 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         input_clean();
         clean();
 
-        hustler(player, game, enemy, bprice);
+        bazar_hustler(player, game, enemy, bprice);
     }
 
-    hustler(player, game, enemy, bprice);
+    bazar_hustler(player, game, enemy, bprice);
 }

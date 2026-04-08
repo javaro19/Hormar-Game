@@ -213,7 +213,7 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return true;
     case 4:
         clean();
-        // KANCIARZ
+        bazar_hustler(player, game, enemy, bprice);
         return true;
     case 5:
         clean();

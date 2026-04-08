@@ -18,4 +18,6 @@ void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 
-void hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);

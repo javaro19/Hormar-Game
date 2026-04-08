@@ -288,12 +288,142 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     }
     else {
         clean();
-        std::cout << " Lahib: Mnie nie oszukasz. Jesli nie masz towaru to idz go poszukaj" << std::endl;
+        std::cout << " Lahib: Mnie nie oszukasz. Jesli nie masz towaru to idz go poszukaj." << std::endl;
         wait_s(3);
         bazar_wizard_venom(player, game, enemy, bprice);
     }
 }
 
-void hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    bool ok = false;
 
+    do {
+        clean();
+
+        std::cout << "===========================\n"
+            << "          BAZAR       \n"
+            << "     Kanciarz Mietek       \n"
+            << "===========================\n"
+            << "   Los x1 = " << bprice.LOTTERY_TICKET << " MORA\n"
+            << "   Posiadasz los: x" << player.lottery_tickets << "\n"
+            << "===========================\n"
+            << "   1. Kup los na loterie\n"
+            << "   2. Wykorzystaj los\n"
+            << "   0. Powrot\n"
+            << "================================\n\n\n"
+            << " Mietek: Bonjour, Monsieur le General! Co Pan sobie zyczy? : ";
+
+        ok = bazar_hustler_choice(player, game, enemy, bprice);
+    } while (!ok);
+}
+
+bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    int choice;
+
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        return false;
+    }
+
+    switch (choice) {
+    case 1:
+        clean();
+        bazar_hustler_buy(player, game, enemy, bprice);
+        break;
+    case 2:
+        clean();
+        if (player.lottery_tickets < 1) {
+            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo." << std::endl;
+            wait_s(4);
+            bazar_hustler(player, game, enemy, bprice);
+        }
+        else {
+            lottery_system(player, game, enemy, bprice);
+        }
+        break;
+    case 0:
+        clean();
+        bazar_menu(player, game, enemy, bprice);
+        break;
+    default:
+        clean();
+        return false;
+    }
+
+    return true;
+}
+
+void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    clean();
+    char choice;
+    int ticket_count;
+    unsigned int final_cost = 0;
+
+    std::cout << "===========================\n"
+        << "          BAZAR       \n"
+        << "     Kanciarz Mietek       \n"
+        << "===========================\n"
+        << "   Los x1 = " << bprice.LOTTERY_TICKET << " MORA\n"
+        << "   Posiadasz: " << player.mora << " MORA" << "\n"
+        << "================================\n\n\n"
+        << " Mietek: Szefie! Ile losow Ci potrzeba? : ";
+    
+    if (!(std::cin >> ticket_count)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_hustler(player, game, enemy, bprice);
+    }
+
+    if (ticket_count == 0) {
+        bazar_hustler(player, game, enemy, bprice);
+    }
+
+    final_cost = ticket_count * bprice.LOTTERY_TICKET;
+
+    clean();
+
+    std::cout << "Koszt " << ticket_count << " losow to: " << final_cost << " MORA\n"
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_hustler(player, game, enemy, bprice);
+    }
+
+    if (choice == 'Y' || choice == 'y') {
+        if (player.mora >= final_cost) {
+            clean();
+
+            player.mora -= final_cost;
+            player.lottery_tickets += ticket_count;
+
+            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n";
+            std::cout << "+ Los na Loterie x" << ticket_count << std::endl;
+
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+
+            std::cin.get();
+
+            input_clean();
+            clean();
+
+            bazar_hustler(player, game, enemy, bprice);
+        }
+        else {
+            clean();
+            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo." << std::endl;
+            wait_s(4);
+            bazar_hustler(player, game, enemy, bprice);
+        }
+    }
+
+    bazar_hustler(player, game, enemy, bprice);
 }

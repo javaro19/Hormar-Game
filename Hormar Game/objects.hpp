@@ -48,7 +48,7 @@ struct BazarPrice {
 	const int KOLCZUGA = 432;
 	const int OSTRZE = 245;
 	const int HEAL_POTION = 450;
-	const int LOTTERY_TICKET = 250;
+	const int LOTTERY_TICKET = 450;
 };
 
 enum itemID {

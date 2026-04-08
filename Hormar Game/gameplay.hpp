@@ -9,6 +9,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <array>
 
 void loot_system(Player& player);
 void lvl_system(Player& player, Game& game, Enemy& enemy);
