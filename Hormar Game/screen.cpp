@@ -268,6 +268,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 }
 
 void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+	player.power_score = (double)player.hit_power * player.hit_power / (player.max_hp + 50);
 
 	std::cout << "=====================================\n"
 		<< "         STATYSTYKI     \n"
@@ -279,6 +280,7 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		<< "  Punkty doswiadczenia: " << player.exp << "\n"
 		<< "  HP: " << player.hp << " / 100\n"
 		<< "  Moc uderzenia: " << player.hit_power << "\n"
+		<< std::fixed << std::setprecision(2)
 		<< "  Wskaznik mocy: " << player.power_score << "\n"
 		<< "  Rozegrane walki: " << player.matches << "\n"
 		<< "  Wygrane walki: " << player.wins << "\n"

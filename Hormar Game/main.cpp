@@ -1,6 +1,4 @@
-﻿// Przedmiot ostateczny: Pazur Kribblera
-
-#include "utils.hpp"
+﻿#include "utils.hpp"
 #include "choice.hpp"
 #include "screen.hpp"
 #include "gameplay.hpp"

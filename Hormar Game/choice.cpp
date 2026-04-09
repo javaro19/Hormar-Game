@@ -137,10 +137,28 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return true;
     case 0:
         clean();
-        std::cout << "Dziekujemy za gre w " + game.NAME[0] << "!\n"
-            << "Mamy nadzieje ze jeszcze do nas wrocisz :3" << std::endl;
-        exit(OK);
-        return true;
+        char exit_choice;
+        std::cout << " Na pewno chcesz wyjsc z gry?\n"
+            << " Twoje postepy zostana utracone!\n"
+            << "           [Y / N]" << std::endl;
+        if (!(std::cin >> exit_choice)) {
+            input_clean();
+            clean();
+            std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+            wait_s(2);
+            game_menu(player, game, enemy, bprice);
+        }
+
+        if (exit_choice == 'Y' || exit_choice == 'y') {
+            clean();
+            std::cout << "Dziekujemy za gre w " + game.NAME[0] << "!\n"
+                << "Mamy nadzieje ze jeszcze do nas wrocisz :3" << std::endl;
+            exit(OK);
+            return true;
+        }
+        else {
+            return false;
+        }
     case 19062009:
         if (player.nickname == "dev") {
             clean();

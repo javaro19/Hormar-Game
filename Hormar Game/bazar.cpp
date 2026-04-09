@@ -196,6 +196,7 @@ void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             << "        Mag Lahib       \n"
             << "===========================\n\n\n"
             << "  1. Jad Potwora\n"
+            << "  2. Amulet Miecza\n"
             << "  0. Powrot\n";
 
         ok = bazar_wizard_choice(player, game, enemy, bprice);
@@ -217,6 +218,10 @@ bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     case 1:
         clean();
         bazar_wizard_venom(player, game, enemy, bprice);
+        break;
+    case 2:
+        clean();
+        bazar_wizard_amulet(player, game, enemy, bprice);
         break;
     case 0:
         clean();
@@ -292,6 +297,87 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         wait_s(3);
         bazar_wizard_venom(player, game, enemy, bprice);
     }
+}
+
+void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    char choice;
+    int amulet_count;
+    int final_cost = 0;
+    int final_power = 0;
+
+    clean();
+
+    std::cout << "================================\n"
+        << "          BAZAR       \n"
+        << "        Mag Lahib       \n"
+        << "================================\n"
+        << "   Amulet Miecza x1 = " << bprice.POWER_AMULET << " MORA\n"
+        << "   Posiadasz: " << player.mora << " MORA" << "\n"
+        << "================================\n\n\n"
+        << " Lahib: W tych amuletach drzemie ogromna moc. Ile ich potrzebujesz? : ";
+
+    if (!(std::cin >> amulet_count)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_wizard(player, game, enemy, bprice);
+    }
+
+    if (amulet_count < 0) {
+        clean();
+        std::cout << " Lahib: Mnie nie oszukasz." << std::endl;
+        wait_s(3);
+        bazar_wizard_amulet(player, game, enemy, bprice);
+    }
+    else if (amulet_count == 0) {
+        bazar_wizard(player, game, enemy, bprice);
+    }
+
+    final_cost = amulet_count * bprice.POWER_AMULET;
+
+    clean();
+
+    std::cout << "Koszt " << amulet_count << " amuletow to: " << final_cost << " MORA\n"
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_wizard(player, game, enemy, bprice);
+    }
+
+    if (choice == 'Y' || choice == 'y') {
+        if (player.mora >= final_cost) {
+            clean();
+
+            final_power = amulet_count * 5;
+            player.mora -= final_cost;
+            player.hit_power += final_power;
+
+            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n";
+            std::cout << "+ " << final_power << " pkt. obrazen" << std::endl;
+
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+
+            std::cin.get();
+
+            input_clean();
+            clean();
+
+            bazar_wizard(player, game, enemy, bprice);
+        }
+        else {
+            clean();
+            std::cout << "  Lahib: Mnie nie oszukasz. Jesli nie masz kasy to nie zawracaj mi czapy." << std::endl;
+            wait_s(4);
+            bazar_wizard_amulet(player, game, enemy, bprice);
+        }
+    }
+
+    bazar_wizard(player, game, enemy, bprice);
 }
 
 void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {

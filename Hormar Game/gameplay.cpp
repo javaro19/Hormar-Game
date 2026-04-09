@@ -51,7 +51,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
     if (player.exp >= 3500) {
         player.lvl += 1;
         player.hit_power += 5;
-        enemy.hit_power_base += 2;
+        enemy.hit_power_base += 5;
         player.mora += 1500;
         player.exp -= 3500;
 
@@ -201,7 +201,7 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     if (player.hp != 100) {
         if (player.health_potions > 0) {
             player.health_potions -= 1;
-            player.hp = 100;
+            player.hp = player.max_hp;
             ++player.heal;
         }
         else {
