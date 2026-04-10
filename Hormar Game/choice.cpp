@@ -227,7 +227,7 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return true;
     case 3:
         clean();
-        // TROPICIELKA
+        bazar_tracker(player, game, enemy, bprice);
         return true;
     case 4:
         clean();

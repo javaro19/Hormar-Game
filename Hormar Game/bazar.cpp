@@ -119,6 +119,8 @@ void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         wait_s(3);
         bazar_smith_ostrze(player, game, enemy, bprice);
     }
+
+    bazar_smith(player, game, enemy, bprice);
 }
 
 void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -183,6 +185,8 @@ void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
         wait_s(3);
         bazar_smith_sztylet(player, game, enemy, bprice);
     }
+
+    bazar_smith(player, game, enemy, bprice);
 }
 
 void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -297,6 +301,8 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         wait_s(3);
         bazar_wizard_venom(player, game, enemy, bprice);
     }
+
+    bazar_wizard(player, game, enemy, bprice);
 }
 
 void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -378,6 +384,188 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
 
     bazar_wizard(player, game, enemy, bprice);
+}
+
+void bazar_tracker(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    bool ok = false;
+
+    do {
+        clean();
+
+        std::cout << "===========================\n"
+            << "          BAZAR       \n"
+            << "   Tropicielka Zireael       \n"
+            << "===========================\n\n\n"
+            << "  1. Kolczuga\n"
+            << "  2. Kusza\n"
+            << "  0. Powrot\n";
+
+        ok = bazar_tracker_choice(player, game, enemy, bprice);
+    } while (!ok);
+}
+
+bool bazar_tracker_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    int choice;
+
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        return false;
+    }
+
+    switch (choice) {
+    case 1:
+        clean();
+        bazar_tracker_kolczuga(player, game, enemy, bprice);
+        break;
+    case 2:
+        clean();
+        bazar_tracker_kusza(player, game, enemy, bprice);
+        break;
+    case 0:
+        clean();
+        bazar_menu(player, game, enemy, bprice);
+        break;
+    default:
+        clean();
+        return false;
+    }
+
+    return true;
+}
+
+void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    size_t kolczuga_count = 0;
+
+    for (auto& slot : player.equipment) {
+        if (slot == KOLCZUGA_ID) kolczuga_count++;
+    }
+
+    int choice;
+    clean();
+
+    std::cout << "===========================\n"
+        << "          BAZAR       \n"
+        << "   Tropicielka Zireael       \n"
+        << "===========================\n"
+        << "   Kolczuga x1 = " << bprice.KOLCZUGA << " MORA\n"
+        << "   Posiadasz Kolczuga: x" << kolczuga_count << "\n"
+        << "===========================\n\n\n"
+        << " Zireael: Za solidna kolczuge jestem w stanie dac ci " << bprice.KOLCZUGA << ". Ile jestes w stanie sprzedac? : ";
+
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_tracker(player, game, enemy, bprice);
+    }
+
+    if (choice > 0 && kolczuga_count >= choice) {
+        clean();
+        size_t removed_count = 0;
+
+        for (auto& slot : player.equipment) {
+            if (removed_count == choice) break;
+
+            if (slot == KOLCZUGA_ID) {
+                slot = EMPTY_ID;
+                ++removed_count;
+            }
+        }
+
+        unsigned int profit = choice * bprice.KOLCZUGA;
+        player.mora += profit;
+
+        std::cout << "- Kolczuga x" << choice << std::endl;
+        std::cout << "\n";
+        std::cout << "+ " << profit << " MORA";
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        input_clean();
+        std::cin.get();
+        clean();
+        bazar_tracker(player, game, enemy, bprice);
+    }
+    else if (choice == 0) {
+        clean();
+        bazar_tracker(player, game, enemy, bprice);
+    }
+    else {
+        clean();
+        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!" << std::endl;
+        wait_s(3);
+        bazar_tracker_kolczuga(player, game, enemy, bprice);
+    }
+
+    bazar_tracker(player, game, enemy, bprice);
+}
+
+void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    size_t kusza_count = 0;
+
+    for (auto& slot : player.equipment) {
+        if (slot == KUSZA_ID) kusza_count++;
+    }
+
+    int choice;
+    clean();
+
+    std::cout << "===========================\n"
+        << "          BAZAR       \n"
+        << "   Tropicielka Zireael       \n"
+        << "===========================\n"
+        << "   Kusza x1 = " << bprice.KUSZA << " MORA\n"
+        << "   Posiadasz Kusza: x" << kusza_count << "\n"
+        << "===========================\n\n\n"
+        << " Zireael: Kusze z Torneg to majstersztyk. " << bprice.KUSZA << " za jedna to uczciwa cena. Ile jestes w stanie sprzedac? : ";
+
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_tracker(player, game, enemy, bprice);
+    }
+
+    if (choice > 0 && kusza_count >= choice) {
+        clean();
+        size_t removed_count = 0;
+
+        for (auto& slot : player.equipment) {
+            if (removed_count == choice) break;
+
+            if (slot == KUSZA_ID) {
+                slot = EMPTY_ID;
+                ++removed_count;
+            }
+        }
+
+        unsigned int profit = choice * bprice.KUSZA;
+        player.mora += profit;
+
+        std::cout << "- Kusza x" << choice << std::endl;
+        std::cout << "\n";
+        std::cout << "+ " << profit << " MORA";
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        input_clean();
+        std::cin.get();
+        clean();
+        bazar_tracker(player, game, enemy, bprice);
+    }
+    else if (choice == 0) {
+        clean();
+        bazar_tracker(player, game, enemy, bprice);
+    }
+    else {
+        clean();
+        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!" << std::endl;
+        wait_s(3);
+        bazar_tracker_kusza(player, game, enemy, bprice);
+    }
+
+    bazar_tracker(player, game, enemy, bprice);
 }
 
 void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {

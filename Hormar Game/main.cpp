@@ -5,10 +5,6 @@
 #include "exitcodes.hpp"
 #include "objects.hpp"
 
-#include <iostream>
-#include <vector>
-#include <string>
-
 static void signature() {
 	std::cout << "Mon code est un art >w<" << std::endl;
 }

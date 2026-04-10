@@ -19,6 +19,11 @@ bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bp
 void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 
+void bazar_tracker(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+bool bazar_tracker_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+
 void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
