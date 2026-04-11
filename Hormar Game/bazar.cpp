@@ -701,3 +701,83 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
 
     bazar_hustler(player, game, enemy, bprice);
 }
+
+void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+    char choice;
+    int potion_count;
+    int final_cost = 0;
+
+    clean();
+
+    std::cout << "=====================================\n"
+        << "          BAZAR       \n"
+        << "     Alchemik Ronin       \n"
+        << "=====================================\n"
+        << "   Mikstura Zdrowia x1 = " << bprice.HEAL_POTION << " MORA\n"
+        << "   Posiadasz: Mikstura Zdrowia x" << player.health_potions << "\n"
+        << "   Posiadasz: " << player.mora << " MORA\n"
+        << "=====================================\n\n\n"
+        << " Ronin: Ile fiolek tego specyfiku potrzebujesz? : ";
+
+    if (!(std::cin >> potion_count)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_alchemist_potion(player, game, enemy, bprice);
+    }
+
+    if (potion_count < 0) {
+        clean();
+        std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!" << std::endl;
+        wait_s(3);
+        bazar_alchemist_potion(player, game, enemy, bprice);
+    }
+    else if (potion_count == 0) {
+        bazar_menu(player, game, enemy, bprice);
+    }
+
+    final_cost = potion_count * bprice.HEAL_POTION;
+
+    clean();
+
+    std::cout << "Koszt " << potion_count << " mikstur to: " << final_cost << " MORA\n"
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+    if (!(std::cin >> choice)) {
+        input_clean();
+        clean();
+        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        wait_s(2);
+        bazar_menu(player, game, enemy, bprice);
+    }
+
+    if (choice == 'Y' || choice == 'y') {
+        if (player.mora >= final_cost) {
+            clean();
+
+            player.mora -= final_cost;
+            player.health_potions += potion_count;
+
+            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n";
+            std::cout << "+ Mikstura Zdrowia x" << potion_count << std::endl;
+
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+
+            std::cin.get();
+
+            input_clean();
+            clean();
+
+            bazar_menu(player, game, enemy, bprice);
+        }
+        else {
+            clean();
+            std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!" << std::endl;
+            wait_s(3);
+            bazar_menu(player, game, enemy, bprice);
+        }
+    }
+
+    bazar_menu(player, game, enemy, bprice);
+}

@@ -235,7 +235,7 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return true;
     case 5:
         clean();
-        // ALCHEMIK
+        bazar_alchemist_potion(player, game, enemy, bprice);
         return true;
     case 0:
         clean();

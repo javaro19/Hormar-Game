@@ -27,3 +27,5 @@ void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bp
 void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+
+void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);

@@ -47,7 +47,7 @@ struct BazarPrice {
 	const int JAD_POTWORA = 415;
 	const int KOLCZUGA = 432;
 	const int OSTRZE = 245;
-	const int HEAL_POTION = 450;
+	const int HEAL_POTION = 540;
 	const int LOTTERY_TICKET = 450;
 	const int POWER_AMULET = 3500;
 };
