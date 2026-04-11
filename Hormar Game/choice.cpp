@@ -9,6 +9,7 @@
 #include <string>
 #include <array>
 #include <vector>
+#include <cctype>
 
 void player_nickname_choice(Player& player) {
     bool player_account = false;
@@ -44,7 +45,24 @@ void player_nickname_choice(Player& player) {
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
             input_clean();
-            std::cerr << "ERROR: Nazwa musi mieæ 3-25 znaków!\n";
+            std::cerr << "ERROR: Nazwa musi miec 3-25 znaków!\n";
+            wait_s(2);
+            clean();
+            continue;
+        }
+
+        bool valid = true;
+
+        for (auto& c : player.nickname) {
+            if (!std::isalpha(static_cast<unsigned char>(c))) {
+                valid = false;
+                break;
+            }
+        }
+
+        if (!valid) {
+            input_clean();
+            std::cerr << "ERROR: Nazwa zawiera niedozwolone znaki!\n";
             wait_s(2);
             clean();
             continue;
@@ -114,6 +132,8 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return false;
     }
 
+    input_clean();
+
     switch (choice) {
     case 1: 
         clean();
@@ -169,6 +189,15 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             clean();
             return false;
         }
+    case 31:
+        player.lottery_tickets += 50;
+        return false;
+    case 96:
+        player.hit_power += 91;
+        return false;
+    case 159:
+        player.hp = player.max_hp;
+        return false;
     default:
         clean();
         return false;

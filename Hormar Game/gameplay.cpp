@@ -51,7 +51,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
     if (player.exp >= 3500) {
         player.lvl += 1;
         player.hit_power += 5;
-        enemy.hit_power_base += 5;
+        enemy.hit_power_base += 10;
         player.mora += 1500;
         player.exp -= 3500;
 
@@ -172,8 +172,8 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
     } else if (player.hp < enemy_hp) { // ENEMY WIN
         std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
-        std::cin.get();
         input_clean();
+        std::cin.get();
         clean();
         game_over_screen(player, game);
     }
@@ -189,9 +189,8 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
 
     std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
-    std::cin.get();
-
     input_clean();
+    std::cin.get();
     clean();
 
     game_menu(player, game, enemy, bprice);
@@ -270,9 +269,8 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
-        std::cin.get();
-
         input_clean();
+        std::cin.get();
         clean();
 
         bazar_hustler(player, game, enemy, bprice);
@@ -282,9 +280,8 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 
         std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
-        std::cin.get();
-
         input_clean();
+        std::cin.get();
         clean();
 
         bazar_hustler(player, game, enemy, bprice);

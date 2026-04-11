@@ -50,7 +50,9 @@ void wait_s(int sec) {
 
 void input_clean() {
 	std::cin.clear();
-	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	if (std::cin.rdbuf()->in_avail() > 0) {
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	}
 }
 
 void to_lower(std::string& s) {
@@ -170,8 +172,8 @@ void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
 	std::cout << "\n\n\n ============================================= \n\n\n";
 
-	std::cin.get();
 	input_clean();
+	std::cin.get();
 	clean();
 
 	game_menu(player, game, enemy, bprice);

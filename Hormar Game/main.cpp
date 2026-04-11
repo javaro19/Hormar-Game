@@ -20,13 +20,13 @@ int main() {
 	int result = licence_check_system(game);
 	if (result != OK) return result;
 
-	//welcome_screen(game);
+	welcome_screen(game);
 
 	player_nickname_choice(player);
 
 	uid(player);
 
-	//start_history(player, game);
+	start_history(player, game);
 
 	game_menu(player, game, enemy, bprice);
 

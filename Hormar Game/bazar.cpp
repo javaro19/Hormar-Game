@@ -368,9 +368,10 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
 
             std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
+            input_clean();
+
             std::cin.get();
 
-            input_clean();
             clean();
 
             bazar_wizard(player, game, enemy, bprice);
@@ -684,9 +685,10 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
 
             std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
+            input_clean();
+
             std::cin.get();
 
-            input_clean();
             clean();
 
             bazar_hustler(player, game, enemy, bprice);
@@ -764,9 +766,10 @@ void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice
 
             std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
 
+            input_clean();
+
             std::cin.get();
 
-            input_clean();
             clean();
 
             bazar_menu(player, game, enemy, bprice);

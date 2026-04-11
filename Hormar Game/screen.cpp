@@ -19,7 +19,7 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		clean();
 
 		std::cout << "===========================\n"
-			<< "         " << header_game_name << "\n"
+			<< "       " << header_game_name << "\n"
 			<< "===========================\n\n"
 			<< "  Postac: " << player.nickname << "\n"
 			<< "  Akt: " << game.chapter << " / 4\n"
@@ -128,9 +128,9 @@ void start_history(Player& player, Game& game) {
 
 	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
 
-	std::cin.get();
-
 	input_clean();
+
+	std::cin.get();
 
 	clean();
 
@@ -176,7 +176,7 @@ void game_over_screen(Player& player, Game& game) {
 
 	std::string text3 = "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player.nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni.";
 
-	std::string text4 = "Dziekujemy za zagranie w " + game.NAME[0] + ".\nCale studio " + game.STUDIO + " docenia Twoja odwage i poswiecenie dla krolestwa!";
+	std::string text4 = "Dziekujemy za gre w " + game.NAME[0] + ".\nCale studio " + game.STUDIO + " docenia Twoja odwage i poswiecenie dla krolestwa!";
 
 	for (char c : text1) {
 		std::cout << c << std::flush;
@@ -208,6 +208,8 @@ void game_over_screen(Player& player, Game& game) {
 	wait_s(1);
 
 	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
+
+	input_clean();
 
 	std::cin.get();
 
@@ -261,8 +263,9 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		<< "===========================\n\n\n\n"
 		<< "Kliknij dowolny przycisk aby wrocic\n";
 
-	std::cin.get();
 	input_clean();
+
+	std::cin.get();
 
 	game_menu(player, game, enemy, bprice);
 }
@@ -290,8 +293,9 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		<< "=====================================\n\n\n\n"
 		<< "Kliknij dowolny przycisk aby wrocic\n";
 
-	std::cin.get();
 	input_clean();
+
+	std::cin.get();
 
 	game_menu(player, game, enemy, bprice);
 }
