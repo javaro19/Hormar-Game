@@ -100,10 +100,10 @@ void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         unsigned int profit = choice * bprice.OSTRZE;
         player.mora += profit;
 
-        std::cout << "- Ostrze x" << choice << std::endl;
+        std::cout << "- Ostrze x" << choice << "\n";
         std::cout << "\n";
         std::cout << "+ " << profit << " MORA";
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
         input_clean();
         std::cin.get();
         clean();
@@ -115,7 +115,7 @@ void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     }
     else {
         clean();
-        std::cout << " Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!" << std::endl;
+        std::cout << " Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!\n";
         wait_s(3);
         bazar_smith_ostrze(player, game, enemy, bprice);
     }
@@ -166,10 +166,10 @@ void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
         unsigned int profit = choice * bprice.SZTYLET;
         player.mora += profit;
 
-        std::cout << "- Sztylet x" << choice << std::endl;
+        std::cout << "- Sztylet x" << choice << "\n";
         std::cout << "\n";
         std::cout << "+ " << profit << " MORA";
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
         input_clean();
         std::cin.get();
         clean();
@@ -181,7 +181,7 @@ void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
     else {
         clean();
-        std::cout << " Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!" << std::endl;
+        std::cout << " Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!\n";
         wait_s(3);
         bazar_smith_sztylet(player, game, enemy, bprice);
     }
@@ -282,10 +282,10 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
         unsigned int profit = choice * bprice.JAD_POTWORA;
         player.mora += profit;
 
-        std::cout << "- Jad Potwora x" << choice << std::endl;
+        std::cout << "- Jad Potwora x" << choice << "\n";
         std::cout << "\n";
         std::cout << "+ " << profit << " MORA";
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
         input_clean();
         std::cin.get();
         clean();
@@ -297,7 +297,7 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     }
     else {
         clean();
-        std::cout << " Lahib: Mnie nie oszukasz. Jesli nie masz towaru to idz go poszukaj." << std::endl;
+        std::cout << " Lahib: Mnie nie oszukasz. Jesli nie masz towaru to idz go poszukaj.\n";
         wait_s(3);
         bazar_wizard_venom(player, game, enemy, bprice);
     }
@@ -332,7 +332,7 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
 
     if (amulet_count < 0) {
         clean();
-        std::cout << " Lahib: Mnie nie oszukasz." << std::endl;
+        std::cout << " Lahib: Mnie nie oszukasz.\n";
         wait_s(3);
         bazar_wizard_amulet(player, game, enemy, bprice);
     }
@@ -345,7 +345,7 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     clean();
 
     std::cout << "Koszt " << amulet_count << " amuletow to: " << final_cost << " MORA\n"
-        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]\n";
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
@@ -362,11 +362,11 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
             player.mora -= final_cost;
             player.hit_power += final_power;
 
-            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n- " << final_cost << " MORA\n";
             std::cout << "\n";
-            std::cout << "+ " << final_power << " pkt. obrazen" << std::endl;
+            std::cout << "+ " << final_power << " pkt. obrazen\n";
 
-            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
             input_clean();
 
@@ -378,7 +378,7 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
         }
         else {
             clean();
-            std::cout << "  Lahib: Mnie nie oszukasz. Jesli nie masz kasy to nie zawracaj mi czapy." << std::endl;
+            std::cout << "  Lahib: Mnie nie oszukasz. Jesli nie masz kasy to nie zawracaj mi czapy.\n";
             wait_s(4);
             bazar_wizard_amulet(player, game, enemy, bprice);
         }
@@ -480,10 +480,10 @@ void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice
         unsigned int profit = choice * bprice.KOLCZUGA;
         player.mora += profit;
 
-        std::cout << "- Kolczuga x" << choice << std::endl;
+        std::cout << "- Kolczuga x" << choice << "\n";
         std::cout << "\n";
         std::cout << "+ " << profit << " MORA";
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
         input_clean();
         std::cin.get();
         clean();
@@ -495,7 +495,7 @@ void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice
     }
     else {
         clean();
-        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!" << std::endl;
+        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!\n";
         wait_s(3);
         bazar_tracker_kolczuga(player, game, enemy, bprice);
     }
@@ -546,10 +546,10 @@ void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bp
         unsigned int profit = choice * bprice.KUSZA;
         player.mora += profit;
 
-        std::cout << "- Kusza x" << choice << std::endl;
+        std::cout << "- Kusza x" << choice << "\n";
         std::cout << "\n";
         std::cout << "+ " << profit << " MORA";
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n\n";
         input_clean();
         std::cin.get();
         clean();
@@ -561,7 +561,7 @@ void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
     else {
         clean();
-        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!" << std::endl;
+        std::cout << " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!\n";
         wait_s(3);
         bazar_tracker_kusza(player, game, enemy, bprice);
     }
@@ -611,7 +611,7 @@ bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
     case 2:
         clean();
         if (player.lottery_tickets < 1) {
-            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo." << std::endl;
+            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo.\n";
             wait_s(4);
             bazar_hustler(player, game, enemy, bprice);
         }
@@ -663,7 +663,7 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
     clean();
 
     std::cout << "Koszt " << ticket_count << " losow to: " << final_cost << " MORA\n"
-        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]\n";
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
@@ -679,11 +679,11 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
             player.mora -= final_cost;
             player.lottery_tickets += ticket_count;
 
-            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n- " << final_cost << " MORA\n";
             std::cout << "\n";
-            std::cout << "+ Los na Loterie x" << ticket_count << std::endl;
+            std::cout << "+ Los na Loterie x" << ticket_count << "\n";
 
-            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
             input_clean();
 
@@ -695,7 +695,7 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
         }
         else {
             clean();
-            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo." << std::endl;
+            std::cout << " Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo.\n";
             wait_s(4);
             bazar_hustler(player, game, enemy, bprice);
         }
@@ -731,7 +731,7 @@ void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice
 
     if (potion_count < 0) {
         clean();
-        std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!" << std::endl;
+        std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!\n";
         wait_s(3);
         bazar_alchemist_potion(player, game, enemy, bprice);
     }
@@ -744,7 +744,7 @@ void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice
     clean();
 
     std::cout << "Koszt " << potion_count << " mikstur to: " << final_cost << " MORA\n"
-        << "Czy na pewno chcesz dokonac zakupu? [Y / N]" << std::endl;
+        << "Czy na pewno chcesz dokonac zakupu? [Y / N]\n";
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
@@ -760,11 +760,11 @@ void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice
             player.mora -= final_cost;
             player.health_potions += potion_count;
 
-            std::cout << "\n- " << final_cost << " MORA" << std::endl;
+            std::cout << "\n- " << final_cost << " MORA\n";
             std::cout << "\n";
-            std::cout << "+ Mikstura Zdrowia x" << potion_count << std::endl;
+            std::cout << "+ Mikstura Zdrowia x" << potion_count << "\n";
 
-            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+            std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
             input_clean();
 
@@ -776,7 +776,7 @@ void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice
         }
         else {
             clean();
-            std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!" << std::endl;
+            std::cout << " Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!\n";
             wait_s(3);
             bazar_menu(player, game, enemy, bprice);
         }

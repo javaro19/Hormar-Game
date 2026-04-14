@@ -160,7 +160,7 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         char exit_choice;
         std::cout << " Na pewno chcesz wyjsc z gry?\n"
             << " Twoje postepy zostana utracone!\n"
-            << "           [Y / N]" << std::endl;
+            << "           [Y / N]\n";
         if (!(std::cin >> exit_choice)) {
             input_clean();
             clean();
@@ -172,7 +172,7 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         if (exit_choice == 'Y' || exit_choice == 'y') {
             clean();
             std::cout << "Dziekujemy za gre w " + game.NAME[0] << "!\n"
-                << "Mamy nadzieje ze jeszcze do nas wrocisz :3" << std::endl;
+                << "Mamy nadzieje ze jeszcze do nas wrocisz :3\n";
             exit(OK);
             return true;
         }

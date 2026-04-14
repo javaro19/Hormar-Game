@@ -27,23 +27,7 @@ void loot_system(Player& player) {
         size_t loot_id = random(1, 5);
         player.equipment[random_empty_id] = loot_id;
 
-        switch (loot_id) {
-        case 1:
-            std::cout << "+ " << LOOT_ITEMS[0] << " x1" << std::endl;
-            break;
-        case 2:
-            std::cout << "+ " << LOOT_ITEMS[1] << " x1" << std::endl;
-            break;
-        case 3:
-            std::cout << "+ " << LOOT_ITEMS[2] << " x1" << std::endl;
-            break;
-        case 4:
-            std::cout << "+ " << LOOT_ITEMS[3] << " x1" << std::endl;
-            break; 
-        case 5:
-            std::cout << "+ " << LOOT_ITEMS[4] << " x1" << std::endl;
-            break;
-        }
+        std::cout << "+ " << LOOT_ITEMS[loot_id - 1] << " x1\n";
     }
 }
 
@@ -66,7 +50,7 @@ void mora_random_add_system(unsigned int x, unsigned int y, Player& player) {
 
     add_mora = random(x, y);
 
-    std::cout << "+ " << add_mora << " MORA" << std::endl;
+    std::cout << "+ " << add_mora << " MORA\n";
 
     player.mora += add_mora;
 }
@@ -76,7 +60,7 @@ void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
 
     add_exp = random(x, y);
 
-    std::cout << "+ " << add_exp << " EXP" << std::endl;
+    std::cout << "+ " << add_exp << " EXP\n";
 
     player.exp += add_exp;
 }
@@ -93,20 +77,20 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         char player_choice;
 
         std::cout << "Przeciwnik: " << enemy.ENEMIES_LIST[enemy_id] << "\n"
-            << "Aktualnie zadac mozesz: " << player.hit_power << " pkt. obrazen!" << "\n"
-            << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!" << "\n\n\n"
-            << "Kliknij [ " << COMBAT_BUTTON[0] << " ] aby rozpoczac walke" << std::endl
-            << "Kliknij [ " << ESCAPE_BUTTON[0] << " ] aby uciec z pola walki" << std::endl;
+            << "Aktualnie zadac mozesz: " << player.hit_power << " pkt. obrazen!\n"
+            << "Przeciwnik moze zadac ci " << enemy_hit_power << " pkt. obrazen!\n\n\n"
+            << "Kliknij [ " << COMBAT_BUTTON[0] << " ] aby rozpoczac walke\n"
+            << "Kliknij [ " << ESCAPE_BUTTON[0] << " ] aby uciec z pola walki\n";
 
         if (std::cin >> player_choice) {
             if (player_choice == COMBAT_BUTTON[0] || player_choice == COMBAT_BUTTON[1]) {
-                std::cout << "Walka!" << std::endl;
+                std::cout << "Walka!\n";
                 ++player.matches;
                 clean();
                 break;
             }
             else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
-                std::cout << "Ucieczka!" << std::endl;
+                std::cout << "Ucieczka!\n";
                 ++player.escape;
                 clean();
                 game_menu(player, game, enemy, bprice);
@@ -125,23 +109,23 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         wait_s(1);
 
         if (player.hp > player_min_hp && enemy_hp > 0) {
-            std::cout << "Gracz atakuje i zadaje przeciwnikowi " << player.hit_power << " pkt obrazen!" << std::endl;
+            std::cout << "Gracz atakuje i zadaje przeciwnikowi " << player.hit_power << " pkt obrazen!\n";
             enemy_hp -= player.hit_power;
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::cout << "Przeciwnikowi zostalo " << enemy_hp << " hp!" << std::endl;
+            std::cout << "Przeciwnikowi zostalo " << enemy_hp << " hp!\n";
         }
         else {
-            std::cout << "Przeciwnikowi zostalo 0 hp!" << std::endl;
+            std::cout << "Przeciwnikowi zostalo 0 hp!\n";
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::cout << "\nPrzeciwnik atakuje i zadaje graczowi " << enemy_hit_power << " pkt obrazen!" << std::endl;
+            std::cout << "\nPrzeciwnik atakuje i zadaje graczowi " << enemy_hit_power << " pkt obrazen!\n";
             player.hp -= enemy_hit_power;
             if (player.hp < player_min_hp) player.hp = player_min_hp;
         }
@@ -149,10 +133,10 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         wait_s(1);
 
         if (player.hp > player_min_hp) {
-            std::cout << "Graczowi zostalo " << player.hp << " hp!" << std::endl;
+            std::cout << "Graczowi zostalo " << player.hp << " hp!\n";
         }
         else {
-            std::cout << "Graczowi zostalo 0 hp!" << std::endl;
+            std::cout << "Graczowi zostalo 0 hp!\n";
         }
 
         wait_s(2);
@@ -162,7 +146,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
     } while (player.hp > player_min_hp && enemy_hp > 0);
 
     if (player.hp > enemy_hp) { // PLAYER WIN
-        std::cout << "Zwyciezko z walki wyszedl Gracz!\n\n\n" << std::endl;
+        std::cout << "Zwyciezko z walki wyszedl Gracz!\n\n\n\n";
         mora_random_add_system(500, 2000, player);
         std::cout << "\n";
         exp_random_add_system(1000, 3000, player);
@@ -170,15 +154,15 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         loot_system(player);
         ++player.wins;
     } else if (player.hp < enemy_hp) { // ENEMY WIN
-        std::cout << "Zwyciezko z walki wyszedl Przeciwnik!" << std::endl;
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "Zwyciezko z walki wyszedl Przeciwnik!\n";
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
         input_clean();
         std::cin.get();
         clean();
         game_over_screen(player, game);
     }
     else { // DRAW
-        std::cout << "Walka zakonczyla sie remisem!\n\n\n" << std::endl;
+        std::cout << "Walka zakonczyla sie remisem!\n\n\n\n";
         mora_random_add_system(500, 1000, player);
         std::cout << "\n";
         exp_random_add_system(250, 500, player);
@@ -187,7 +171,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
 
     lvl_system(player, game, enemy);
 
-    std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+    std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
     input_clean();
     std::cin.get();
@@ -205,13 +189,13 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         }
         else {
             clean();
-            std::cerr << "ERROR: Nie posiadasz leczacych mikstur!" << std::endl;
+            std::cerr << "ERROR: Nie posiadasz leczacych mikstur!\n";
             wait_s(2);
         }
     }
     else {
         clean();
-        std::cerr << "ERROR: Posiadasz pelen poziom zdrowia!" << std::endl;
+        std::cerr << "ERROR: Posiadasz pelen poziom zdrowia!\n";
         wait_s(2);
     }
 
@@ -221,7 +205,7 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     unsigned int choice;
     unsigned int win_number = random(1, 10);
-    const unsigned int WIN_REWAND = 1500;
+    const unsigned int WIN_REWARD = 1500;
 
     clean();
 
@@ -261,13 +245,13 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     wait_s(1);
 
     if (choice == win_number) {
-        std::cout << " Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!" << std::endl;
+        std::cout << " Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!\n";
 
-        player.mora += WIN_REWAND;
+        player.mora += WIN_REWARD;
 
-        std::cout << "\n\n\n+ " << WIN_REWAND << " MORA" << std::endl;
+        std::cout << "\n\n\n+ " << WIN_REWARD << " MORA\n";
 
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
         input_clean();
         std::cin.get();
@@ -276,9 +260,9 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         bazar_hustler(player, game, enemy, bprice);
     }
     else {
-        std::cout << " Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!" << std::endl;
+        std::cout << " Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!\n";
 
-        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac" << std::endl;
+        std::cout << "\n\n\nKliknij dowolny przycisk aby kontynuowac\n";
 
         input_clean();
         std::cin.get();

@@ -31,7 +31,7 @@ struct Game {
 	const std::string AUTHOR = "JavarOwO";
 	const std::string STUDIO = "Javar S.A.";
 	const unsigned long long LICENCE_KEY = 816785631;
-	const double VERSION = 0.6;
+	const double VERSION = 0.7;
 	unsigned int chapter = 1;
 };
 

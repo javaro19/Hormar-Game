@@ -126,7 +126,7 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
+	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n";
 
 	input_clean();
 
@@ -207,7 +207,7 @@ void game_over_screen(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n" << std::endl;
+	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n";
 
 	input_clean();
 
@@ -220,7 +220,7 @@ void game_over_screen(Player& player, Game& game) {
 		wait_ms(50);
 	}
 
-	std::cout << std::endl;
+	std::cout << "\n";
 
 	exit(OK);
 }

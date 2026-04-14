@@ -51,7 +51,7 @@ void wait_s(int sec) {
 void input_clean() {
 	std::cin.clear();
 	if (std::cin.rdbuf()->in_avail() > 0) {
-		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		std::cin.ignore((std::numeric_limits<std::streamsize>::max()), '\n');
 	}
 }
 
@@ -82,11 +82,11 @@ int random(int x, int y) {
 void uid_registry(Player& player) {
 	std::ofstream file("registry.dat", std::ios::app);
 	if (!file.is_open()) {
-		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!" << std::endl;
+		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!" << "\n";
 		exit(OPEN_FILE_FAIL);
 	}
 
-	file << player.nickname << " : " << player.uid << std::endl;
+	file << player.nickname << " : " << player.uid << "\n";
 
 	file.close();
 }
