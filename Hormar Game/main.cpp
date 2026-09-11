@@ -1,16 +1,14 @@
-﻿#include "utils.hpp"
-#include "choice.hpp"
-#include "screen.hpp"
-#include "gameplay.hpp"
-#include "exitcodes.hpp"
-#include "objects.hpp"
+﻿// Copyright (c) Mela
 
-static void signature() {
-	std::cout << "Mon code est un art >w<" << std::endl;
-}
+#	include "utils.hpp"
+#	include "choice.hpp"
+#	include "screen.hpp"
+#	include "gameplay.hpp"
+#	include "exitcodes.hpp"
+#	include "objects.hpp"
  
 int main() {
-	windows_default();
+	console_setup("Hormar Game");
 
 	Player player;
 	Game game;
