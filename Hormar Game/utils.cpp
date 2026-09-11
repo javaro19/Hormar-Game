@@ -1,26 +1,35 @@
-#include "utils.hpp"
-#include "screen.hpp"
-#include "exitcodes.hpp"
-#include "objects.hpp"
+#	include "utils.hpp"
+#	include "screen.hpp"
+#	include "exitcodes.hpp"
+#	include "objects.hpp"
 
-#include <iostream>
-#include <limits>
-#include <chrono>
-#include <thread>
-#include <cstdlib>
-#include <cctype>
-#include <string>
-#include <ctime>
-#include <fstream>
-#include <random>
+#	include <iostream>
+#	include <limits>
+#	include <chrono>
+#	include <thread>
+#	include <cstdlib>
+#	include <cctype>
+#	include <string>
+#	include <fstream>
+#	include <random>
+#	include <ios>
+#	include <cstdio>
+#	include <unordered_map>
+#	include <algorithm>
+#	include <cassert>
+#	include <stdexcept>
+#	include <print>
 
 #ifdef _WIN32
 #	include <windows.h>
-#undef max
 #endif
 
+namespace detail {
+	static std::mt19937 gen(std::random_device{}());
+}
+
 void clean() {
-	std::cout.flush();
+	std::fflush(stdout);
 #ifdef _WIN32
 	HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
 	CONSOLE_SCREEN_BUFFER_INFO info;
@@ -30,59 +39,103 @@ void clean() {
 		COORD pos = { 0,0 };
 		FillConsoleOutputCharacter(h, ' ', size, pos, &charsWritten);
 		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &charsWritten);
+		SetConsoleTextAttribute(h, info.wAttributes);
 		SetConsoleCursorPosition(h, pos);
-	}
-	else {
-		std::cout << "\033[2J\033[H";
+	} else {
+		std::print("\033[0m\033[2J\033[H");
 	}
 #else
-	std::cout << "\033[2J\033[H";
+	std::print("\033[0m\033[2J\033[H");
 #endif
 }
 
-void wait_ms(int milisec) {
-	std::this_thread::sleep_for(std::chrono::milliseconds(milisec));
+void wait_ms(int ms) {
+	std::this_thread::sleep_for(std::chrono::milliseconds(ms));
 }
 
-void wait_s(int sec) {
-	std::this_thread::sleep_for(std::chrono::seconds(sec));
+void wait_s(int s) {
+	std::this_thread::sleep_for(std::chrono::seconds(s));
 }
 
 void input_clean() {
 	std::cin.clear();
-	if (std::cin.rdbuf()->in_avail() > 0) {
-		std::cin.ignore((std::numeric_limits<std::streamsize>::max()), '\n');
+	if (std::cin.peek() == EOF || std::cin.peek() == '\n') {
+		std::cin.ignore();
+	} else {
+		std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
 	}
 }
 
+void trim(std::string& s) {
+	auto not_space = [](unsigned char c) {return !isspace(c); };
+	s.erase(s.begin(), std::find_if(s.begin(), s.end(), not_space));
+	s.erase(std::find_if(s.rbegin(), s.rend(), not_space).base(), s.end());
+}
+
 void to_lower(std::string& s) {
+	static const std::unordered_map<unsigned char, unsigned char> pl_PL = {
+		{'Ą', 'ą'}, {'Ć', 'ć'}, {'Ę', 'e'},
+		{'Ł', 'ł'}, {'Ń', 'ń'}, {'Ó', 'ó'},
+		{'Ś', 'ś'}, {'Ź', 'ź'}, {'Ż', 'ż'}
+	};
+
 	for (auto& c : s) {
-		c = std::tolower(static_cast<unsigned char>(c));
+		auto it = pl_PL.find(static_cast<unsigned char>(c));
+		if (it != pl_PL.end()) c = static_cast<char>(it->second);
+		else c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
 	}
 }
 
 void to_upper(std::string& s) {
+	static const std::unordered_map<unsigned char, unsigned char> pl_PL = {
+		{'ą', 'Ą'}, {'ć', 'Ć'}, {'ę', 'Ę'},
+		{'ł', 'Ł'}, {'ń', 'Ń'}, {'ó', 'Ó'},
+		{'ś', 'Ś'}, {'ź', 'Ź'}, {'ż', 'Ż'}
+	};
+
 	for (auto& c : s) {
-		c = std::toupper(static_cast<unsigned char>(c));
+		auto it = pl_PL.find(static_cast<unsigned char>(c));
+		if (it != pl_PL.end()) c = static_cast<char>(it->second);
+		else c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
 	}
 }
 
-void windows_default() {
-	SetConsoleTitle(L"Hormar Game");
+void console_setup(const std::string& title) {
+	std::string t{ title };
+	trim(t);
+	if (t.empty()) throw std::invalid_argument("Title cannot be empty!");
+
+#ifdef _WIN32
+	SetConsoleTitleW(std::wstring(t.begin(), t.end()).c_str());
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
+#else
+	std::print("\033]0;" << t << "\007");
+	std::fflush(stdout);
+#endif // _WIN32
 }
 
-int random(int x, int y) {
-	static std::mt19937 gen(std::random_device{}());
-	std::uniform_int_distribution<> disc(x, y);
-	return disc(gen);
+[[nodiscard]] int irandom(int x, int y) {
+	assert(x <= y);
+	if (x > y) throw std::invalid_argument("x is greater than y!");
+
+	std::uniform_int_distribution<int> disc(x, y);
+	return disc(detail::gen);
+}
+
+[[nodiscard]] double frandom(double x, double y) {
+	assert(x <= y);
+	if (x > y) throw std::invalid_argument("x is greater than y!");
+
+	std::uniform_real_distribution<double> dist(x, y);
+	return dist(detail::gen);
 }
 
 void uid_registry(Player& player) {
 	std::ofstream file("registry.dat", std::ios::app);
 	if (!file.is_open()) {
-		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!" << "\n";
+		std::println(stderr, "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!");
+		get();
 		exit(OPEN_FILE_FAIL);
 	}
 
@@ -94,9 +147,8 @@ void uid_registry(Player& player) {
 void uid(Player& player) {
 	if (player.nickname == "JavarOwO") {
 		player.uid = 1902009;
-	}
-	else {
-		player.uid = random(100000, 999999);
+	} else {
+		player.uid = static_cast<unsigned int>(irandom(100000, 999999));
 	}
 
 	uid_registry(player);
@@ -105,14 +157,16 @@ void uid(Player& player) {
 int licence_check_system(Game& game) {
 	std::ifstream file("licence.dat");
 	if (!file.is_open()) {
-		std::cerr << "ERROR: Nie udalo sie otworzyc pliku zawierajacego klucz licencji!" << std::endl;
+		std::println(stderr, "ERROR: Nie udalo sie otworzyc pliku zawierajacego klucz licencji!");
+		get();
 		return OPEN_FILE_FAIL;
 	}
 
 	unsigned long long licence_key_from_file;
 	if (!(file >> licence_key_from_file)) {
 		file.close();
-		std::cerr << "ERROR: Plik licencji jest niepoprawny!" << std::endl;
+		std::println(stderr, "ERROR: Plik licencji jest niepoprawny!");
+		get();
 		return LICENSE_FILE_CORRUPT;  
 	}
 
@@ -122,8 +176,9 @@ int licence_check_system(Game& game) {
 		return OK;
 	}
 	else {
-		std::cerr << "ERROR: Niepoprawny klucz licencji!" << std::endl;
-		std::cerr << "\nZakup pelna wersje gry na stronie HormarRPG.pl" << std::endl;
+		std::println(stderr, "ERROR: Niepoprawny klucz licencji!");
+		std::println(stderr, "\nZakup pelna wersje gry na stronie HormarRPG.pl");
+		get();
 		return LICENCE_FAIL;
 	}
 
@@ -131,50 +186,66 @@ int licence_check_system(Game& game) {
 }
 
 void dev_opti() {
-	static auto start = std::chrono::high_resolution_clock::now();
+	static auto start{ std::chrono::high_resolution_clock::now() };
 
-	auto end = std::chrono::high_resolution_clock::now();
-	float delta_time = std::chrono::duration<float>(end - start).count();
+	auto end{ std::chrono::high_resolution_clock::now() };
+	float delta_time{ std::chrono::duration<float>(end - start).count() };
 	start = end;
 
-	float fps = 1.0f / delta_time;
+	if (delta_time <= 0.0f) {
+		delta_time = 0.00001f;
+	}
 
-	std::cout << "FPS: ";
-	if (fps > 1000000) std::cout << fps / 1000000 << "M";
-	else if (fps > 1000) std::cout << fps / 1000 << "K";
-	else std::cout << (int)fps;
-	std::cout << std::endl;
+	float fps{ 1.0f / delta_time };
+
+	std::print("FPS: ");
+	if (fps > 1000000.0f) std::print("{:.2f}M", fps / 1000000.0f);
+	else if (fps > 1000.0f) std::print("{:.2f}K", fps / 1000.0f);
+	else std::print("{}", static_cast<int>(fps));
+	std::println();
 }
 
 void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	std::cout << "\n\n\n ============================================= \n\n\n";
+	std::print("\n\n\n ============================================= \n\n\n");
 
-	std::cout << "   PL_UID : " << player.uid << "\n"
-		<< "   PL_NickName : " << player.nickname << "\n"
-		<< "   PL_Lvl : " << player.lvl << "\n"
-		<< "   PL_Exp : " << player.exp << "\n"
-		<< "   PL_Mora : " << player.mora << "\n"
-		<< "   PL_Hp : " << player.hp << "\n"
-		<< "   PL_Health_Potions : " << player.health_potions << "\n"
-		<< "   PL_Lottery_Tickets : " << player.lottery_tickets << "\n"
-		<< "   PL_Hit_Power : " << player.hit_power << "\n"
-		<< "   PL_Power_Score : " << player.power_score << "\n"
-		<< "   PL_Matches : " << player.matches << "\n"
-		<< "   PL_Wins : " << player.wins << "\n"
-		<< "   PL_Draws : " << player.draws << "\n"
-		<< "   PL_Escape : " << player.escape << "\n"
-		<< "   PL_Health : " << player.heal << "\n"
-		<< "   Game_Chapter : " << game.chapter << "\n"
-		<< "   PL_Equipment : ";
-	for (auto& slot : player.equipment) {
-		std::cout << slot << " | ";
-	}
+	std::print(
+		"   PL_UID : {}\n"
+		"   PL_NickName : {}\n"
+		"   PL_Lvl : {}\n"
+		"   PL_Exp : {}\n"
+		"   PL_Mora : {}\n"
+		"   PL_Hp : {}\n"
+		"   PL_Health_Potions : {}\n"
+		"   PL_Lottery_Tickets : {}\n"
+		"   PL_Hit_Power : {}\n"
+		"   PL_Power_Score : {}\n"
+		"   PL_Matches : {}\n"
+		"   PL_Wins : {}\n"
+		"   PL_Draws : {}\n"
+		"   PL_Escape : {}\n"
+		"   PL_Health : {}\n"
+		"   Game_Chapter : {}\n"
+		"   PL_Equipment : ",
+		player.uid, player.nickname, player.lvl, player.exp, player.mora,
+		player.hp, player.health_potions, player.lottery_tickets, player.hit_power,
+		player.power_score, player.matches, player.wins, player.draws,
+		player.escape, player.heal, game.chapter
+	);
 
-	std::cout << "\n\n\n ============================================= \n\n\n";
+	std::ranges::for_each(player.equipment, [](auto& slot) {
+		std::print("{} | ", slot);
+	});
 
-	input_clean();
-	std::cin.get();
+	std::print("\n\n\n ============================================= \n\n\n");
+
+	get();
 	clean();
 
 	game_menu(player, game, enemy, bprice);
+}
+
+void get() {
+	std::string dummy{};
+
+	std::getline(std::cin, dummy);
 }

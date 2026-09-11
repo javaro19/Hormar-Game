@@ -1,38 +1,48 @@
-#include "screen.hpp"
-#include "utils.hpp"
-#include "gameplay.hpp"
-#include "choice.hpp"
-#include "exitcodes.hpp"
-#include "objects.hpp"
+#	include "screen.hpp"
+#	include "utils.hpp"
+#	include "gameplay.hpp"
+#	include "choice.hpp"
+#	include "exitcodes.hpp"
+#	include "objects.hpp"
 
-#include <iostream>
-#include <string>
-#include <cstdlib>
-#include <vector>
+#	include <string>
+#	include <cstdlib>
+#	include <print>
+#	include <cstdio>
+#	include <cstddef>
+#	include <algorithm>
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok = false;
-	std::string header_game_name = game.NAME[0];
+	bool ok{ false };
+	std::string header_game_name = static_cast<std::string>(game.NAME[0]);
 	to_upper(header_game_name);
 
 	do {
 		clean();
 
-		std::cout << "===========================\n"
-			<< "       " << header_game_name << "\n"
-			<< "===========================\n\n"
-			<< "  Postac: " << player.nickname << "\n"
-			<< "  Akt: " << game.chapter << " / 4\n"
-			<< "  Mora: " << player.mora << "\n"
-			<< "  Poziom postaci: " << player.lvl << "\n"
-			<< "  HP: " << player.hp << " / 100\n\n"
-			<< "===========================\n\n\n"
-			<< "  1. Walka\n"
-			<< "  2. Apteczka\n"
-			<< "  3. Ekwipunek\n"
-			<< "  4. Bazar\n"
-			<< "  5. Statystyki\n"
-			<< "  0. Wyjscie\n";
+		std::print(
+			"===========================\n"
+			"       {}\n"
+			"===========================\n\n"
+			"  Postac: {}\n"
+			"  Akt: {} / 4\n"
+			"  Mora: {}\n"
+			"  Poziom postaci: {}\n"
+			"  HP: {} / 100\n\n"
+			"===========================\n\n\n"
+			"  1. Walka\n"
+			"  2. Apteczka\n"
+			"  3. Ekwipunek\n"
+			"  4. Bazar\n"
+			"  5. Statystyki\n"
+			"  0. Wyjscie\n",
+			header_game_name,
+			player.nickname,
+			game.chapter,
+			player.mora,
+			player.lvl,
+			player.hp
+		);
 
 		ok = menu_choice(player, game, enemy, bprice);
 
@@ -40,38 +50,40 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 }
 
 void loading_screen_s(int dot) {
-	std::cout << " L O A D I N G" << std::endl;
-	std::cout << "[ ";
+	std::println(" L O A D I N G");
+	std::print("[ ");
 
-	for (int i = 1; i <= 11; ++i) {
-		std::cout << "." << std::flush;
+	for (size_t i{ 0 }; i < 10; ++i) {
+		std::print(".");
+		std::fflush(stdout);
 		wait_s(dot);
 	}
 
-	std::cout << " ]";
+	std::print(" ]");
 }
 
 void loading_screen_ms(int dot) {
-	std::cout << " L O A D I N G" << std::endl;
-	std::cout << "[ ";
+	std::println(" L O A D I N G");
+	std::print("[ ");
 
-	for (int i = 1; i <= 11; ++i) {
-		std::cout << "." << std::flush;
+	for (size_t i{ 0 }; i < 10; ++i) {
+		std::print(".");
+		std::fflush(stdout);
 		wait_ms(dot);
 	}
 
-	std::cout << " ]";
+	std::print(" ]");
 }
 
 void welcome_screen(Game& game) {
 	clean();
-	std::string space = " ";
+	std::string space{ " " };
 
-	for (char c : game.NAME[1]) {
-		std::cout << space << c << std::flush << std::endl;
+	std::ranges::for_each(game.NAME[1], [&](char c) {
+		std::println("{}{}", space, c);
 		space += " ";
 		wait_ms(350);
-	}
+	});
 
 	wait_s(3);
 
@@ -81,56 +93,57 @@ void welcome_screen(Game& game) {
 void start_history(Player& player, Game& game) {
 	clean();
 
-	std::string text1 = "Pewnego razu " + player.nickname + ", najlepszy wojownik krolestwa,\ndostal zadanie od dowodcy: zabic smoka zwanego Kribblerem,\nktory terroryzowal pobliskie wioski.\nZadanie bylo ekstremalnie niebezpieczne,\nale on nie zawahal sie ani przez chwile.";
+	std::string text1{ "Pewnego razu " + player.nickname + ", najlepszy wojownik krolestwa,\ndostal zadanie od dowodcy: zabic smoka zwanego Kribblerem,\nktory terroryzowal pobliskie wioski.\nZadanie bylo ekstremalnie niebezpieczne,\nale on nie zawahal sie ani przez chwile." };
 
-	std::string text2 = "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli,\ngdzies na poludnie od miasta zwanego Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie.";
+	std::string text2{ "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli,\ngdzies na poludnie od miasta zwanego Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie." };
 
-	std::string text3 = "W trakcie wyprawy napotkal on jednak wiele niebezpieczenstw.\nBy pokonac Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany...";
+	std::string text3{ "W trakcie wyprawy napotkal on jednak wiele niebezpieczenstw.\nBy pokonac Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany..." };
 
-	std::string text4 = "Gra " + game.NAME[0] + " opiera sie na klasycznym systemie RPG.\nProducentem i wydawca jest studio " + game.STUDIO + "\nWszelkie prawa zastrzezone.";
+	std::string text4{ "Gra " + static_cast<std::string>(game.NAME[0]) + " opiera sie na klasycznym systemie RPG.\nProducentem i wydawca jest studio " + static_cast<std::string>(game.STUDIO) + "\nWszelkie prawa zastrzezone." };
 
-	std::string text5 = "Powodzenia, " + player.nickname + "!";
+	std::string text5{ "Powodzenia, " + player.nickname + "!" };
 
-	int load_time_1 = 65 + rand() % 21;
+	int load_time_1{ irandom(65, 85) };
 
-	for (char c : text1) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text1, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	wait_s(2);
 
-	for (char c : text2) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text2, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	wait_s(2);
 
-	for (char c : text3) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text3, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	wait_s(1);
 
-	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n";
+	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
 
-	input_clean();
-
-	std::cin.get();
+	get();
 
 	clean();
 
@@ -140,24 +153,26 @@ void start_history(Player& player, Game& game) {
 
 	clean();
 
-	for (char c : text4) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text4, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
 	wait_s(4);
 
 	clean();
 
-	for (char c : text5) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text5, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(65);
-	}
+	});
 
 	wait_s(1);
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	loading_screen_s(1);
@@ -170,57 +185,59 @@ void start_history(Player& player, Game& game) {
 void game_over_screen(Player& player, Game& game) {
 	clean();
 
-	std::string text1 = "Mimo ze " + player.nickname + " polegl podczas swojej\nbohaterskiej wedrowki, jego odwaga pozostanie w pamieci.\nKrolestwo oplakuje swojego najlepszego wojownika.";
+	std::string text1{ "Mimo ze " + player.nickname + " polegl podczas swojej\nbohaterskiej wedrowki, jego odwaga pozostanie w pamieci.\nKrolestwo oplakuje swojego najlepszego wojownika." };
 
-	std::string text2 = "Kribbler, smok z piekla rodem, odebral mu zycie.\nAle legenda o dzielnym lowcy potworow nigdy nie zginie.";
+	std::string text2{ "Kribbler, smok z piekla rodem, odebral mu zycie.\nAle legenda o dzielnym lowcy potworow nigdy nie zginie." };
 
-	std::string text3 = "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player.nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni.";
+	std::string text3{ "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player.nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni." };
 
-	std::string text4 = "Dziekujemy za gre w " + game.NAME[0] + ".\nCale studio " + game.STUDIO + " docenia Twoja odwage i poswiecenie dla krolestwa!";
+	std::string text4{ "Dziekujemy za gre w " + static_cast<std::string>(game.NAME[0]) + ".\nCale studio " + static_cast<std::string>(game.STUDIO) + " docenia Twoja odwage i poswiecenie dla krolestwa!" };
 
-	for (char c : text1) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text1, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	wait_s(2);
 
-	for (char c : text2) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text2, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	for (int i = 0; i <= 3; ++i) {
-		std::cout << "\n";
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
 	}
 
 	wait_s(2);
 
-	for (char c : text3) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text3, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
 	wait_s(1);
 
-	std::cout << "\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n";
+	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
 
-	input_clean();
-
-	std::cin.get();
+	get();
 
 	clean();
 
-	for (char c : text4) {
-		std::cout << c << std::flush;
+	std::ranges::for_each(text4, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
 		wait_ms(50);
-	}
+	});
 
-	std::cout << "\n";
+	std::println();
 
 	exit(OK);
 }
@@ -230,7 +247,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
 	size_t sztylet_count = 0, kusza_count = 0, jad_potwora_count = 0, kolczuga_count = 0, ostrze_count = 0;
 
-	for (auto& slot : player.equipment) {
+	std::ranges::for_each(player.equipment, [&](auto& slot) {
 		switch (slot) {
 		case SZTYLET_ID:
 			sztylet_count++;
@@ -248,54 +265,73 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			ostrze_count++;
 			break;
 		}
-	}
+	});
 
-	std::cout << "===========================\n"
-		<< "        EKWIPUNEK     \n"
-		<< "===========================\n\n"
-		<< "  Mikstura zdrowia: x" << player.health_potions << "\n"
-		<< "  Los na loterie: x" << player.lottery_tickets << "\n"
-		<< "  Sztylet: x" << sztylet_count << "\n"
-		<< "  Kusza: x" << kusza_count << "\n"
-		<< "  Jad Potwora: x" << jad_potwora_count << "\n"
-		<< "  Kolczuga: x" << kolczuga_count << "\n"
-		<< "  Ostrze: x" << ostrze_count << "\n\n"
-		<< "===========================\n\n\n\n"
-		<< "Kliknij dowolny przycisk aby wrocic\n";
+	std::print(
+		"===========================\n"
+		"        EKWIPUNEK     \n"
+		"===========================\n\n"
+		"  Mikstura zdrowia: x{}\n"
+		"  Los na loterie: x{}\n"
+		"  Sztylet: x{}\n"
+		"  Kusza: x{}\n"
+		"  Jad Potwora: x{}\n"
+		"  Kolczuga: x{}\n"
+		"  Ostrze: x{}\n\n"
+		"===========================\n\n\n\n"
+		"Kliknij dowolny przycisk aby wrocic\n",
+		player.health_potions,
+		player.lottery_tickets,
+		sztylet_count,
+		kusza_count,
+		jad_potwora_count,
+		kolczuga_count,
+		ostrze_count
+	);
 
-	input_clean();
-
-	std::cin.get();
+	get();
 
 	game_menu(player, game, enemy, bprice);
 }
 
 void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	player.power_score = (double)player.hit_power * player.hit_power / (player.max_hp + 50);
+	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
 
-	std::cout << "=====================================\n"
-		<< "         STATYSTYKI     \n"
-		<< "=====================================\n\n"
-		<< "  Nick: " << player.nickname << "\n"
-		<< "  Akt: " << game.chapter << "\n"
-		<< "  Mora: " << player.mora << "\n"
-		<< "  Poziom postaci: " << player.lvl << "\n"
-		<< "  Punkty doswiadczenia: " << player.exp << "\n"
-		<< "  HP: " << player.hp << " / 100\n"
-		<< "  Moc uderzenia: " << player.hit_power << "\n"
-		<< std::fixed << std::setprecision(2)
-		<< "  Wskaznik mocy: " << player.power_score << "\n"
-		<< "  Rozegrane walki: " << player.matches << "\n"
-		<< "  Wygrane walki: " << player.wins << "\n"
-		<< "  Zremisowane walki: " << player.draws << "\n"
-		<< "  Porzucone walki: " << player.escape << "\n"
-		<< "  Uzyte mikstury leczace: " << player.heal << "\n\n"
-		<< "=====================================\n\n\n\n"
-		<< "Kliknij dowolny przycisk aby wrocic\n";
+	std::print(
+		"=====================================\n"
+		"         STATYSTYKI     \n"
+		"=====================================\n\n"
+		"  Nick: {}\n"
+		"  Akt: {}\n"
+		"  Mora: {}\n"
+		"  Poziom postaci: {}\n"
+		"  Punkty doswiadczenia: {}\n"
+		"  HP: {} / 100\n"
+		"  Moc uderzenia: {}\n"
+		"  Wskaznik mocy: {:.2f}\n"
+		"  Rozegrane walki: {}\n"
+		"  Wygrane walki: {}\n"
+		"  Zremisowane walki: {}\n"
+		"  Porzucone walki: {}\n"
+		"  Uzyte mikstury leczace: {}\n\n"
+		"=====================================\n\n\n\n"
+		"Kliknij dowolny przycisk aby wrocic\n",
+		player.nickname,
+		game.chapter,
+		player.mora,
+		player.lvl,
+		player.exp,
+		player.hp,
+		player.hit_power,
+		player.power_score,
+		player.matches,
+		player.wins,
+		player.draws,
+		player.escape,
+		player.heal
+	);
 
-	input_clean();
-
-	std::cin.get();
+	get();
 
 	game_menu(player, game, enemy, bprice);
 }
@@ -306,14 +342,18 @@ void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	do {
 		clean();
 
-		std::cout << "===========================\n"
-			<< "        APTECZKA     \n"
-			<< "===========================\n\n"
-			<< "  HP: " << player.hp << " / 100\n"
-			<< "  Mikstura zdrowia: x" << player.health_potions << "\n\n"
-			<< "===========================\n\n\n"
-			<< "  1. Uzyj mikstury\n"
-			<< "  2. Powrot\n";
+		std::print(
+			"===========================\n"
+			"        APTECZKA     \n"
+			"===========================\n\n"
+			"  HP: {} / 100\n"
+			"  Mikstura zdrowia: x{}\n\n"
+			"===========================\n\n\n"
+			"  1. Uzyj mikstury\n"
+			"  2. Powrot\n",
+			player.hp,
+			player.health_potions
+		);
 
 		ok = healing_choice(player, game, enemy, bprice);
 
@@ -326,17 +366,93 @@ void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	do {
 		clean();
 
-		std::cout << "===========================\n"
-			<< "          BAZAR       \n"
-			<< "===========================\n\n\n"
-			<< "  1. Kowal Borko\n"
-			<< "  2. Mag Lahib\n"
-			<< "  3. Tropicielka Zireael\n"
-			<< "  4. Kanciarz Mietek\n"
-			<< "  5. Alchemik Ronin\n"
-			<< "  0. Powrot\n";
+		std::print(
+			"===========================\n"
+			"          BAZAR       \n"
+			"===========================\n\n\n"
+			"  1. Kowal Borko\n"
+			"  2. Mag Lahib\n"
+			"  3. Tropicielka Zireael\n"
+			"  4. Kanciarz Mietek\n"
+			"  5. Alchemik Ronin\n"
+			"  0. Powrot\n"
+		);
 
 		ok = bazar_choice(player, game, enemy, bprice);
 
 	} while (!ok);
+}
+
+void chapter2_history(Player& player, Game& game) {
+	clean();
+
+	std::string text1{ "Po krwawych starciach " + player.nickname + " przedral sie przez szpony ghuli,\nktorych wycie wciaz dzwieczalo mu w uszach.\nLecz przed nim czekalo cos gorszego:\nCmentarzysko Szerpow, ziemia przeklęta,\ngdzie kosci dawno poleglych wojownikow\nposwiecaly sie wsciekloscia na kazdego, kto odwazyl sie tam wkroczyc." };
+	
+	std::string text2{ "Droga przez zagajnik Ghuli zostawila na nim swoj znak.\nGdzies w mroku walki " + player.nickname + " zgubil swoje wilcze amulety,\nrelikwie, ktore dotychczas darzyly go sila niezachwianego drapieznika.\nCzul, jak moc odplywa z jego zyl,\nslabszy niz kiedykolwiek wczesniej na tej przeklętej wyprawie." };
+	
+	std::string text3{ "Na skraju cmentarzyska natknal sie na cos, co przyprawilo go o ciarki:\nszczatki dwudziestu wojownikow, dawno rozszarpanych przez czas i bestie,\nktorzy niegdys ruszyli z ta sama, przeklęta misja - zabic Kribblera.\nWyruszyli, gdy potwor ledwie szturmowal pierwsza z siedmiu wiosek.\nTeraz, gdy plomienie pochlanialy juz siodma i ostatnia,\nich kosci lezaly w cichym ostrzezeniu, niemym swiadectwem porazki." };
+	
+	std::string text4{ "Z ich zgnilych sakw " + player.nickname + " wyrwal szesc mikstur zdrowia\noraz tysiac dwiescie mory, zlote monety przesiaknięte smrodem smierci.\nWiedzial jednak, ze czas sie wyczerpuje:\nostatnia wioska plonela coraz jasniej na horyzoncie,\na kazdy oddech, ktory tracil tutaj, mogl byc tym, ktory zdecyduje o jej zagladzie." };
+
+	int load_time_1{ irandom(65, 85) };
+
+	std::ranges::for_each(text1, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
+		wait_ms(50);
+	});
+
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
+	}
+
+	wait_s(2);
+
+	std::ranges::for_each(text2, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
+		wait_ms(50);
+	});
+
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
+	}
+
+	wait_s(2);
+
+	std::ranges::for_each(text3, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
+		wait_ms(50);
+	});
+
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
+	}
+
+	wait_s(2);
+
+	std::ranges::for_each(text4, [](char c) {
+		std::print("{}", c);
+		std::fflush(stdout);
+		wait_ms(50);
+	});
+
+	for (size_t i{ 0 }; i <= 3; ++i) {
+		std::println();
+	}
+
+	wait_s(1);
+
+	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
+
+	get();
+
+	clean();
+
+	loading_screen_ms(load_time_1);
+
+	wait_s(3);
+
+	clean();
 }
