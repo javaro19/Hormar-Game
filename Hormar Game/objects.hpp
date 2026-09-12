@@ -1,55 +1,55 @@
 #pragma once
 
-#include <vector>
-#include <string>
-#include <string_view>
-#include <array>
+#	include <vector>
+#	include <string>
+#	include <string_view>
+#	include <array>
 
 struct Player {
-	std::string nickname;
-	unsigned int uid = 0;
-	unsigned int mora = 1000;
-	int hp = 100;
-	unsigned int max_hp = 100;
-	unsigned int exp = 100;
-	unsigned int lvl = 1;
-	unsigned int health_potions = 1;
-	unsigned int lottery_tickets = 0;
-	unsigned int hit_power = 15;
-	unsigned int matches = 0;
-	unsigned int wins = 0;
-	unsigned int draws = 0;
-	unsigned int escape = 0;
-	unsigned int heal = 0;
-	int reputation = 100;
-	double power_score = (double)hit_power * hit_power / (max_hp + 50);
-	std::vector<int> equipment = { 0,0,0,0,0,0 };
+	std::string nickname{};
+	unsigned int uid{ 0 };
+	unsigned int mora{ 1000 };
+	int hp{ 100 };
+	unsigned int max_hp{ 100 };
+	unsigned int exp{ 100 };
+	unsigned int lvl{ 1 };
+	unsigned int health_potions{ 1 };
+	unsigned int lottery_tickets{ 0 };
+	unsigned int hit_power{ 15 };
+	unsigned int matches{ 0 };
+	unsigned int wins{ 0 };
+	unsigned int draws{ 0 };
+	unsigned int escape{ 0 };
+	unsigned int heal{ 0 };
+	int reputation{ 100 };
+	double power_score{ static_cast<double>(hit_power) * static_cast<double>(hit_power) / (static_cast<double>(max_hp) + 50.0) };
+	std::vector<int> equipment{ 0,0,0,0,0,0,0,0,0,0,0,0 };
 };
 
 struct Game {
-	const std::array<std::string, 2> NAME = { "Hormar Game", "Hormar - Game" };
-	const std::string AUTHOR = "JavarOwO";
-	const std::string STUDIO = "Javar S.A.";
-	const unsigned long long LICENCE_KEY = 816785631;
-	const double VERSION = 0.7;
-	unsigned int chapter = 1;
+	const std::array<std::string_view, 2> NAME{ "Hormar Game", "Hormar - Game" };
+	const std::string_view AUTHOR{ "Mela" };
+	const std::string_view STUDIO{ "Mela S.A." };
+	const unsigned long long LICENCE_KEY{ 816785631 };
+	const double VERSION{ 0.7 };
+	unsigned int chapter{ 1 };
 };
 
 struct Enemy {
-	unsigned int hit_power_base = 5;
-	const std::array<std::string_view, 10> ENEMIES_LIST = { "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Oz", "Szkielet", "Szerp" };
-	const std::array<std::string_view, 5> HEROES_LIST = { "Lunar Ecalim", "Prime Domine", "Javar", "Yuki Myska", "Eder" };
+	unsigned int hit_power_base{ 5 };
+	const std::array<std::string_view, 10> ENEMIES_LIST{ "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Ozhi", "Szkielet", "Szerp" };
+	const std::array<std::string_view, 5> HEROES_LIST{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
 };
 
 struct BazarPrice {
-	const int SZTYLET = 260;
-	const int KUSZA = 713;
-	const int JAD_POTWORA = 415;
-	const int KOLCZUGA = 432;
-	const int OSTRZE = 245;
-	const int HEAL_POTION = 540;
-	const int LOTTERY_TICKET = 450;
-	const int POWER_AMULET = 3500;
+	const int SZTYLET{ 260 };
+	const int KUSZA{ 713 };
+	const int JAD_POTWORA{ 415 };
+	const int KOLCZUGA{ 432 };
+	const int OSTRZE{ 245 };
+	const int HEAL_POTION{ 540 };
+	const int LOTTERY_TICKET{ 450 };
+	const int POWER_AMULET{ 3500 };
 };
 
 enum itemID {
