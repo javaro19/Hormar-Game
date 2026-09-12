@@ -208,7 +208,7 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 
 void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     unsigned int choice{};
-    unsigned int win_number{ irandom(1, 10) };
+    unsigned int win_number{ static_cast<unsigned int>(irandom(1, 10)) };
     const unsigned int WIN_REWARD{ 1500 };
 
     clean();
