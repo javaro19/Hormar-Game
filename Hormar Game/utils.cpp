@@ -34,11 +34,11 @@ void clean() {
 	HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
 	CONSOLE_SCREEN_BUFFER_INFO info;
 	if (GetConsoleScreenBufferInfo(h, &info)) {
-		DWORD charsWritten;
+		DWORD chars_written;
 		DWORD size = info.dwSize.X * info.dwSize.Y;
 		COORD pos = { 0,0 };
-		FillConsoleOutputCharacter(h, ' ', size, pos, &charsWritten);
-		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &charsWritten);
+		FillConsoleOutputCharacter(h, ' ', size, pos, &chars_written);
+		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &chars_written);
 		SetConsoleTextAttribute(h, info.wAttributes);
 		SetConsoleCursorPosition(h, pos);
 	} else {
@@ -67,7 +67,7 @@ void input_clean() {
 }
 
 void trim(std::string& s) {
-	auto not_space = [](unsigned char c) {return !isspace(c); };
+	auto not_space = [](unsigned char c) { return !std::isspace(c); };
 	s.erase(s.begin(), std::find_if(s.begin(), s.end(), not_space));
 	s.erase(std::find_if(s.rbegin(), s.rend(), not_space).base(), s.end());
 }
@@ -81,13 +81,16 @@ void to_lower(std::string& s) {
 
 	for (auto& c : s) {
 		auto it = pl_PL.find(static_cast<unsigned char>(c));
-		if (it != pl_PL.end()) c = static_cast<char>(it->second);
-		else c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+		if (it != pl_PL.end()) {
+			c = static_cast<char>(it->second);
+		} else {
+			c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+		}
 	}
 }
 
 void to_upper(std::string& s) {
-	static const std::unordered_map<unsigned char, unsigned char> pl_PL = {
+	static const std::unordered_map<unsigned char, unsigned char> pl_PL{
 		{'ą', 'Ą'}, {'ć', 'Ć'}, {'ę', 'Ę'},
 		{'ł', 'Ł'}, {'ń', 'Ń'}, {'ó', 'Ó'},
 		{'ś', 'Ś'}, {'ź', 'Ź'}, {'ż', 'Ż'}
@@ -95,29 +98,36 @@ void to_upper(std::string& s) {
 
 	for (auto& c : s) {
 		auto it = pl_PL.find(static_cast<unsigned char>(c));
-		if (it != pl_PL.end()) c = static_cast<char>(it->second);
-		else c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+		if (it != pl_PL.end()) {
+			c = static_cast<char>(it->second);
+		} else {
+			c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+		}
 	}
 }
 
 void console_setup(const std::string& title) {
 	std::string t{ title };
 	trim(t);
-	if (t.empty()) throw std::invalid_argument("Title cannot be empty!");
+	if (t.empty()) {
+		throw std::invalid_argument("Title cannot be empty!");
+	}
 
 #ifdef _WIN32
 	SetConsoleTitleW(std::wstring(t.begin(), t.end()).c_str());
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
 #else
-	std::print("\033]0;" << t << "\007");
+	std::print("\033]0;{}\007", t);
 	std::fflush(stdout);
 #endif // _WIN32
 }
 
 [[nodiscard]] int irandom(int x, int y) {
 	assert(x <= y);
-	if (x > y) throw std::invalid_argument("x is greater than y!");
+	if (x > y) {
+		throw std::invalid_argument("x is greater than y!");
+	}
 
 	std::uniform_int_distribution<int> disc(x, y);
 	return disc(detail::gen);
@@ -125,7 +135,9 @@ void console_setup(const std::string& title) {
 
 [[nodiscard]] double frandom(double x, double y) {
 	assert(x <= y);
-	if (x > y) throw std::invalid_argument("x is greater than y!");
+	if (x > y) {
+		throw std::invalid_argument("x is greater than y!");
+	}
 
 	std::uniform_real_distribution<double> dist(x, y);
 	return dist(detail::gen);

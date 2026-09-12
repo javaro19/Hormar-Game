@@ -14,7 +14,7 @@
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	bool ok{ false };
-	std::string header_game_name = static_cast<std::string>(game.NAME[0]);
+	std::string header_game_name{ static_cast<std::string>(game.NAME[0]) };
 	to_upper(header_game_name);
 
 	do {
@@ -245,24 +245,28 @@ void game_over_screen(Player& player, Game& game) {
 void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	clean();
 
-	size_t sztylet_count = 0, kusza_count = 0, jad_potwora_count = 0, kolczuga_count = 0, ostrze_count = 0;
+	size_t sztylet_count{ 0 },
+		kusza_count{ 0 },
+		jad_potwora_count{ 0 },
+		kolczuga_count{ 0 },
+		ostrze_count{ 0 };
 
 	std::ranges::for_each(player.equipment, [&](auto& slot) {
 		switch (slot) {
 		case SZTYLET_ID:
-			sztylet_count++;
+			++sztylet_count;
 			break;
 		case KUSZA_ID:
-			kusza_count++;
+			++kusza_count;
 			break;
 		case JAD_POTWORA_ID:
-			jad_potwora_count++;
+			++jad_potwora_count;
 			break;
 		case KOLCZUGA_ID:
-			kolczuga_count++;
+			++kolczuga_count;
 			break;
 		case OSTRZE_ID:
-			ostrze_count++;
+			++ostrze_count;
 			break;
 		}
 	});
@@ -337,7 +341,7 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 }
 
 void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok = false;
+	bool ok{ false };
 
 	do {
 		clean();
@@ -361,7 +365,7 @@ void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 }
 
 void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok = false;
+	bool ok{ false };
 
 	do {
 		clean();
