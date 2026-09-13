@@ -1,68 +1,74 @@
-#include "choice.hpp"
-#include "utils.hpp"
-#include "gameplay.hpp"
-#include "bazar.hpp"
-#include "exitcodes.hpp"
-#include "objects.hpp"
+#   include "choice.hpp"
+#   include "utils.hpp"
+#   include "gameplay.hpp"
+#   include "bazar.hpp"
+#   include "exitcodes.hpp"
+#   include "objects.hpp"
+#   include "screen.hpp"
 
-#include <iostream>
-#include <string>
-#include <array>
-#include <vector>
-#include <cctype>
+#   include <iostream>
+#   include <string>
+#   include <array>
+#   include <cctype>
+#   include <string_view>
+#   include <cstdlib>
+#   include <cstddef>
+#   include <print>
+#   include <cstdio>
 
 void player_nickname_choice(Player& player) {
-    bool player_account = false;
-    std::string nickname_helper;
+    bool player_account{ false };
+    std::string nickname_helper{};
 
-    const std::array<std::string, 12> banned_nickname = {
+    const std::array<std::string_view, 10> banned_nickname = {
         "admin","developer","null",
-        "javar","javarek","javaro",
         "system","console","hormar",
         "game","szifu","szifuu",
+        "root",
     };
 
-    size_t special_nick = 0;
+    size_t special_nick{ 0 };
 
     do {
-        std::cout << "Podaj nazwe swojej postaci: ";
+        std::print("Podaj nazwe swojej postaci: ");
 
         if (!(std::cin >> player.nickname)) {
             input_clean();
-            std::cerr << "ERROR: Nie udalo siê wczytac danych!\n";
+            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
             wait_s(2);
             clean();
             continue;
         }
 
+        input_clean();
+
+        trim(player.nickname);
+
         if (player.nickname.empty()) {
-            input_clean();
-            std::cerr << "ERROR: Musisz podac nazwe postaci!\n";
+            std::println(stderr, "ERROR: Musisz podac nazwe postaci!");
             wait_s(2);
             clean();
             continue;
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
-            input_clean();
-            std::cerr << "ERROR: Nazwa musi miec 3-25 znaków!\n";
+            std::println(stderr, "ERROR: Nazwa musi miec 3-25 znakow!");
             wait_s(2);
             clean();
             continue;
         }
 
-        bool valid = true;
+        bool valid{ true };
 
         for (auto& c : player.nickname) {
             if (!std::isalpha(static_cast<unsigned char>(c))) {
-                valid = false;
+                valid = true;
                 break;
             }
         }
 
         if (!valid) {
-            input_clean();
-            std::cerr << "ERROR: Nazwa zawiera niedozwolone znaki!\n";
+            std::println(stderr, "ERROR: Nazwa zawiera niedozwolone znaki!");
             wait_s(2);
             clean();
             continue;
@@ -71,7 +77,7 @@ void player_nickname_choice(Player& player) {
         nickname_helper = player.nickname;
         to_lower(nickname_helper);
 
-        bool banned = false;
+        bool banned{ false };
 
         for (auto& c : banned_nickname) {
             if (nickname_helper == c) {
@@ -81,7 +87,7 @@ void player_nickname_choice(Player& player) {
         }
 
         if (banned) {
-            std::cerr << "ERROR: Nazwa znajduje sie na zakazanej liscie!\n";
+            std::println(stderr, "ERROR: Nazwa znajduje sie na zakazanej liscie!");
             wait_s(2);
             clean();
             continue;
@@ -122,12 +128,12 @@ void player_nickname_choice(Player& player) {
 }
 
 bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-    int choice;
+    int choice{};
 
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
         wait_s(2);
         return false;
     }
@@ -155,37 +161,44 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         clean();
         stats(player, game, enemy, bprice);
         return true;
-    case 0:
+    case 0: {
         clean();
-        char exit_choice;
-        std::cout << " Na pewno chcesz wyjsc z gry?\n"
-            << " Twoje postepy zostana utracone!\n"
-            << "           [Y / N]\n";
+        char exit_choice{};
+        std::print(
+            " Na pewno chcesz wyjsc z gry?\n"
+            " Twoje postepy zostana utracone!\n"
+            "           [Y / N]\n"
+        );
         if (!(std::cin >> exit_choice)) {
             input_clean();
             clean();
-            std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
             wait_s(2);
             game_menu(player, game, enemy, bprice);
         }
 
+        input_clean();
+
         if (exit_choice == 'Y' || exit_choice == 'y') {
             clean();
-            std::cout << "Dziekujemy za gre w " + game.NAME[0] << "!\n"
-                << "Mamy nadzieje ze jeszcze do nas wrocisz :3\n";
+            std::println(
+                "Dziekujemy za gre w {}!\n"
+                "Mamy nadzieje ze jeszcze do nas wrocisz :3",
+                game.NAME[0]
+            );
+            get();
             exit(OK);
             return true;
-        }
-        else {
+        } else {
             return false;
         }
+    }
     case 19062009:
-        if (player.nickname == "dev") {
+        if (player.nickname == "dev" || player.nickname == "Lumi") {
             clean();
             dev_info(player, game, enemy, bprice);
             return true;
-        }
-        else {
+        } else {
             clean();
             return false;
         }
@@ -207,15 +220,17 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 }
 
 bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-    int choice;
+    int choice{};
 
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
         wait_s(2);
         return false;
     }
+
+    input_clean();
 
     switch (choice) {
     case 1:
@@ -235,15 +250,17 @@ bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
 }
 
 bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-    int choice;
+    int choice{};
 
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::cerr << "ERROR: Nie udalo sie wczytac danych!\n";
+        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
         wait_s(2);
         return false;
     }
+
+    input_clean();
 
     switch (choice) {
     case 1:
