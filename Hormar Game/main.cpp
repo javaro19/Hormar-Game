@@ -9,13 +9,15 @@
 int main() {
 	console_setup("Hormar Game");
 
-	Player player;
-	Game game;
-	Enemy enemy;
-	BazarPrice bprice;
+	Player player{};
+	Game game{};
+	Enemy enemy{};
+	BazarPrice bprice{};
 
-	int result = licence_check_system(game);
-	if (result != OK) return result;
+	int result{ licence_check_system(game) };
+	if (result != OK) {
+		return result;
+	}
 
 	welcome_screen(game);
 
