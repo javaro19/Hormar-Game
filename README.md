@@ -7,7 +7,7 @@
 **Project Name:** Hormar Game  
 **Genre:** Console RPG  
 **Language:** C++  
-**Developer:** Karol Kołodziej (JavarOwO)  
+**Developer:** Amelia Misiek (Mela)
 
 ## About
 Early version of modern Hormar Game based on classic RPG systems  
@@ -17,4 +17,4 @@ Early version of modern Hormar Game based on classic RPG systems
 - **STL**
 - **Custom Libraries**
 
-&copy; 2026 Karol Kołodziej
+&copy; 2026 Amelia Misiek
