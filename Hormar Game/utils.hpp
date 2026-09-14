@@ -1,32 +1,21 @@
 #pragma once
 
-#include "screen.hpp"
-#include "exitcodes.hpp"
-#include "objects.hpp"
-
-#include <iostream>
-#include <limits>
-#include <chrono>
-#include <thread>
-#include <cstdlib>
-#include <cctype>
-#include <string>
-
-#ifdef _WIN32
-#	include <windows.h>
-#undef max
-#endif
+#	include "objects.hpp"
+#	include <string>
 
 void clean();
 void wait_ms(int milisec);
 void wait_s(int sec);
 void input_clean();
+void trim(std::string& s);
 void to_lower(std::string& s);
 void to_upper(std::string& s);
-void windows_default();
-int random(int x, int y);
+void console_setup(const std::string& title);
+int irandom(int x, int y);
+double frandom(double x, double y);
 void uid_registry(Player& player);
 void uid(Player& player);
 int licence_check_system(Game& game);
 void dev_opti();
 void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void get();
