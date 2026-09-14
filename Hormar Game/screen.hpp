@@ -1,14 +1,6 @@
 #pragma once
 
-#	include "utils.hpp"
-#	include "exitcodes.hpp"
 #	include "objects.hpp"
-
-#	include <iostream>
-#	include <string>
-#	include <cstdlib>
-#	include <vector>
-#	include <string_view>
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void welcome_screen(Game& game);
