@@ -30,7 +30,7 @@ struct Game {
 	const std::array<std::string_view, 2> NAME{ "Hormar Game", "Hormar - Game" };
 	const std::string_view AUTHOR{ "Mela" };
 	const std::string_view STUDIO{ "Mela S.A." };
-	const unsigned long long LICENCE_KEY{ 816785631 };
+	const std::string_view LICENCE_KEY{ "816785631" };
 	const double VERSION{ 0.7 };
 	unsigned int chapter{ 1 };
 };
