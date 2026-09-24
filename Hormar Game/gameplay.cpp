@@ -167,8 +167,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         get();
         clean();
         game_over_screen(player, game);
-    }
-    else { // DRAW
+    } else { // DRAW
         std::print("Walka zakonczyla sie remisem!\n\n\n\n");
         mora_random_add_system(500, 1000, player);
         std::print("\n");
@@ -190,14 +189,12 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
             player.health_potions -= 1;
             player.hp = player.max_hp;
             ++player.heal;
-        }
-        else {
+        } else {
             clean();
             std::println(stderr, "ERROR: Nie posiadasz leczacych mikstur!");
             wait_s(2);
         }
-    }
-    else {
+    } else {
         clean();
         std::println(stderr, "ERROR: Posiadasz pelen poziom zdrowia!");
         wait_s(2);
@@ -262,8 +259,7 @@ void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         clean();
 
         bazar_hustler(player, game, enemy, bprice);
-    }
-    else {
+    } else {
         std::print(" Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!\n");
 
         std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
