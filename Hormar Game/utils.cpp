@@ -19,6 +19,7 @@
 #	include <cassert>
 #	include <stdexcept>
 #	include <print>
+#	include <string_view>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -174,7 +175,7 @@ int licence_check_system(Game& game) {
 		return OPEN_FILE_FAIL;
 	}
 
-	unsigned long long licence_key_from_file;
+	std::string licence_key_from_file{};
 	if (!(file >> licence_key_from_file)) {
 		file.close();
 		std::println(stderr, "ERROR: Plik licencji jest niepoprawny!");
@@ -186,11 +187,10 @@ int licence_check_system(Game& game) {
 
 	if (licence_key_from_file == game.LICENCE_KEY) {
 		return OK;
-	}
-	else {
+	} else {
 		std::println(stderr, "ERROR: Niepoprawny klucz licencji!");
 		std::println(stderr, "\nZakup pelna wersje gry na stronie HormarRPG.pl");
-		get();
+		get(); 
 		return LICENCE_FAIL;
 	}
 
