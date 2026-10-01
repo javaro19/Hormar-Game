@@ -20,6 +20,7 @@
 #	include <stdexcept>
 #	include <print>
 #	include <string_view>
+#	include <cstddef>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -253,11 +254,17 @@ void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	get();
 	clean();
 
-	game_menu(player, game, enemy, bprice);
+	return;
 }
 
 void get() {
 	std::string dummy{};
 
 	std::getline(std::cin, dummy);
+}
+
+void white_line(unsigned int n) {
+	for (size_t i{ 0 }; i < static_cast<size_t>(n); ++i) {
+		std::print("\n");
+	}
 }

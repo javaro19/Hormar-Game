@@ -20,3 +20,4 @@ int licence_check_system(Game& game);
 void dev_opti();
 void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void get();
+void white_line(unsigned int n);
