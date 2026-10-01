@@ -13,11 +13,10 @@
 #	include <algorithm>
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok{ false };
 	std::string header_game_name{ static_cast<std::string>(game.NAME[0]) };
 	to_upper(header_game_name);
 
-	do {
+	while (true) {
 		clean();
 
 		std::print(
@@ -44,32 +43,31 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			player.hp
 		);
 
-		ok = menu_choice(player, game, enemy, bprice);
-
-	} while (!ok);
+		menu_choice(player, game, enemy, bprice);
+	}
 }
 
-void loading_screen_s(int dot) {
+void loading_screen_s(int s) {
 	std::println(" L O A D I N G");
 	std::print("[ ");
 
 	for (size_t i{ 0 }; i < 10; ++i) {
 		std::print(".");
 		std::fflush(stdout);
-		wait_s(dot);
+		wait_s(s);
 	}
 
 	std::print(" ]");
 }
 
-void loading_screen_ms(int dot) {
+void loading_screen_ms(int ms) {
 	std::println(" L O A D I N G");
 	std::print("[ ");
 
 	for (size_t i{ 0 }; i < 10; ++i) {
 		std::print(".");
 		std::fflush(stdout);
-		wait_ms(dot);
+		wait_ms(ms);
 	}
 
 	std::print(" ]");
@@ -103,7 +101,7 @@ void start_history(Player& player, Game& game) {
 
 	std::string text5{ "Powodzenia, " + player.nickname + "!" };
 
-	int load_time_1{ irandom(65, 85) };
+	unsigned int load_time_1{ static_cast<unsigned int>(irandom(65, 85)) };
 
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
@@ -111,9 +109,7 @@ void start_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -123,9 +119,7 @@ void start_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -135,13 +129,11 @@ void start_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
 
 	get();
 
@@ -171,9 +163,7 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(1);
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	loading_screen_s(1);
 
@@ -199,9 +189,7 @@ void game_over_screen(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -211,9 +199,7 @@ void game_over_screen(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -225,7 +211,7 @@ void game_over_screen(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
 
 	get();
 
@@ -237,7 +223,9 @@ void game_over_screen(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	std::println();
+	std::print("\n");
+
+	get();
 
 	exit(OK);
 }
@@ -295,7 +283,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
 	get();
 
-	game_menu(player, game, enemy, bprice);
+	return;
 }
 
 void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -317,9 +305,9 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		"  Wygrane walki: {}\n"
 		"  Zremisowane walki: {}\n"
 		"  Porzucone walki: {}\n"
-		"  Uzyte mikstury leczace: {}\n\n"
+		"  Uzyte mikstury leczenia: {}\n\n"
 		"=====================================\n\n\n\n"
-		"Kliknij dowolny przycisk aby wrocic\n",
+		"Kliknij przycisk [ ENTER ] aby wrocic\n",
 		player.nickname,
 		game.chapter,
 		player.mora,
@@ -337,13 +325,11 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
 	get();
 
-	game_menu(player, game, enemy, bprice);
+	return;
 }
 
 void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok{ false };
-
-	do {
+	while (true) {
 		clean();
 
 		std::print(
@@ -359,15 +345,14 @@ void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			player.health_potions
 		);
 
-		ok = healing_choice(player, game, enemy, bprice);
-
-	} while (!ok);
+		if (healing_choice(player, game, enemy, bprice)) {
+			return;
+		}
+	}
 }
 
 void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	bool ok{ false };
-
-	do {
+	while(true) {
 		clean();
 
 		std::print(
@@ -382,9 +367,10 @@ void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			"  0. Powrot\n"
 		);
 
-		ok = bazar_choice(player, game, enemy, bprice);
-
-	} while (!ok);
+		if (bazar_choice(player, game, enemy, bprice)) {
+			return;
+		}
+	}
 }
 
 void chapter2_history(Player& player, Game& game) {
@@ -396,9 +382,9 @@ void chapter2_history(Player& player, Game& game) {
 	
 	std::string text3{ "Na skraju cmentarzyska natknal sie na cos, co przyprawilo go o ciarki:\nszczatki dwudziestu wojownikow, dawno rozszarpanych przez czas i bestie,\nktorzy niegdys ruszyli z ta sama, przeklęta misja - zabic Kribblera.\nWyruszyli, gdy potwor ledwie szturmowal pierwsza z siedmiu wiosek.\nTeraz, gdy plomienie pochlanialy juz siodma i ostatnia,\nich kosci lezaly w cichym ostrzezeniu, niemym swiadectwem porazki." };
 	
-	std::string text4{ "Z ich zgnilych sakw " + player.nickname + " wyrwal szesc mikstur zdrowia\noraz tysiac dwiescie mory, zlote monety przesiaknięte smrodem smierci.\nWiedzial jednak, ze czas sie wyczerpuje:\nostatnia wioska plonela coraz jasniej na horyzoncie,\na kazdy oddech, ktory tracil tutaj, mogl byc tym, ktory zdecyduje o jej zagladzie." };
+	std::string text4{ "Z ich zgnilych sakw " + player.nickname + " wyrwal szesc mikstur zdrowia\noraz tysiac dwiescie MORY, zlote monety przesiaknięte smrodem smierci.\nWiedzial jednak, ze czas sie wyczerpuje:\nostatnia wioska plonela coraz jasniej na horyzoncie,\na kazdy oddech, ktory tracil tutaj, mogl byc tym, ktory zdecyduje o jej zagladzie." };
 
-	int load_time_1{ irandom(65, 85) };
+	unsigned int load_time_1{ static_cast<unsigned int>(irandom(65, 85)) };
 
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
@@ -406,9 +392,7 @@ void chapter2_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -418,9 +402,7 @@ void chapter2_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -430,9 +412,7 @@ void chapter2_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(2);
 
@@ -442,13 +422,11 @@ void chapter2_history(Player& player, Game& game) {
 		wait_ms(50);
 	});
 
-	for (size_t i{ 0 }; i <= 3; ++i) {
-		std::println();
-	}
+	white_line(4);
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij dowolny przycisk aby kontunuowac\n\n\n\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
 
 	get();
 

@@ -52,7 +52,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
 }
 
 void mora_random_add_system(unsigned int x, unsigned int y, Player& player) {
-    int add_mora{ irandom(x, y) };
+    unsigned int add_mora{ static_cast<unsigned int>(irandom(x, y)) };
 
     std::print("+ {} MORA\n", add_mora);
 
@@ -60,7 +60,7 @@ void mora_random_add_system(unsigned int x, unsigned int y, Player& player) {
 }
 
 void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
-    int add_exp{ irandom(x, y) };
+    unsigned int add_exp{ static_cast<unsigned int>(irandom(x, y)) };
 
     std::print("+ {} EXP\n", add_exp);
 
@@ -69,7 +69,7 @@ void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
 
 void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int enemy_hp{ 100 };
-    const int player_min_hp{ 0 };
+    constexpr int player_min_hp{ 0 };
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
     size_t enemy_id{ static_cast<size_t>(irandom(0, 9)) };
@@ -79,7 +79,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         char player_choice{};
 
         std::print("Przeciwnik: {}\n"
-            "Aktualnie zadac mozesz: {} pkt. obrazen!\n"
+            "Aktualnie mozesz zadac: {} pkt. obrazen!\n"
             "Przeciwnik moze zadac ci {} pkt. obrazen!\n\n\n"
             "Kliknij [ {} ] aby rozpoczac walke\n"
             "Kliknij [ {} ] aby uciec z pola walki\n",
@@ -92,17 +92,14 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
 
         if (std::cin >> player_choice) {
             if (player_choice == COMBAT_BUTTON[0] || player_choice == COMBAT_BUTTON[1]) {
-                std::print("Walka!\n");
                 ++player.matches;
                 clean();
                 break;
             } else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
-                std::print("Ucieczka!\n");
                 ++player.escape;
                 input_clean();
                 clean();
-                game_menu(player, game, enemy, bprice);
-                break;
+                return;
             }
         }
         input_clean();
@@ -167,7 +164,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
         get();
         clean();
         game_over_screen(player, game);
-    } else { // DRAW
+    } else { // TIE
         std::print("Walka zakonczyla sie remisem!\n\n\n\n");
         mora_random_add_system(500, 1000, player);
         std::print("\n");
@@ -177,10 +174,11 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
 
     lvl_system(player, game, enemy);
 
-    std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+    input_clean();
+    std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
     get();
 
-    game_menu(player, game, enemy, bprice);
+    return;
 }
 
 void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -191,7 +189,7 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
             ++player.heal;
         } else {
             clean();
-            std::println(stderr, "ERROR: Nie posiadasz leczacych mikstur!");
+            std::println(stderr, "ERROR: Nie posiadasz mikstur leczenia!");
             wait_s(2);
         }
     } else {
@@ -200,75 +198,70 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
         wait_s(2);
     }
 
-    healing_menu(player, game, enemy, bprice);
+    return;
 }
 
 void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-    unsigned int choice{};
-    unsigned int win_number{ static_cast<unsigned int>(irandom(1, 10)) };
-    const unsigned int WIN_REWARD{ 1500 };
+    while (true) {
+        unsigned int choice{};
+        unsigned int win_number{ static_cast<unsigned int>(irandom(1, 10)) };
+        constexpr unsigned int WIN_REWARD{ 1500 };
 
-    clean();
+        clean();
 
-    std::print(" Mietek: Jaka liczbe od 1 do 10 obstawiasz? : ");
-    if (!(std::cin >> choice)) {
+        std::print(" Mietek: Jaka liczbe od 1 do 10 obstawiasz? : ");
+        if (!(std::cin >> choice)) {
+            input_clean();
+            clean();
+            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            wait_s(2);
+            continue;
+        }
+
         input_clean();
+
+        if (choice < 1 || choice > 10) {
+            clean();
+            std::println(stderr, " Mietek: Obstaw liczbe od 1 do 10! Chyba wyraznie mowie.");
+            wait_s(3);
+            continue;
+        }
+
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+
+        --player.lottery_tickets;
+
+        std::print("\n- Los na loterie x1");
+
         wait_s(2);
-        lottery_system(player, game, enemy, bprice);
-    }
 
-    input_clean();
-
-    if (choice < 1 || choice > 10) {
         clean();
-        std::println(stderr, " Mietek: Obstaw liczbe od 1 do 10! Chyba wyraznie mowie.");
+
+        std::print("\n Obstawiona liczba {}\n\n", choice);
+
         wait_s(3);
-        lottery_system(player, game, enemy, bprice);
+
+        std::print(" Wylosowana liczba: {}\n\n\n", win_number);
+
+        wait_s(1);
+
+        if (choice == win_number) {
+            std::print(" Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!\n");
+            player.mora += WIN_REWARD;
+
+            std::print("\n\n\n+ {} MORA\n", WIN_REWARD);
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+
+            get();
+            clean();
+            return;
+        } else {
+            std::print(" Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+
+            get();
+            clean();
+            return;
+        }
     }
-
-    clean();
-
-    --player.lottery_tickets;
-
-    std::print("\n- Los na loterie x1");
-
-    wait_s(2);
-
-    clean();
-
-    std::print("\n Obstawiona liczba {}\n\n", choice);
-
-    wait_s(3);
-
-    std::print(" Wylosowana liczba: {}\n\n\n", win_number);
-
-    wait_s(1);
-
-    if (choice == win_number) {
-        std::print(" Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!\n");
-
-        player.mora += WIN_REWARD;
-
-        std::print("\n\n\n+ {} MORA\n", WIN_REWARD);
-
-        std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
-
-        get();
-        clean();
-
-        bazar_hustler(player, game, enemy, bprice);
-    } else {
-        std::print(" Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!\n");
-
-        std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
-
-        get();
-        clean();
-
-        bazar_hustler(player, game, enemy, bprice);
-    }
-
-    bazar_hustler(player, game, enemy, bprice);
 }

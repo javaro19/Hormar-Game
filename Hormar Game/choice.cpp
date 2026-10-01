@@ -15,12 +15,12 @@
 #   include <cstddef>
 #   include <print>
 #   include <cstdio>
+#   include <algorithm>
 
 void player_nickname_choice(Player& player) {
     bool player_account{ false };
-    std::string nickname_helper{};
 
-    const std::array<std::string_view, 10> banned_nickname = {
+    constexpr std::array<std::string_view, 10> banned_nickname = {
         "admin","developer","null",
         "system","console","hormar",
         "game","szifu","szifuu",
@@ -58,33 +58,21 @@ void player_nickname_choice(Player& player) {
             continue;
         }
 
-        bool valid{ true };
+        const bool all_characters_is_alpha{ std::ranges::all_of(player.nickname, [](unsigned char c) {
+            return std::isalpha(c);
+        }) };
 
-        for (auto& c : player.nickname) {
-            if (!std::isalpha(static_cast<unsigned char>(c))) {
-                valid = true;
-                break;
-            }
-        }
-
-        if (!valid) {
+        if (!all_characters_is_alpha) {
             std::println(stderr, "ERROR: Nazwa zawiera niedozwolone znaki!");
             wait_s(2);
             clean();
             continue;
         }
 
-        nickname_helper = player.nickname;
+        std::string nickname_helper{ player.nickname };
         to_lower(nickname_helper);
 
-        bool banned{ false };
-
-        for (auto& c : banned_nickname) {
-            if (nickname_helper == c) {
-                banned = true;
-                break;
-            }
-        }
+        const bool banned{ std::ranges::contains(banned_nickname, nickname_helper) };
 
         if (banned) {
             std::println(stderr, "ERROR: Nazwa znajduje sie na zakazanej liscie!");
@@ -127,7 +115,7 @@ void player_nickname_choice(Player& player) {
     } while (!player_account);
 }
 
-bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -135,7 +123,7 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         clean();
         std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
         wait_s(2);
-        return false;
+        return;
     }
 
     input_clean();
@@ -144,23 +132,23 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 1: 
         clean();
         combat_system(player, game, enemy, bprice);
-        return true;
+        return;
     case 2:
         clean();
         healing_menu(player, game, enemy, bprice);
-        return true;
+        return;
     case 3:
         clean();
         equipment(player, game, enemy, bprice);
-        return true;
+        return;
     case 4:
         clean();
         bazar_menu(player, game, enemy, bprice);
-        return true;
+        return;
     case 5:
         clean();
         stats(player, game, enemy, bprice);
-        return true;
+        return;
     case 0: {
         clean();
         char exit_choice{};
@@ -174,7 +162,7 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             clean();
             std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
             wait_s(2);
-            game_menu(player, game, enemy, bprice);
+            return;
         }
 
         input_clean();
@@ -188,35 +176,35 @@ bool menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             );
             get();
             exit(OK);
-            return true;
+            return;
         } else {
-            return false;
+            return;
         }
     }
     case 19062009:
         if (player.nickname == "dev" || player.nickname == "Lumi") {
             clean();
             dev_info(player, game, enemy, bprice);
-            return true;
+            return;
         } else {
             clean();
-            return false;
+            return;
         }
     case 31:
         player.lottery_tickets += 50;
-        return false;
+        return;
     case 96:
         player.hit_power += 91;
-        return false;
+        return;
     case 159:
         player.hp = player.max_hp;
-        return false;
+        return;
     default:
         clean();
-        return false;
+        return;
     }
 
-    return true;
+    return;
 }
 
 bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -236,17 +224,16 @@ bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     case 1:
         clean();
         healing_system(player, game, enemy, bprice);
-        return true;
+        return false;
     case 2:
         clean();
-        game_menu(player, game, enemy, bprice);
         return true;
     default:
         clean();
         return false;
     }
 
-    return true;
+    return false;
 }
 
 bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -266,31 +253,30 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 1:
         clean();
         bazar_smith(player, game, enemy, bprice);
-        return true;
+        return false;
     case 2:
         clean();
         bazar_wizard(player, game, enemy, bprice);
-        return true;
+        return false;
     case 3:
         clean();
         bazar_tracker(player, game, enemy, bprice);
-        return true;
+        return false;
     case 4:
         clean();
         bazar_hustler(player, game, enemy, bprice);
-        return true;
+        return false;
     case 5:
         clean();
         bazar_alchemist_potion(player, game, enemy, bprice);
-        return true;
+        return false;
     case 0:
         clean();
-        game_menu(player, game, enemy, bprice);
         return true;
     default:
         clean();
         return false;
     }
 
-    return true;
+    return false;
 }
