@@ -67,7 +67,7 @@ void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
     player.exp += add_exp;
 }
 
-void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void combat_system(Player& player, Game& game, Enemy& enemy) {
     int enemy_hp{ 100 };
     constexpr int player_min_hp{ 0 };
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
@@ -181,7 +181,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
     return;
 }
 
-void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void healing_system(Player& player) {
     if (player.hp != 100) {
         if (player.health_potions > 0) {
             player.health_potions -= 1;
@@ -201,7 +201,7 @@ void healing_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     return;
 }
 
-void lottery_system(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void lottery_system(Player& player) {
     while (true) {
         unsigned int choice{};
         unsigned int win_number{ static_cast<unsigned int>(irandom(1, 10)) };

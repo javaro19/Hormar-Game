@@ -218,7 +218,7 @@ void dev_opti() {
 	std::println();
 }
 
-void dev_info(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void dev_info(Player& player, Game& game) {
 	std::print("\n\n\n ============================================= \n\n\n");
 
 	std::print(

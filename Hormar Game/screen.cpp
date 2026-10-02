@@ -230,7 +230,7 @@ void game_over_screen(Player& player, Game& game) {
 	exit(OK);
 }
 
-void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void equipment(Player& player) {
 	clean();
 
 	size_t sztylet_count{ 0 },
@@ -286,7 +286,7 @@ void equipment(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	return;
 }
 
-void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void stats(Player& player, Game& game) {
 	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
 
 	std::print(
@@ -328,7 +328,7 @@ void stats(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	return;
 }
 
-void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void healing_menu(Player& player) {
 	while (true) {
 		clean();
 
@@ -345,13 +345,13 @@ void healing_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			player.health_potions
 		);
 
-		if (healing_choice(player, game, enemy, bprice)) {
+		if (healing_choice(player)) {
 			return;
 		}
 	}
 }
 
-void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_menu(Player& player, BazarPrice bprice) {
 	while(true) {
 		clean();
 
@@ -367,7 +367,7 @@ void bazar_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			"  0. Powrot\n"
 		);
 
-		if (bazar_choice(player, game, enemy, bprice)) {
+		if (bazar_choice(player, bprice)) {
 			return;
 		}
 	}

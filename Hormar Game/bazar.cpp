@@ -12,7 +12,7 @@
 #   include <cstdio>
 #   include <algorithm>
 
-void bazar_smith(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_smith(Player& player, BazarPrice bprice) {
     while(true) {
 		clean();
 
@@ -26,13 +26,13 @@ void bazar_smith(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             "  0. Powrot\n"
         );
 
-        if (bazar_smith_choice(player, game, enemy, bprice)) {
+        if (bazar_smith_choice(player, bprice)) {
             return;
         }
 	}
 }
 
-bool bazar_smith_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool bazar_smith_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -48,11 +48,11 @@ bool bazar_smith_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     switch (choice) {
     case 1:
         clean();
-        bazar_smith_ostrze(player, game, enemy, bprice);
+        bazar_smith_ostrze(player, bprice);
         return false;
     case 2:
         clean();
-        bazar_smith_sztylet(player, game, enemy, bprice);
+        bazar_smith_sztylet(player, bprice);
         return false;
     case 0:
         clean();
@@ -65,7 +65,7 @@ bool bazar_smith_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     return false;
 }
 
-void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
     while (true) {
         size_t ostrze_count{ 0 };
 
@@ -138,7 +138,7 @@ void bazar_smith_ostrze(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     }
 }
 
-void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
     while (true) {
         size_t sztylet_count{ 0 };
 
@@ -211,7 +211,7 @@ void bazar_smith_sztylet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
 }
 
-void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_wizard(Player& player, BazarPrice bprice) {
     while(true) {
         clean();
 
@@ -225,13 +225,13 @@ void bazar_wizard(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             "  0. Powrot\n"
         );
 
-        if (bazar_wizard_choice(player, game, enemy, bprice)) {
+        if (bazar_wizard_choice(player, bprice)) {
             return;
         }
     }
 }
 
-bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool bazar_wizard_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -247,11 +247,11 @@ bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     switch (choice) {
     case 1:
         clean();
-        bazar_wizard_venom(player, game, enemy, bprice);
+        bazar_wizard_venom(player, bprice);
         return false;
     case 2:
         clean();
-        bazar_wizard_amulet(player, game, enemy, bprice);
+        bazar_wizard_amulet(player, bprice);
         return false;
     case 0:
         clean();
@@ -264,7 +264,7 @@ bool bazar_wizard_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     return false;
 }
 
-void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_wizard_venom(Player& player, BazarPrice bprice) {
     while (true) {
         size_t jad_potwora_count{ 0 };
 
@@ -339,7 +339,7 @@ void bazar_wizard_venom(Player& player, Game& game, Enemy& enemy, BazarPrice bpr
     }
 }
 
-void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
     while (true) {
         char choice{};
         int amulet_count{};
@@ -416,7 +416,7 @@ void bazar_wizard_amulet(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
 }
 
-void bazar_tracker(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_tracker(Player& player, BazarPrice bprice) {
     while(true) {
         clean();
 
@@ -430,13 +430,13 @@ void bazar_tracker(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
             "  0. Powrot\n"
         );
 
-        if (bazar_tracker_choice(player, game, enemy, bprice)) {
+        if (bazar_tracker_choice(player, bprice)) {
             return;
         }
     }
 }
 
-bool bazar_tracker_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool bazar_tracker_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -452,11 +452,11 @@ bool bazar_tracker_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
     switch (choice) {
     case 1:
         clean();
-        bazar_tracker_kolczuga(player, game, enemy, bprice);
+        bazar_tracker_kolczuga(player, bprice);
         return false;
     case 2:
         clean();
-        bazar_tracker_kusza(player, game, enemy, bprice);
+        bazar_tracker_kusza(player, bprice);
         return false;
     case 0:
         clean();
@@ -469,7 +469,7 @@ bool bazar_tracker_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
     return false;
 }
 
-void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
     while (true) {
         size_t kolczuga_count{ 0 };
 
@@ -539,7 +539,7 @@ void bazar_tracker_kolczuga(Player& player, Game& game, Enemy& enemy, BazarPrice
     }
 }
 
-void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
     while (true) {
         size_t kusza_count{ 0 };
 
@@ -609,7 +609,7 @@ void bazar_tracker_kusza(Player& player, Game& game, Enemy& enemy, BazarPrice bp
     }
 }
 
-void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_hustler(Player& player, BazarPrice bprice) {
     while(true) {
         clean();
 
@@ -629,13 +629,13 @@ void bazar_hustler(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) 
             bprice.LOTTERY_TICKET, player.lottery_tickets
         );
 
-        if (bazar_hustler_choice(player, game, enemy, bprice)) {
+        if (bazar_hustler_choice(player, bprice)) {
             return;
         }
     }
 }
 
-bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -651,7 +651,7 @@ bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
     switch (choice) {
     case 1:
         clean();
-        bazar_hustler_buy(player, game, enemy, bprice);
+        bazar_hustler_buy(player, bprice);
         return false;
     case 2:
         clean();
@@ -660,7 +660,7 @@ bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
             wait_s(4);
             return false;
         } else {
-            lottery_system(player, game, enemy, bprice);
+            lottery_system(player);
             return false;
         }
     case 0:
@@ -674,7 +674,7 @@ bool bazar_hustler_choice(Player& player, Game& game, Enemy& enemy, BazarPrice b
     return false;
 }
 
-void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     clean();
     char choice{};
     int ticket_count{};
@@ -745,7 +745,7 @@ void bazar_hustler_buy(Player& player, Game& game, Enemy& enemy, BazarPrice bpri
     return;
 }
 
-void bazar_alchemist_potion(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
     while (true) {
         char choice{};
         int potion_count{};

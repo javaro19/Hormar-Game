@@ -20,11 +20,12 @@
 void player_nickname_choice(Player& player) {
     bool player_account{ false };
 
-    constexpr std::array<std::string_view, 10> banned_nickname = {
+    constexpr std::array<std::string_view, 14> banned_nickname = {
         "admin","developer","null",
         "system","console","hormar",
         "game","szifu","szifuu",
-        "root",
+        "root","linux","windows",
+        "israel","netanjahu"
     };
 
     size_t special_nick{ 0 };
@@ -81,20 +82,6 @@ void player_nickname_choice(Player& player) {
             continue;
         }
 
-        if (nickname_helper == "javarowo") {
-            ++special_nick;
-
-            clean();
-
-            if (special_nick == 3) {
-                player.nickname = "JavarOwO";
-                player_account = true;
-                break;
-            }
-
-            continue;
-        }
-
         if (nickname_helper == "dev") {
             ++special_nick;
 
@@ -131,23 +118,23 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     switch (choice) {
     case 1: 
         clean();
-        combat_system(player, game, enemy, bprice);
+        combat_system(player, game, enemy);
         return;
     case 2:
         clean();
-        healing_menu(player, game, enemy, bprice);
+        healing_menu(player);
         return;
     case 3:
         clean();
-        equipment(player, game, enemy, bprice);
+        equipment(player);
         return;
     case 4:
         clean();
-        bazar_menu(player, game, enemy, bprice);
+        bazar_menu(player, bprice);
         return;
     case 5:
         clean();
-        stats(player, game, enemy, bprice);
+        stats(player, game);
         return;
     case 0: {
         clean();
@@ -184,7 +171,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 19062009:
         if (player.nickname == "dev" || player.nickname == "Lumi") {
             clean();
-            dev_info(player, game, enemy, bprice);
+            dev_info(player, game);
             return;
         } else {
             clean();
@@ -207,7 +194,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     return;
 }
 
-bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool healing_choice(Player& player) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -223,7 +210,7 @@ bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     switch (choice) {
     case 1:
         clean();
-        healing_system(player, game, enemy, bprice);
+        healing_system(player);
         return false;
     case 2:
         clean();
@@ -236,7 +223,7 @@ bool healing_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice)
     return false;
 }
 
-bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+bool bazar_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
@@ -252,23 +239,23 @@ bool bazar_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     switch (choice) {
     case 1:
         clean();
-        bazar_smith(player, game, enemy, bprice);
+        bazar_smith(player, bprice);
         return false;
     case 2:
         clean();
-        bazar_wizard(player, game, enemy, bprice);
+        bazar_wizard(player, bprice);
         return false;
     case 3:
         clean();
-        bazar_tracker(player, game, enemy, bprice);
+        bazar_tracker(player, bprice);
         return false;
     case 4:
         clean();
-        bazar_hustler(player, game, enemy, bprice);
+        bazar_hustler(player, bprice);
         return false;
     case 5:
         clean();
-        bazar_alchemist_potion(player, game, enemy, bprice);
+        bazar_alchemist_potion(player, bprice);
         return false;
     case 0:
         clean();
