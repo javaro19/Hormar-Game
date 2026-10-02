@@ -79,9 +79,9 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         char player_choice{};
 
         std::print("Przeciwnik: {}\n"
-            "Aktualnie mozesz zadac: {} pkt. obrazen!\n"
-            "Przeciwnik moze zadac ci {} pkt. obrazen!\n\n\n"
-            "Kliknij [ {} ] aby rozpoczac walke\n"
+            "Aktualnie możesz zadać: {} pkt. obrażeń!\n"
+            "Przeciwnik może zadac ci {} pkt. obrażeń!\n\n\n"
+            "Kliknij [ {} ] aby rozpocząć walkę\n"
             "Kliknij [ {} ] aby uciec z pola walki\n",
             enemy.ENEMIES_LIST[enemy_id],
             player.hit_power,
@@ -114,22 +114,22 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         wait_s(1);
 
         if (player.hp > player_min_hp && enemy_hp > 0) {
-            std::print("Gracz atakuje i zadaje przeciwnikowi {} pkt obrazen!\n", player.hit_power);
+            std::print("Gracz atakuje i zadaje przeciwnikowi {} pkt obrażeń!\n", player.hit_power);
             enemy_hp -= player.hit_power;
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::print("Przeciwnikowi zostalo {} hp!\n", enemy_hp);
+            std::print("Przeciwnikowi zostało {} hp!\n", enemy_hp);
         } else {
-            std::print("Przeciwnikowi zostalo 0 hp!\n");
+            std::print("Przeciwnikowi zostało 0 hp!\n");
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::print("\nPrzeciwnik atakuje i zadaje graczowi {} pkt obrazen!\n", enemy_hit_power);
+            std::print("\nPrzeciwnik atakuje i zadaje graczowi {} pkt obrażeń!\n", enemy_hit_power);
             player.hp -= enemy_hit_power;
             if (player.hp < player_min_hp) {
                 player.hp = player_min_hp; 
@@ -139,9 +139,9 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         wait_s(1);
 
         if (player.hp > player_min_hp) {
-            std::print("Graczowi zostalo {} hp!\n", player.hp);
+            std::print("Graczowi zostało {} hp!\n", player.hp);
         } else {
-            std::print("Graczowi zostalo 0 hp!\n");
+            std::print("Graczowi zostało 0 hp!\n");
         }
 
         wait_s(2);
@@ -151,7 +151,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     } while (player.hp > player_min_hp && enemy_hp > 0);
 
     if (player.hp > enemy_hp) { // PLAYER WIN
-        std::print("Zwyciezko z walki wyszedl Gracz!\n\n\n\n");
+        std::print("Zwycięzko z walki wyszedł Gracz!\n\n\n\n");
         mora_random_add_system(500, 2000, player);
         std::print("\n");
         exp_random_add_system(1000, 3000, player);
@@ -159,13 +159,13 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         loot_system(player);
         ++player.wins;
     } else if (player.hp < enemy_hp) { // ENEMY WIN
-        std::print("Zwyciezko z walki wyszedl Przeciwnik!\n");
-        std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+        std::print("Zwycięzko z walki wyszedł Przeciwnik!\n");
+        std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
         get();
         clean();
         game_over_screen(player, game);
     } else { // TIE
-        std::print("Walka zakonczyla sie remisem!\n\n\n\n");
+        std::print("Walka zakończyła się remisem!\n\n\n\n");
         mora_random_add_system(500, 1000, player);
         std::print("\n");
         exp_random_add_system(250, 500, player);
@@ -175,7 +175,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     lvl_system(player, game, enemy);
 
     input_clean();
-    std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+    std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
     get();
 
     return;
@@ -189,12 +189,12 @@ void healing_system(Player& player) {
             ++player.heal;
         } else {
             clean();
-            std::println(stderr, "ERROR: Nie posiadasz mikstur leczenia!");
+            std::println(stderr, "BŁĄD: Nie posiadasz mikstur leczenia!");
             wait_s(2);
         }
     } else {
         clean();
-        std::println(stderr, "ERROR: Posiadasz pelen poziom zdrowia!");
+        std::println(stderr, "BŁĄD: Posiadasz pełen poziom zdrowia!");
         wait_s(2);
     }
 
@@ -209,11 +209,11 @@ void lottery_system(Player& player) {
 
         clean();
 
-        std::print(" Mietek: Jaka liczbe od 1 do 10 obstawiasz? : ");
+        std::print(" Mietek: Jaką liczbę od 1 do 10 obstawiasz? : ");
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -222,7 +222,7 @@ void lottery_system(Player& player) {
 
         if (choice < 1 || choice > 10) {
             clean();
-            std::println(stderr, " Mietek: Obstaw liczbe od 1 do 10! Chyba wyraznie mowie.");
+            std::println(stderr, " Mietek: Obstaw liczbę od 1 do 10! Chyba wyraźnie mówię.");
             wait_s(3);
             continue;
         }
@@ -231,7 +231,7 @@ void lottery_system(Player& player) {
 
         --player.lottery_tickets;
 
-        std::print("\n- Los na loterie x1");
+        std::print("\n- Los na loterię x1");
 
         wait_s(2);
 
@@ -246,18 +246,18 @@ void lottery_system(Player& player) {
         wait_s(1);
 
         if (choice == win_number) {
-            std::print(" Mietek: Nie wierze! Tym razem ci sie udalo, ale nastepnym wygram JA!\n");
+            std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!\n");
             player.mora += WIN_REWARD;
 
             std::print("\n\n\n+ {} MORA\n", WIN_REWARD);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
 
             get();
             clean();
             return;
         } else {
-            std::print(" Mietek: HAHA! I co? Szczescie jest dzis po mojej stronie!\n");
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+            std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
 
             get();
             clean();

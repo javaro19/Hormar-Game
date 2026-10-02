@@ -23,7 +23,7 @@ void bazar_smith(Player& player, BazarPrice bprice) {
             "===========================\n\n\n"
             "  1. Ostrze\n"
             "  2. Sztylet\n"
-            "  0. Powrot\n"
+            "  0. Powrót\n"
         );
 
         if (bazar_smith_choice(player, bprice)) {
@@ -38,7 +38,7 @@ bool bazar_smith_choice(Player& player, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
@@ -95,7 +95,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -123,7 +123,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             std::print("- Ostrze x{}\n", choice);
             std::print("\n");
             std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
             get();
             clean();
             return;
@@ -132,7 +132,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             return;
         } else {
             clean();
-            std::print(" Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!\n");
+            std::print(" Borko: Chcesz sprzedać coś, czego nie masz? Nie ze mną te numery!\n");
             wait_s(3);
         }
     }
@@ -159,7 +159,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             "   Sztylet x1 = {} MORA\n"
             "   Posiadasz Sztylet: x{}\n"
             "===========================\n\n\n"
-            " Borko: Dam ci {} za sztuke. Ile ich dla mnie masz? : ",
+            " Borko: Dam ci {} za sztukę. Ile ich dla mnie masz? : ",
             bprice.SZTYLET,
             sztylet_count,
             bprice.SZTYLET
@@ -168,7 +168,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!\n");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
             wait_s(2);
             continue;
         }
@@ -196,7 +196,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             std::print("- Sztylet x{}\n", choice);
             std::print("\n");
             std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
             get();
             clean();
             return;
@@ -205,7 +205,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             return;
         } else {
             clean();
-            std::print(" Borko: Chcesz sprzedac cos, czego nie masz? Nie ze mna te numery!\n");
+            std::print(" Borko: Chcesz sprzedać coś, czego nie masz? Nie ze mną te numery!\n");
             wait_s(3);
         }
     }
@@ -222,7 +222,7 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
             "===========================\n\n\n"
             "  1. Jad Potwora\n"
             "  2. Amulet Wilka\n"
-            "  0. Powrot\n"
+            "  0. Powrót\n"
         );
 
         if (bazar_wizard_choice(player, bprice)) {
@@ -237,7 +237,7 @@ bool bazar_wizard_choice(Player& player, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!\n");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
         wait_s(2);
         return false;
     }
@@ -285,7 +285,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             "   Jad Potwora x1 = {} MORA\n"
             "   Posiadasz Jad Potwora: x{}\n"
             "================================\n\n\n"
-            " Lahib: Dam ci {} za fiolke. Ile udalo ci sie ich zebrac? : ",
+            " Lahib: Dam ci {} za fiolkę. Ile udało ci sie ich zebrać? : ",
             bprice.JAD_POTWORA,
             jad_potwora_count,
             bprice.JAD_POTWORA
@@ -294,7 +294,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!\n");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
             wait_s(2);
             continue;
         }
@@ -322,7 +322,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             std::print("- Jad Potwora x{}\n", choice);
             std::print("\n");
             std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
             get();
             clean();
             return;
@@ -333,7 +333,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
         }
         else {
             clean();
-            std::print(" Lahib: Mnie nie oszukasz. Jesli nie masz towaru to idz go poszukaj.\n");
+            std::print(" Lahib: Mnie nie oszukasz. Jeśli nie masz towaru to idź go poszukaj.\n");
             wait_s(3);
         }
     }
@@ -362,7 +362,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
         if (!(std::cin >> amulet_count)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -383,12 +383,12 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
         clean();
 
         std::print(
-            "Koszt {} amuletow to: {} MORA\n"
-            "Czy na pewno chcesz dokonac zakupu? [Y / N]\n", amulet_count, final_cost);
+            "Koszt {} amuletów to: {} MORA\n"
+            "Czy na pewno chcesz dokonać zakupu? [Y / N]\n", amulet_count, final_cost);
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             return;
         }
@@ -402,14 +402,14 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
                 player.mora -= final_cost;
                 player.hit_power += final_power;
                 std::print("\n- {} MORA\n", final_cost);
-                std::print("\n+ {} pkt. obrazen\n", final_power);
-                std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+                std::print("\n+ {} pkt. obrażeń\n", final_power);
+                std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
                 get();
                 clean();
                 return;
             } else {
                 clean();
-                std::print("  Lahib: Mnie nie oszukasz. Jesli nie masz kasy to nie zawracaj mi czapy.\n");
+                std::print("  Lahib: Mnie nie oszukasz. Jeśli nie masz kasy to nie zawracaj mi czapy.\n");
                 wait_s(4);
             }
         }
@@ -427,7 +427,7 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
             "===========================\n\n\n"
             "  1. Kolczuga\n"
             "  2. Kusza\n"
-            "  0. Powrot\n"
+            "  0. Powrót\n"
         );
 
         if (bazar_tracker_choice(player, bprice)) {
@@ -442,7 +442,7 @@ bool bazar_tracker_choice(Player& player, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
@@ -490,14 +490,14 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             "   Kolczuga x1 = {} MORA\n"
             "   Posiadasz Kolczuga: x{}\n"
             "===========================\n\n\n"
-            " Zireael: Za solidna kolczuge jestem w stanie dac ci {}. Ile jestes w stanie sprzedac? : ",
+            " Zireael: Za solidną kolczugę jestem w stanie dać ci {}. Ile jesteś ich w stanie sprzedać? : ",
             bprice.KOLCZUGA, kolczuga_count, bprice.KOLCZUGA
         );
 
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -524,7 +524,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
 
             std::print("- Kolczuga x{}\n", choice);
             std::print("\n+ {} MORA", profit);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
             get();
             clean();
             return;
@@ -533,7 +533,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             return;
         } else {
             clean();
-            std::print(" Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!\n");
+            std::print(" Zireael: Chyba na głowę upadłeś! Mnie oszukać? Chyba w snach!\n");
             wait_s(3);
         }
     }
@@ -560,14 +560,14 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             "   Kusza x1 = {} MORA\n"
             "   Posiadasz Kusza: x{}\n"
             "===========================\n\n\n"
-            " Zireael: Kusze z Torneg to majstersztyk. {} za jedna to uczciwa cena. Ile jestes w stanie sprzedac? : ",
+            " Zireael: Kusze z Torneg to majstersztyk. {} za jedną to uczciwa cena. Ile jesteś ich w stanie sprzedać? : ",
             bprice.KUSZA, kusza_count, bprice.KUSZA
         );
 
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -594,7 +594,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
 
             std::print("- Kusza x{}\n", choice);
             std::print("\n+ {} MORA", profit);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
             get();
             clean();
             return;
@@ -603,7 +603,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             return;
         } else {
             clean();
-            std::println(stderr, " Zireael: Chyba na glowe upadles! Mnie oszukac? Chyba w snach!");
+            std::println(stderr, " Zireael: Chyba na głowe upadleś! Mnie oszukać? Chyba w snach!");
             wait_s(3);
         }
     }
@@ -621,11 +621,11 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
             "   Los x1 = {} MORA\n"
             "   Posiadasz los: x{}\n"
             "===========================\n"
-            "   1. Kup los na loterie\n"
+            "   1. Kup los na loterię\n"
             "   2. Wykorzystaj los\n"
-            "   0. Powrot\n"
+            "   0. Powrót\n"
             "================================\n\n\n"
-            " Mietek: Bonjour, Monsieur le General! Co Pan sobie zyczy? : ",
+            " Mietek: Bonjour, Monsieur le General! Co Pan sobie życzy? : ",
             bprice.LOTTERY_TICKET, player.lottery_tickets
         );
 
@@ -641,7 +641,7 @@ bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
@@ -656,7 +656,7 @@ bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
     case 2:
         clean();
         if (player.lottery_tickets < 1) {
-            std::print(" Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo.\n");
+            std::print(" Mietek: Słuchaj no jeno byczku. Jeszcze raz odwalisz taką krzywą akcję a nie będzie już tak miło.\n");
             wait_s(4);
             return false;
         } else {
@@ -676,7 +676,6 @@ bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
 
 void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     clean();
-    char choice{};
     int ticket_count{};
 
     std::print(
@@ -687,14 +686,14 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
         "   Los x1 = {} MORA\n"
         "   Posiadasz: {} MORA\n"
         "================================\n\n\n"
-        " Mietek: Szefie! Ile losow Ci potrzeba? : ",
+        " Mietek: Szefie! Ile losów Ci potrzeba? : ",
         bprice.LOTTERY_TICKET, player.mora
     );
     
     if (!(std::cin >> ticket_count)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
     }
@@ -709,13 +708,15 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
 
     clean();
 
+    char choice{};
+
     std::print(
-        "Koszt {} losow to: {} MORA\n"
-        "Czy na pewno chcesz dokonac zakupu? [Y/N]\n", ticket_count, final_cost);
+        "Koszt {} losów to: {} MORA\n"
+        "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", ticket_count, final_cost);
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
     }
@@ -728,15 +729,15 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
             player.mora -= final_cost;
             player.lottery_tickets += ticket_count;
             std::print("\n- {} MORA\n", final_cost);
-            std::print("\n+ Los na Loterie x{}\n", ticket_count);
-            std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+            std::print("\n+ Los na Loterię x{}\n", ticket_count);
+            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
 
             get();
             clean();
             return;
         } else {
             clean();
-            std::print(" Mietek: Sluchaj no jeno byczku. Jeszcze raz odwalisz taka krzywa akcje a nie bedzie juz tak milo.\n");
+            std::print(" Mietek: Słuchaj no jeno byczku. Jeszcze raz odwalisz taką krzywą akcję a nie będzie już tak miło.\n");
             wait_s(4);
             return;
         }
@@ -768,7 +769,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
         if (!(std::cin >> potion_count)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -777,7 +778,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
 
         if (potion_count < 0) {
             clean();
-            std::print(" Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!\n");
+            std::print(" Ronin: Za taką próbę oszustwa rzucę na ciebie klatwę!\n");
             wait_s(3);
             continue;
         } else if (potion_count == 0) {
@@ -790,11 +791,11 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
 
         std::print(
             "Koszt {} mikstur to: {} MORA\n"
-            "Czy na pewno chcesz dokonac zakupu? [Y/N]\n", potion_count, final_cost);
+            "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", potion_count, final_cost);
         if (!(std::cin >> choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
@@ -808,13 +809,13 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
                 player.health_potions += potion_count;
                 std::print("\n- {} MORA\n", final_cost);
                 std::print("\n+ Mikstura Zdrowia x{}\n", potion_count);
-                std::print("\n\n\nKliknij dowolny przycisk aby kontynuowac\n");
+                std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
                 get();
                 clean();
                 return;
             } else {
                 clean();
-                std::print(" Ronin: Za taka probe oszustwa rzuce na ciebie klatwe!");
+                std::print(" Ronin: Za taką próbę oszustwa rzucę na ciebie klatwę!");
                 wait_s(3);
                 continue;
             }

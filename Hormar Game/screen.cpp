@@ -34,7 +34,7 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			"  3. Ekwipunek\n"
 			"  4. Bazar\n"
 			"  5. Statystyki\n"
-			"  0. Wyjscie\n",
+			"  0. Wyjście\n",
 			header_game_name,
 			player.nickname,
 			game.chapter,
@@ -91,13 +91,13 @@ void welcome_screen(Game& game) {
 void start_history(Player& player, Game& game) {
 	clean();
 
-	std::string text1{ "Pewnego razu " + player.nickname + ", najlepszy wojownik krolestwa,\ndostal zadanie od dowodcy: zabic smoka zwanego Kribblerem,\nktory terroryzowal pobliskie wioski.\nZadanie bylo ekstremalnie niebezpieczne,\nale on nie zawahal sie ani przez chwile." };
+	std::string text1{ "Pewnego razu " + player.nickname + ", najlepszy wojownik królestwa,\ndostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\nktóry terroryzował pobliskie wioski.\nZadanie było ekstremalnie niebezpieczne,\nale on nie zawahał się ani przez chwilę." };
 
-	std::string text2{ "Dzielny lowca bez zbednego wahania wyruszyl w droge.\nPierwszym przystankiem byl zagajnik Ghuli,\ngdzies na poludnie od miasta zwanego Torneg.\nPrzy dobrych wiatrach podroz powinna trwac nie wiecej niz dwa tygodnie." };
+	std::string text2{ "Dzielny łowca bez zbędnego wahania wyruszył w drogę.\nPierwszym przystankiem był zagajnik Ghuli,\ngdzieś na południe od miasta zwanego Torneg.\nPrzy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie." };
 
-	std::string text3{ "W trakcie wyprawy napotkal on jednak wiele niebezpieczenstw.\nBy pokonac Kribblera, musial stawic im czola.\nLos mial jednak co do niego inne plany..." };
+	std::string text3{ "W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\nBy pokonać Kribblera, musiał stawić im czola.\nLos miał jednak co do niego inne plany..." };
 
-	std::string text4{ "Gra " + static_cast<std::string>(game.NAME[0]) + " opiera sie na klasycznym systemie RPG.\nProducentem i wydawca jest studio " + static_cast<std::string>(game.STUDIO) + "\nWszelkie prawa zastrzezone." };
+	std::string text4{ "Gra " + static_cast<std::string>(game.NAME[0]) + " opiera się na klasycznym systemie RPG.\nProducentem i wydawcą jest studio " + static_cast<std::string>(game.STUDIO) + "\nWszelkie prawa zastrzeżone." };
 
 	std::string text5{ "Powodzenia, " + player.nickname + "!" };
 
@@ -133,7 +133,7 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
 
 	get();
 
@@ -175,13 +175,13 @@ void start_history(Player& player, Game& game) {
 void game_over_screen(Player& player, Game& game) {
 	clean();
 
-	std::string text1{ "Mimo ze " + player.nickname + " polegl podczas swojej\nbohaterskiej wedrowki, jego odwaga pozostanie w pamieci.\nKrolestwo oplakuje swojego najlepszego wojownika." };
+	std::string text1{ "Mimo że " + player.nickname + " poległ podczas swojej\nbohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\nKrólestwo opłakuje swojego najlepszego wojownika." };
 
-	std::string text2{ "Kribbler, smok z piekla rodem, odebral mu zycie.\nAle legenda o dzielnym lowcy potworow nigdy nie zginie." };
+	std::string text2{ "Kribbler, smok z piekła rodem, odebrał mu życie.\nAle legenda o dzielnym łowcy potworów nigdy nie zginie." };
 
-	std::string text3{ "Wioski, ktore mial chronic, wspominaja go z szacunkiem.\n" + player.nickname + " stal sie symbolem odwagi, nawet w smierci.\nKrolestwo nigdy o nim nie zapomni." };
+	std::string text3{ "Wioski, które miał chronić, wspominają go z szacunkiem.\n" + player.nickname + " stał się symbolem odwagi, nawet w śmierci.\nKrólestwo nigdy o nim nie zapomni." };
 
-	std::string text4{ "Dziekujemy za gre w " + static_cast<std::string>(game.NAME[0]) + ".\nCale studio " + static_cast<std::string>(game.STUDIO) + " docenia Twoja odwage i poswiecenie dla krolestwa!" };
+	std::string text4{ "Dziękujemy za grę w " + static_cast<std::string>(game.NAME[0]) + ".\nCałe studio " + static_cast<std::string>(game.STUDIO) + " docenia Twoją odwagę i poświęcenie dla królestwa!" };
 
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
@@ -211,7 +211,7 @@ void game_over_screen(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
 
 	get();
 
@@ -271,7 +271,7 @@ void equipment(Player& player) {
 		"  Kolczuga: x{}\n"
 		"  Ostrze: x{}\n\n"
 		"===========================\n\n\n\n"
-		"Kliknij dowolny przycisk aby wrocic\n",
+		"Kliknij przycisk [ ENTER ] aby wrócić\n",
 		player.health_potions,
 		player.lottery_tickets,
 		sztylet_count,
@@ -297,17 +297,17 @@ void stats(Player& player, Game& game) {
 		"  Akt: {}\n"
 		"  Mora: {}\n"
 		"  Poziom postaci: {}\n"
-		"  Punkty doswiadczenia: {}\n"
+		"  Punkty doświadczenia: {}\n"
 		"  HP: {} / 100\n"
 		"  Moc uderzenia: {}\n"
-		"  Wskaznik mocy: {:.2f}\n"
+		"  Wskaźnik mocy: {:.2f}\n"
 		"  Rozegrane walki: {}\n"
 		"  Wygrane walki: {}\n"
 		"  Zremisowane walki: {}\n"
 		"  Porzucone walki: {}\n"
-		"  Uzyte mikstury leczenia: {}\n\n"
+		"  Użyte mikstury leczenia: {}\n\n"
 		"=====================================\n\n\n\n"
-		"Kliknij przycisk [ ENTER ] aby wrocic\n",
+		"Kliknij przycisk [ ENTER ] aby wrócić\n",
 		player.nickname,
 		game.chapter,
 		player.mora,
@@ -339,8 +339,8 @@ void healing_menu(Player& player) {
 			"  HP: {} / 100\n"
 			"  Mikstura zdrowia: x{}\n\n"
 			"===========================\n\n\n"
-			"  1. Uzyj mikstury\n"
-			"  2. Powrot\n",
+			"  1. Użyj mikstury\n"
+			"  2. Powrót\n",
 			player.hp,
 			player.health_potions
 		);
@@ -364,7 +364,7 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 			"  3. Tropicielka Zireael\n"
 			"  4. Kanciarz Mietek\n"
 			"  5. Alchemik Ronin\n"
-			"  0. Powrot\n"
+			"  0. Powrót\n"
 		);
 
 		if (bazar_choice(player, bprice)) {
@@ -426,7 +426,7 @@ void chapter2_history(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontunuowac\n");
+	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
 
 	get();
 

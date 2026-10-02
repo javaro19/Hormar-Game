@@ -21,6 +21,7 @@
 #	include <print>
 #	include <string_view>
 #	include <cstddef>
+#	include <clocale>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -115,6 +116,8 @@ void console_setup(const std::string& title) {
 		throw std::invalid_argument("Title cannot be empty!");
 	}
 
+	std::setlocale(LC_ALL, "pl_PL.UTF-8");
+
 #ifdef _WIN32
 	SetConsoleTitleW(std::wstring(t.begin(), t.end()).c_str());
 	SetConsoleOutputCP(CP_UTF8);
@@ -148,7 +151,7 @@ void console_setup(const std::string& title) {
 void uid_registry(Player& player) {
 	std::ofstream file("registry.dat", std::ios::app);
 	if (!file.is_open()) {
-		std::println(stderr, "ERROR: Nie udalo sie otworzyc pliku zawierajacego spisy UID!");
+		std::println(stderr, "BŁĄD: Nie udało sie otworzyć pliku zawierającego spisy UID!");
 		get();
 		exit(OPEN_FILE_FAIL);
 	}
@@ -171,7 +174,7 @@ void uid(Player& player) {
 int licence_check_system(Game& game) {
 	std::ifstream file("licence.dat");
 	if (!file.is_open()) {
-		std::println(stderr, "ERROR: Nie udalo sie otworzyc pliku zawierajacego klucz licencji!");
+		std::println(stderr, "BŁĄD: Nie udało sie otworzyć pliku zawierającego klucz licencji!");
 		get();
 		return OPEN_FILE_FAIL;
 	}
@@ -179,7 +182,7 @@ int licence_check_system(Game& game) {
 	std::string licence_key_from_file{};
 	if (!(file >> licence_key_from_file)) {
 		file.close();
-		std::println(stderr, "ERROR: Plik licencji jest niepoprawny!");
+		std::println(stderr, "BŁĄD: Plik licencji jest niepoprawny!");
 		get();
 		return LICENSE_FILE_CORRUPT;  
 	}
@@ -189,8 +192,8 @@ int licence_check_system(Game& game) {
 	if (licence_key_from_file == game.LICENCE_KEY) {
 		return OK;
 	} else {
-		std::println(stderr, "ERROR: Niepoprawny klucz licencji!");
-		std::println(stderr, "\nZakup pelna wersje gry na stronie HormarRPG.pl");
+		std::println(stderr, "BŁĄD: Niepoprawny klucz licencji!");
+		std::println(stderr, "\nZakup pełną wersję gry na stronie HormarRPG.pl");
 		get(); 
 		return LICENCE_FAIL;
 	}

@@ -31,11 +31,11 @@ void player_nickname_choice(Player& player) {
     size_t special_nick{ 0 };
 
     do {
-        std::print("Podaj nazwe swojej postaci: ");
+        std::print("Podaj nazwę swojej postaci: ");
 
         if (!(std::cin >> player.nickname)) {
             input_clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
             wait_s(2);
             clean();
             continue;
@@ -46,14 +46,14 @@ void player_nickname_choice(Player& player) {
         trim(player.nickname);
 
         if (player.nickname.empty()) {
-            std::println(stderr, "ERROR: Musisz podac nazwe postaci!");
+            std::println(stderr, "BŁĄD: Musisz podać nazwę postaci!");
             wait_s(2);
             clean();
             continue;
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
-            std::println(stderr, "ERROR: Nazwa musi miec 3-25 znakow!");
+            std::println(stderr, "BŁĄD: Nazwa musi posiadać od 3 do 25 znaków!");
             wait_s(2);
             clean();
             continue;
@@ -64,7 +64,7 @@ void player_nickname_choice(Player& player) {
         }) };
 
         if (!all_characters_is_alpha) {
-            std::println(stderr, "ERROR: Nazwa zawiera niedozwolone znaki!");
+            std::println(stderr, "BŁĄD: Nazwa zawiera niedozwolone znaki!");
             wait_s(2);
             clean();
             continue;
@@ -76,7 +76,7 @@ void player_nickname_choice(Player& player) {
         const bool banned{ std::ranges::contains(banned_nickname, nickname_helper) };
 
         if (banned) {
-            std::println(stderr, "ERROR: Nazwa znajduje sie na zakazanej liscie!");
+            std::println(stderr, "BŁĄD: Nazwa znajduje się na zakazanej liście!");
             wait_s(2);
             clean();
             continue;
@@ -108,7 +108,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
     }
@@ -140,14 +140,14 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         clean();
         char exit_choice{};
         std::print(
-            " Na pewno chcesz wyjsc z gry?\n"
-            " Twoje postepy zostana utracone!\n"
+            " Na pewno chcesz wyjśś z gry?\n"
+            " Twoje postępy zostaną utracone!\n"
             "           [Y / N]\n"
         );
         if (!(std::cin >> exit_choice)) {
             input_clean();
             clean();
-            std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             return;
         }
@@ -157,8 +157,8 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         if (exit_choice == 'Y' || exit_choice == 'y') {
             clean();
             std::println(
-                "Dziekujemy za gre w {}!\n"
-                "Mamy nadzieje ze jeszcze do nas wrocisz :3",
+                "Dziękujemy za grę w {}!\n"
+                "Mamy nadzieje że jeszcze do nas wrócisz :3",
                 game.NAME[0]
             );
             get();
@@ -200,7 +200,7 @@ bool healing_choice(Player& player) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
@@ -229,7 +229,7 @@ bool bazar_choice(Player& player, BazarPrice bprice) {
     if (!(std::cin >> choice)) {
         input_clean();
         clean();
-        std::println(stderr, "ERROR: Nie udalo sie wczytac danych!");
+        std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
