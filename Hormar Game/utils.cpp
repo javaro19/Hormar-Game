@@ -35,11 +35,11 @@ void clean() {
 	std::fflush(stdout);
 #ifdef _WIN32
 	HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
-	CONSOLE_SCREEN_BUFFER_INFO info;
+	CONSOLE_SCREEN_BUFFER_INFO info{};
 	if (GetConsoleScreenBufferInfo(h, &info)) {
-		DWORD chars_written;
-		DWORD size = info.dwSize.X * info.dwSize.Y;
-		COORD pos = { 0,0 };
+		DWORD chars_written{ };
+		DWORD size{ static_cast<DWORD>((info.srWindow.Right - info.srWindow.Left + 1) * (info.srWindow.Bottom - info.srWindow.Top + 1)) };
+		COORD pos{ 0,0 };
 		FillConsoleOutputCharacter(h, ' ', size, pos, &chars_written);
 		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &chars_written);
 		SetConsoleTextAttribute(h, info.wAttributes);
@@ -116,13 +116,13 @@ void console_setup(const std::string& title) {
 		throw std::invalid_argument("Title cannot be empty!");
 	}
 
-	std::setlocale(LC_ALL, "pl_PL.UTF-8");
-
 #ifdef _WIN32
 	SetConsoleTitleW(std::wstring(t.begin(), t.end()).c_str());
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
+	std::setlocale(LC_ALL, ".UTF8");
 #else
+	std::setlocale(LC_ALL, "");
 	std::print("\033]0;{}\007", t);
 	std::fflush(stdout);
 #endif // _WIN32
