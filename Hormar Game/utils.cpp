@@ -268,3 +268,8 @@ void white_line(unsigned int n) {
 		std::print("\n");
 	}
 }
+
+void clear_all() {
+	console_clear();
+	input_clear();
+}

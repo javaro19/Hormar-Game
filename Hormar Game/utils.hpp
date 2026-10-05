@@ -21,3 +21,4 @@ void dev_opti();
 void dev_info(Player& player, Game& game);
 void get();
 void white_line(unsigned int n);
+void clear_all();
