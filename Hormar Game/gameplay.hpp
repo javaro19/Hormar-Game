@@ -1,6 +1,6 @@
 #pragma once
 
-#	include "objects.hpp"
+#include "objects.hpp"
 
 void loot_system(Player& player);
 void lvl_system(Player& player, Game& game, Enemy& enemy);

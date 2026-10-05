@@ -1,27 +1,26 @@
-#	include "utils.hpp"
-#	include "screen.hpp"
-#	include "exitcodes.hpp"
-#	include "objects.hpp"
+#include "utils.hpp"
+#include "exitcodes.hpp"
+#include "objects.hpp"
 
-#	include <iostream>
-#	include <limits>
-#	include <chrono>
-#	include <thread>
-#	include <cstdlib>
-#	include <cctype>
-#	include <string>
-#	include <fstream>
-#	include <random>
-#	include <ios>
-#	include <cstdio>
-#	include <unordered_map>
-#	include <algorithm>
-#	include <cassert>
-#	include <stdexcept>
-#	include <print>
-#	include <string_view>
-#	include <cstddef>
-#	include <clocale>
+#include <iostream>
+#include <limits>
+#include <chrono>
+#include <thread>
+#include <cstdlib>
+#include <cctype>
+#include <string>
+#include <fstream>
+#include <random>
+#include <ios>
+#include <cstdio>
+#include <unordered_map>
+#include <algorithm>
+#include <cassert>
+#include <stdexcept>
+#include <print>
+#include <string_view>
+#include <cstddef>
+#include <clocale>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -32,24 +31,22 @@ namespace detail {
 }
 
 void clean() {
-	std::fflush(stdout);
 #ifdef _WIN32
-	HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+	HANDLE h{ GetStdHandle(STD_OUTPUT_HANDLE) };
 	CONSOLE_SCREEN_BUFFER_INFO info{};
 	if (GetConsoleScreenBufferInfo(h, &info)) {
-		DWORD chars_written{ };
+		DWORD chars_written{};
 		DWORD size{ static_cast<DWORD>((info.srWindow.Right - info.srWindow.Left + 1) * (info.srWindow.Bottom - info.srWindow.Top + 1)) };
 		COORD pos{ 0,0 };
 		FillConsoleOutputCharacter(h, ' ', size, pos, &chars_written);
 		FillConsoleOutputAttribute(h, info.wAttributes, size, pos, &chars_written);
 		SetConsoleTextAttribute(h, info.wAttributes);
 		SetConsoleCursorPosition(h, pos);
-	} else {
-		std::print("\033[0m\033[2J\033[H");
+		return;
 	}
-#else
-	std::print("\033[0m\033[2J\033[H");
 #endif
+	std::print("\033[0m\033[2J\033[H");
+	std::fflush(stdout);
 }
 
 void wait_ms(int ms) {
@@ -70,20 +67,20 @@ void input_clean() {
 }
 
 void trim(std::string& s) {
-	auto not_space = [](unsigned char c) { return !std::isspace(c); };
+	auto not_space{ [](unsigned char c) { return !std::isspace(c); } };
 	s.erase(s.begin(), std::find_if(s.begin(), s.end(), not_space));
 	s.erase(std::find_if(s.rbegin(), s.rend(), not_space).base(), s.end());
 }
 
 void to_lower(std::string& s) {
-	static const std::unordered_map<unsigned char, unsigned char> pl_PL = {
-		{'Ą', 'ą'}, {'Ć', 'ć'}, {'Ę', 'e'},
+	static const std::unordered_map<unsigned char, unsigned char> pl_PL{
+		{'Ą', 'ą'}, {'Ć', 'ć'}, {'Ę', 'ę'},
 		{'Ł', 'ł'}, {'Ń', 'ń'}, {'Ó', 'ó'},
 		{'Ś', 'ś'}, {'Ź', 'ź'}, {'Ż', 'ż'}
 	};
 
 	for (auto& c : s) {
-		auto it = pl_PL.find(static_cast<unsigned char>(c));
+		auto it{ pl_PL.find(static_cast<unsigned char>(c)) };
 		if (it != pl_PL.end()) {
 			c = static_cast<char>(it->second);
 		} else {
@@ -100,7 +97,7 @@ void to_upper(std::string& s) {
 	};
 
 	for (auto& c : s) {
-		auto it = pl_PL.find(static_cast<unsigned char>(c));
+		auto it{ pl_PL.find(static_cast<unsigned char>(c)) };
 		if (it != pl_PL.end()) {
 			c = static_cast<char>(it->second);
 		} else {

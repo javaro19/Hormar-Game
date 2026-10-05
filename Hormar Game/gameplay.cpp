@@ -1,16 +1,14 @@
-#   include "gameplay.hpp"
-#   include "utils.hpp"
-#   include "screen.hpp"
-#   include "objects.hpp"
-#   include "exitcodes.hpp"
-#   include "bazar.hpp"
+#include "gameplay.hpp"
+#include "utils.hpp"
+#include "screen.hpp"
+#include "objects.hpp"
 
-#   include <iostream>
-#   include <vector>
-#   include <string>
-#   include <array>
-#   include <print>
-#   include <cstdio>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <array>
+#include <print>
+#include <cstdio>
 
 void loot_system(Player& player) {
     bool all_slots_full{ true };

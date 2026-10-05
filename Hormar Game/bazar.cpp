@@ -1,16 +1,13 @@
-#   include "screen.hpp"
-#   include "utils.hpp"
-#   include "gameplay.hpp"
-#   include "choice.hpp"
-#   include "objects.hpp"
-#   include "exitcodes.hpp"
-#   include "bazar.hpp"
+#include "bazar.hpp"
+#include "utils.hpp"
+#include "gameplay.hpp"
+#include "objects.hpp"
 
-#   include <iostream>
-#   include <cstddef>
-#   include <print>
-#   include <cstdio>
-#   include <algorithm>
+#include <iostream>
+#include <cstddef>
+#include <print>
+#include <cstdio>
+#include <algorithm>
 
 void bazar_smith(Player& player, BazarPrice bprice) {
     while(true) {

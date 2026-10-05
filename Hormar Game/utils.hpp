@@ -1,8 +1,8 @@
 #pragma once
 
-#	include "objects.hpp"
+#include "objects.hpp"
 
-#	include <string>
+#include <string>
 
 void clean();
 void wait_ms(int milisec);

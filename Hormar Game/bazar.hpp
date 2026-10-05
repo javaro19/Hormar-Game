@@ -1,6 +1,6 @@
 #pragma once
 
-#	include "objects.hpp"
+#include "objects.hpp"
 
 void bazar_smith(Player& player, BazarPrice bprice);
 bool bazar_smith_choice(Player& player, BazarPrice bprice);

@@ -1,6 +1,6 @@
 #pragma once
 
-#	include "objects.hpp"
+#include "objects.hpp"
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
 void welcome_screen(Game& game);

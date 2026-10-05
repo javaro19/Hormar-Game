@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Mela
 
-#	include "utils.hpp"
-#	include "choice.hpp"
-#	include "screen.hpp"
-#	include "exitcodes.hpp"
-#	include "objects.hpp"
+#include "utils.hpp"
+#include "choice.hpp"
+#include "screen.hpp"
+#include "exitcodes.hpp"
+#include "objects.hpp"
  
 int main() {
 	console_setup("Hormar Game");

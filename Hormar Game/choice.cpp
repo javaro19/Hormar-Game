@@ -1,21 +1,21 @@
-#   include "choice.hpp"
-#   include "utils.hpp"
-#   include "gameplay.hpp"
-#   include "bazar.hpp"
-#   include "exitcodes.hpp"
-#   include "objects.hpp"
-#   include "screen.hpp"
+#include "choice.hpp"
+#include "utils.hpp"
+#include "gameplay.hpp"
+#include "bazar.hpp"
+#include "exitcodes.hpp"
+#include "objects.hpp"
+#include "screen.hpp"
 
-#   include <iostream>
-#   include <string>
-#   include <array>
-#   include <cctype>
-#   include <string_view>
-#   include <cstdlib>
-#   include <cstddef>
-#   include <print>
-#   include <cstdio>
-#   include <algorithm>
+#include <iostream>
+#include <string>
+#include <array>
+#include <cctype>
+#include <string_view>
+#include <cstdlib>
+#include <cstddef>
+#include <print>
+#include <cstdio>
+#include <algorithm>
 
 void player_nickname_choice(Player& player) {
     bool player_account{ false };

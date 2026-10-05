@@ -1,16 +1,15 @@
-#	include "screen.hpp"
-#	include "utils.hpp"
-#	include "gameplay.hpp"
-#	include "choice.hpp"
-#	include "exitcodes.hpp"
-#	include "objects.hpp"
+#include "screen.hpp"
+#include "utils.hpp"
+#include "choice.hpp"
+#include "exitcodes.hpp"
+#include "objects.hpp"
 
-#	include <string>
-#	include <cstdlib>
-#	include <print>
-#	include <cstdio>
-#	include <cstddef>
-#	include <algorithm>
+#include <string>
+#include <cstdlib>
+#include <print>
+#include <cstdio>
+#include <cstddef>
+#include <algorithm>
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	std::string header_game_name{ static_cast<std::string>(game.NAME[0]) };

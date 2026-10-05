@@ -1,9 +1,9 @@
 #pragma once
 
-#	include <vector>
-#	include <string>
-#	include <string_view>
-#	include <array>
+#include <vector>
+#include <string>
+#include <string_view>
+#include <array>
 
 struct Player {
 	std::string nickname{};
