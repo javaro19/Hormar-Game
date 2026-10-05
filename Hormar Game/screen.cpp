@@ -16,7 +16,7 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	to_upper(header_game_name);
 
 	while (true) {
-		clean();
+		console_clear();
 
 		std::print(
 			"===========================\n"
@@ -73,7 +73,7 @@ void loading_screen_ms(int ms) {
 }
 
 void welcome_screen(Game& game) {
-	clean();
+	console_clear();
 	std::string space{ " " };
 
 	std::ranges::for_each(game.NAME[1], [&](char c) {
@@ -84,11 +84,11 @@ void welcome_screen(Game& game) {
 
 	wait_s(3);
 
-	clean();
+	console_clear();
 }
 
 void start_history(Player& player, Game& game) {
-	clean();
+	console_clear();
 
 	std::string text1{ "Pewnego razu " + player.nickname + ", najlepszy wojownik królestwa,\ndostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\nktóry terroryzował pobliskie wioski.\nZadanie było ekstremalnie niebezpieczne,\nale on nie zawahał się ani przez chwilę." };
 
@@ -136,13 +136,13 @@ void start_history(Player& player, Game& game) {
 
 	get();
 
-	clean();
+	console_clear();
 
 	loading_screen_ms(load_time_1);
 
 	wait_s(3);
 
-	clean();
+	console_clear();
 
 	std::ranges::for_each(text4, [](char c) {
 		std::print("{}", c);
@@ -152,7 +152,7 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(4);
 
-	clean();
+	console_clear();
 
 	std::ranges::for_each(text5, [](char c) {
 		std::print("{}", c);
@@ -168,11 +168,11 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(3);
 
-	clean();
+	console_clear();
 }
 
 void game_over_screen(Player& player, Game& game) {
-	clean();
+	console_clear();
 
 	std::string text1{ "Mimo że " + player.nickname + " poległ podczas swojej\nbohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\nKrólestwo opłakuje swojego najlepszego wojownika." };
 
@@ -214,7 +214,7 @@ void game_over_screen(Player& player, Game& game) {
 
 	get();
 
-	clean();
+	console_clear();
 
 	std::ranges::for_each(text4, [](char c) {
 		std::print("{}", c);
@@ -230,7 +230,7 @@ void game_over_screen(Player& player, Game& game) {
 }
 
 void equipment(Player& player) {
-	clean();
+	console_clear();
 
 	size_t sztylet_count{ 0 },
 		kusza_count{ 0 },
@@ -329,7 +329,7 @@ void stats(Player& player, Game& game) {
 
 void healing_menu(Player& player) {
 	while (true) {
-		clean();
+		console_clear();
 
 		std::print(
 			"===========================\n"
@@ -352,7 +352,7 @@ void healing_menu(Player& player) {
 
 void bazar_menu(Player& player, BazarPrice bprice) {
 	while(true) {
-		clean();
+		console_clear();
 
 		std::print(
 			"===========================\n"
@@ -373,7 +373,7 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 }
 
 void chapter2_history(Player& player, Game& game) {
-	clean();
+	console_clear();
 
 	std::string text1{ "Po krwawych starciach " + player.nickname + " przedral sie przez szpony ghuli,\nktorych wycie wciaz dzwieczalo mu w uszach.\nLecz przed nim czekalo cos gorszego:\nCmentarzysko Szerpow, ziemia przeklęta,\ngdzie kosci dawno poleglych wojownikow\nposwiecaly sie wsciekloscia na kazdego, kto odwazyl sie tam wkroczyc." };
 	
@@ -429,11 +429,11 @@ void chapter2_history(Player& player, Game& game) {
 
 	get();
 
-	clean();
+	console_clear();
 
 	loading_screen_ms(load_time_1);
 
 	wait_s(3);
 
-	clean();
+	console_clear();
 }

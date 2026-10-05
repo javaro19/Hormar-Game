@@ -91,17 +91,17 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         if (std::cin >> player_choice) {
             if (player_choice == COMBAT_BUTTON[0] || player_choice == COMBAT_BUTTON[1]) {
                 ++player.matches;
-                clean();
+                console_clear();
                 break;
             } else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
                 ++player.escape;
-                input_clean();
-                clean();
+                input_clear();
+                console_clear();
                 return;
             }
         }
-        input_clean();
-        clean();
+        input_clear();
+        console_clear();
     }
 
     size_t tura{ 1 };
@@ -143,7 +143,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         }
 
         wait_s(2);
-        clean();
+        console_clear();
         ++tura;
 
     } while (player.hp > player_min_hp && enemy_hp > 0);
@@ -160,7 +160,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         std::print("Zwycięzko z walki wyszedł Przeciwnik!\n");
         std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
         get();
-        clean();
+        console_clear();
         game_over_screen(player, game);
     } else { // TIE
         std::print("Walka zakończyła się remisem!\n\n\n\n");
@@ -172,7 +172,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     lvl_system(player, game, enemy);
 
-    input_clean();
+    input_clear();
     std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
     get();
 
@@ -186,12 +186,12 @@ void healing_system(Player& player) {
             player.hp = player.max_hp;
             ++player.heal;
         } else {
-            clean();
+            console_clear();
             std::println(stderr, "BŁĄD: Nie posiadasz mikstur leczenia!");
             wait_s(2);
         }
     } else {
-        clean();
+        console_clear();
         std::println(stderr, "BŁĄD: Posiadasz pełen poziom zdrowia!");
         wait_s(2);
     }
@@ -205,27 +205,27 @@ void lottery_system(Player& player) {
         unsigned int win_number{ static_cast<unsigned int>(irandom(1, 10)) };
         constexpr unsigned int WIN_REWARD{ 1500 };
 
-        clean();
+        console_clear();
 
         std::print(" Mietek: Jaką liczbę od 1 do 10 obstawiasz? : ");
         if (!(std::cin >> choice)) {
-            input_clean();
-            clean();
+            input_clear();
+            console_clear();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
         }
 
-        input_clean();
+        input_clear();
 
         if (choice < 1 || choice > 10) {
-            clean();
+            console_clear();
             std::println(stderr, " Mietek: Obstaw liczbę od 1 do 10! Chyba wyraźnie mówię.");
             wait_s(3);
             continue;
         }
 
-        clean();
+        console_clear();
 
         --player.lottery_tickets;
 
@@ -233,7 +233,7 @@ void lottery_system(Player& player) {
 
         wait_s(2);
 
-        clean();
+        console_clear();
 
         std::print("\n Obstawiona liczba {}\n\n", choice);
 
@@ -251,14 +251,14 @@ void lottery_system(Player& player) {
             std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
 
             get();
-            clean();
+            console_clear();
             return;
         } else {
             std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
             std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
 
             get();
-            clean();
+            console_clear();
             return;
         }
     }

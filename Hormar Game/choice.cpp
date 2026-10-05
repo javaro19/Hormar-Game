@@ -34,28 +34,28 @@ void player_nickname_choice(Player& player) {
         std::print("Podaj nazwę swojej postaci: ");
 
         if (!(std::cin >> player.nickname)) {
-            input_clean();
+            input_clear();
             std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
             wait_s(2);
-            clean();
+            console_clear();
             continue;
         }
 
-        input_clean();
+        input_clear();
 
         trim(player.nickname);
 
         if (player.nickname.empty()) {
             std::println(stderr, "BŁĄD: Musisz podać nazwę postaci!");
             wait_s(2);
-            clean();
+            console_clear();
             continue;
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
             std::println(stderr, "BŁĄD: Nazwa musi posiadać od 3 do 25 znaków!");
             wait_s(2);
-            clean();
+            console_clear();
             continue;
         }
 
@@ -66,7 +66,7 @@ void player_nickname_choice(Player& player) {
         if (!all_characters_is_alpha) {
             std::println(stderr, "BŁĄD: Nazwa zawiera niedozwolone znaki!");
             wait_s(2);
-            clean();
+            console_clear();
             continue;
         }
 
@@ -78,14 +78,14 @@ void player_nickname_choice(Player& player) {
         if (banned) {
             std::println(stderr, "BŁĄD: Nazwa znajduje się na zakazanej liście!");
             wait_s(2);
-            clean();
+            console_clear();
             continue;
         }
 
         if (nickname_helper == "dev") {
             ++special_nick;
 
-            clean();
+            console_clear();
 
             if (special_nick == 3) {
                 player.nickname = "dev";
@@ -106,38 +106,38 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clean();
-        clean();
+        input_clear();
+        console_clear();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
     }
 
-    input_clean();
+    input_clear();
 
     switch (choice) {
     case 1: 
-        clean();
+        console_clear();
         combat_system(player, game, enemy);
         return;
     case 2:
-        clean();
+        console_clear();
         healing_menu(player);
         return;
     case 3:
-        clean();
+        console_clear();
         equipment(player);
         return;
     case 4:
-        clean();
+        console_clear();
         bazar_menu(player, bprice);
         return;
     case 5:
-        clean();
+        console_clear();
         stats(player, game);
         return;
     case 0: {
-        clean();
+        console_clear();
         char exit_choice{};
         std::print(
             " Na pewno chcesz wyjśś z gry?\n"
@@ -145,17 +145,17 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             "           [Y / N]\n"
         );
         if (!(std::cin >> exit_choice)) {
-            input_clean();
-            clean();
+            input_clear();
+            console_clear();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             return;
         }
 
-        input_clean();
+        input_clear();
 
         if (exit_choice == 'Y' || exit_choice == 'y') {
-            clean();
+            console_clear();
             std::println(
                 "Dziękujemy za grę w {}!\n"
                 "Mamy nadzieje że jeszcze do nas wrócisz :3",
@@ -170,11 +170,11 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     }
     case 19062009:
         if (player.nickname == "dev" || player.nickname == "Lumi") {
-            clean();
+            console_clear();
             dev_info(player, game);
             return;
         } else {
-            clean();
+            console_clear();
             return;
         }
     case 31:
@@ -187,7 +187,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         player.hp = player.max_hp;
         return;
     default:
-        clean();
+        console_clear();
         return;
     }
 
@@ -198,25 +198,25 @@ bool healing_choice(Player& player) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clean();
-        clean();
+        input_clear();
+        console_clear();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
 
-    input_clean();
+    input_clear();
 
     switch (choice) {
     case 1:
-        clean();
+        console_clear();
         healing_system(player);
         return false;
     case 2:
-        clean();
+        console_clear();
         return true;
     default:
-        clean();
+        console_clear();
         return false;
     }
 
@@ -227,41 +227,41 @@ bool bazar_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clean();
-        clean();
+        input_clear();
+        console_clear();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
     }
 
-    input_clean();
+    input_clear();
 
     switch (choice) {
     case 1:
-        clean();
+        console_clear();
         bazar_smith(player, bprice);
         return false;
     case 2:
-        clean();
+        console_clear();
         bazar_wizard(player, bprice);
         return false;
     case 3:
-        clean();
+        console_clear();
         bazar_tracker(player, bprice);
         return false;
     case 4:
-        clean();
+        console_clear();
         bazar_hustler(player, bprice);
         return false;
     case 5:
-        clean();
+        console_clear();
         bazar_alchemist_potion(player, bprice);
         return false;
     case 0:
-        clean();
+        console_clear();
         return true;
     default:
-        clean();
+        console_clear();
         return false;
     }
 

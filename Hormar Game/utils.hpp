@@ -4,10 +4,10 @@
 
 #include <string>
 
-void clean();
+void console_clear();
 void wait_ms(int ms);
 void wait_s(int s);
-void input_clean();
+void input_clear();
 void trim(std::string& s);
 void to_lower(std::string& s);
 void to_upper(std::string& s);

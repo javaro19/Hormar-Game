@@ -30,7 +30,7 @@ namespace detail {
 	static std::mt19937 gen(std::random_device{}());
 }
 
-void clean() {
+void console_clear() {
 #ifdef _WIN32
 	HANDLE h{ GetStdHandle(STD_OUTPUT_HANDLE) };
 	CONSOLE_SCREEN_BUFFER_INFO info{};
@@ -57,7 +57,7 @@ void wait_s(int s) {
 	std::this_thread::sleep_for(std::chrono::seconds(s));
 }
 
-void input_clean() {
+void input_clear() {
 	std::cin.clear();
 	if (std::cin.peek() == EOF || std::cin.peek() == '\n') {
 		std::cin.ignore();
@@ -252,7 +252,7 @@ void dev_info(Player& player, Game& game) {
 	std::print("\n\n\n ============================================= \n\n\n");
 
 	get();
-	clean();
+	console_clear();
 
 	return;
 }
