@@ -5,8 +5,8 @@
 #include <string>
 
 void clean();
-void wait_ms(int milisec);
-void wait_s(int sec);
+void wait_ms(int ms);
+void wait_s(int s);
 void input_clean();
 void trim(std::string& s);
 void to_lower(std::string& s);
