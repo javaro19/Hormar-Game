@@ -95,13 +95,11 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
                 break;
             } else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
                 ++player.escape;
-                input_clear();
-                console_clear();
+                clear_all();
                 return;
             }
         }
-        input_clear();
-        console_clear();
+        clear_all();
     }
 
     size_t tura{ 1 };
@@ -209,8 +207,7 @@ void lottery_system(Player& player) {
 
         std::print(" Mietek: Jaką liczbę od 1 do 10 obstawiasz? : ");
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;

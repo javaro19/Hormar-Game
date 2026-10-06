@@ -33,8 +33,7 @@ bool bazar_smith_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
@@ -90,8 +89,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
@@ -163,8 +161,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
             wait_s(2);
             continue;
@@ -232,8 +229,7 @@ bool bazar_wizard_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
         wait_s(2);
         return false;
@@ -289,8 +285,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!\n");
             wait_s(2);
             continue;
@@ -357,8 +352,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> amulet_count)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
@@ -383,8 +377,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
             "Koszt {} amuletów to: {} MORA\n"
             "Czy na pewno chcesz dokonać zakupu? [Y / N]\n", amulet_count, final_cost);
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             return;
@@ -437,8 +430,7 @@ bool bazar_tracker_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
@@ -492,8 +484,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
@@ -562,8 +553,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
@@ -636,8 +626,7 @@ bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
@@ -688,8 +677,7 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     );
     
     if (!(std::cin >> ticket_count)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
@@ -711,8 +699,7 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
         "Koszt {} losów to: {} MORA\n"
         "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", ticket_count, final_cost);
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return;
@@ -764,8 +751,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
         );
 
         if (!(std::cin >> potion_count)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;
@@ -790,8 +776,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
             "Koszt {} mikstur to: {} MORA\n"
             "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", potion_count, final_cost);
         if (!(std::cin >> choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             continue;

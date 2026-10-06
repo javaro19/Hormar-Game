@@ -34,9 +34,9 @@ void player_nickname_choice(Player& player) {
         std::print("Podaj nazwę swojej postaci: ");
 
         if (!(std::cin >> player.nickname)) {
-            input_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
-            wait_s(2);
+            wait_s(3);
             console_clear();
             continue;
         }
@@ -46,15 +46,17 @@ void player_nickname_choice(Player& player) {
         trim(player.nickname);
 
         if (player.nickname.empty()) {
+            console_clear();
             std::println(stderr, "BŁĄD: Musisz podać nazwę postaci!");
-            wait_s(2);
+            wait_s(3);
             console_clear();
             continue;
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
+            console_clear();
             std::println(stderr, "BŁĄD: Nazwa musi posiadać od 3 do 25 znaków!");
-            wait_s(2);
+            wait_s(3);
             console_clear();
             continue;
         }
@@ -64,8 +66,9 @@ void player_nickname_choice(Player& player) {
         }) };
 
         if (!all_characters_is_alpha) {
+            console_clear();
             std::println(stderr, "BŁĄD: Nazwa zawiera niedozwolone znaki!");
-            wait_s(2);
+            wait_s(3);
             console_clear();
             continue;
         }
@@ -76,8 +79,9 @@ void player_nickname_choice(Player& player) {
         const bool banned{ std::ranges::contains(banned_nickname, nickname_helper) };
 
         if (banned) {
+            console_clear();
             std::println(stderr, "BŁĄD: Nazwa znajduje się na zakazanej liście!");
-            wait_s(2);
+            wait_s(3);
             console_clear();
             continue;
         }
@@ -106,10 +110,9 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
-        wait_s(2);
+        wait_s(3);
         return;
     }
 
@@ -145,8 +148,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             "           [Y / N]\n"
         );
         if (!(std::cin >> exit_choice)) {
-            input_clear();
-            console_clear();
+            clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
             return;
@@ -198,8 +200,7 @@ bool healing_choice(Player& player) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
@@ -227,8 +228,7 @@ bool bazar_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
     if (!(std::cin >> choice)) {
-        input_clear();
-        console_clear();
+        clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
         wait_s(2);
         return false;
