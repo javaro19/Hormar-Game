@@ -20,12 +20,36 @@
 void player_nickname_choice(Player& player) {
     bool player_account{ false };
 
-    constexpr std::array<std::string_view, 14> banned_nickname = {
-        "admin","developer","null",
-        "system","console","hormar",
-        "game","szifu","szifuu",
-        "root","linux","windows",
-        "israel","netanjahu"
+    constexpr std::array<std::string_view, 145> banned_nicknames = {
+        "admin", "anal", "anonymous", "array", "ashole",
+        "async", "bash", "bitch", "boobs", "boobies",
+        "bot", "buffer", "child", "children", "chuj",
+        "chujek", "class", "console", "cplusplus", "cpp",
+        "cunt", "cwel", "debil", "default", "developer",
+        "dick", "drop", "dummy", "dziwka", "epstein",
+        "erotic", "error", "escort", "exit", "exploit",
+        "fag", "faggot", "failed", "fetish", "file",
+        "fuck", "function", "game", "gamemaster", "gcc",
+        "git", "gm", "guest", "helt", "hentai",
+        "hitler", "hormar", "horny", "host", "idiota",
+        "israel", "jebac", "kid", "kids", "kurwa",
+        "kutas", "lambda", "licence", "linux", "loading",
+        "main", "memory", "menda", "menu", "milf",
+        "mod", "moderator", "nameless", "nazi", "netanjahu",
+        "nick", "nickname", "nigga", "nigger", "none", 
+        "nsfw", "nude", "nudes", "null", "nullpointer",
+        "object", "orgasm", "owner", "paused", "pedal",
+        "penis", "pierdol", "pizda", "player", "pointer",
+        "porn", "porno", "powershell", "prostitute", "pussy",
+        "quit", "restart", "retard", "return", "root",
+        "sample", "select", "server", "settings", "sex",
+        "shit", "skurwiel", "slut", "spierdalaj", "sql",
+        "stalin", "stream", "string", "struct", "stripper",
+        "success", "sudo", "suka", "support", "system",
+        "szifu", "szifuu", "szmata", "temp", "temporary",
+        "test", "tester", "testing", "thread", "uid",
+        "undefined", "unknown", "user", "utils", "vagina",
+        "vector", "void", "whore", "windows", "wsl"
     };
 
     size_t special_nick{ 0 };
@@ -76,7 +100,7 @@ void player_nickname_choice(Player& player) {
         std::string nickname_helper{ player.nickname };
         to_lower(nickname_helper);
 
-        const bool banned{ std::ranges::contains(banned_nickname, nickname_helper) };
+        const bool banned{ std::ranges::contains(banned_nicknames, nickname_helper) };
 
         if (banned) {
             console_clear();
@@ -171,7 +195,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         }
     }
     case 19062009:
-        if (player.nickname == "dev" || player.nickname == "Lumi") {
+        if (player.nickname == "dev" || player.nickname == "Melka") {
             console_clear();
             dev_info(player, game);
             return;
