@@ -521,7 +521,11 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             return;
         } else {
             console_clear();
-            std::print(" Zireael: Chyba na głowę upadłeś! Mnie oszukać? Chyba w snach!\n");
+            if (player.gender == Gender::FEMALE) {
+                std::print(" Zireael: Chyba na głowę upadłaś! Mnie oszukać? Chyba w snach!\n");
+            }else {
+                std::print(" Zireael: Chyba na głowę upadłeś! Mnie oszukać? Chyba w snach!\n");
+            }
             wait_s(3);
         }
     }
@@ -590,7 +594,12 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             return;
         } else {
             console_clear();
-            std::println(stderr, " Zireael: Chyba na głowe upadleś! Mnie oszukać? Chyba w snach!");
+            if (player.gender == Gender::FEMALE) {
+                std::print(" Zireael: Chyba na głowę upadłaś! Mnie oszukać? Chyba w snach!\n");
+            }
+            else {
+                std::print(" Zireael: Chyba na głowę upadłeś! Mnie oszukać? Chyba w snach!\n");
+            }
             wait_s(3);
         }
     }
@@ -612,8 +621,8 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
             "   2. Wykorzystaj los\n"
             "   0. Powrót\n"
             "================================\n\n\n"
-            " Mietek: Bonjour, Monsieur le General! Co Pan sobie życzy? : ",
-            bprice.LOTTERY_TICKET, player.lottery_tickets
+            " Mietek: Bonjour, Monsieur le General! Co {} sobie życzy? : ",
+            bprice.LOTTERY_TICKET, player.lottery_tickets, (player.gender == Gender::FEMALE) ? "Pani" : "Pan"
         );
 
         if (bazar_hustler_choice(player, bprice)) {
@@ -672,8 +681,8 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
         "   Los x1 = {} MORA\n"
         "   Posiadasz: {} MORA\n"
         "================================\n\n\n"
-        " Mietek: Szefie! Ile losów Ci potrzeba? : ",
-        bprice.LOTTERY_TICKET, player.mora
+        " Mietek: {}! Ile losów Ci potrzeba? : ",
+        bprice.LOTTERY_TICKET, player.mora, (player.gender == Gender::FEMALE) ? "Szefowo" : "Szefie"
     );
     
     if (!(std::cin >> ticket_count)) {
