@@ -31,7 +31,7 @@ struct Game {
 	const std::string_view AUTHOR{ "Mela" };
 	const std::string_view STUDIO{ "Mela S.A." };
 	const std::string_view LICENCE_KEY{ "816785631" };
-	const double VERSION{ 0.8 };
+	const double VERSION{ 0.9 };
 	unsigned int chapter{ 1 };
 };
 
