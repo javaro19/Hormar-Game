@@ -237,12 +237,14 @@ void dev_info(Player& player, Game& game) {
 		"   PL_Draws : {}\n"
 		"   PL_Escape : {}\n"
 		"   PL_Health : {}\n"
+		"   PL_Gender : {}\n"
 		"   Game_Chapter : {}\n"
 		"   PL_Equipment : ",
 		player.uid, player.nickname, player.lvl, player.exp, player.mora,
 		player.hp, player.health_potions, player.lottery_tickets, player.hit_power,
-		player.power_score, player.matches, player.wins, player.draws,
-		player.escape, player.heal, game.chapter
+		player.power_score, player.matches, player.wins, player.draws, player.escape,
+		player.heal, (player.gender == Gender::FEMALE) ? "Woman" : ((player.gender == Gender::MALE ? "Man" : "None")),
+		game.chapter
 	);
 
 	std::ranges::for_each(player.equipment, [](auto& slot) {
