@@ -18,8 +18,6 @@
 #include <algorithm>
 
 void player_nickname_choice(Player& player) {
-    bool player_account{ false };
-
     constexpr std::array<std::string_view, 145> banned_nicknames = {
         "admin", "anal", "anonymous", "array", "ashole",
         "async", "bash", "bitch", "boobs", "boobies",
@@ -52,16 +50,23 @@ void player_nickname_choice(Player& player) {
         "vector", "void", "whore", "windows", "wsl"
     };
 
-    size_t special_nick{ 0 };
+    while(true) {
+        console_clear();
 
-    do {
-        std::print("Podaj nazwę swojej postaci: ");
+        std::print(
+            "========================================\n"
+            "          TWORZENIE POSTACI            \n"
+            "========================================\n"
+            " Podaj imię swojej postaci:\n\n"
+            "----------------------------------------\n"
+            " > "
+        );
+
 
         if (!(std::cin >> player.nickname)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
             wait_s(3);
-            console_clear();
             continue;
         }
 
@@ -71,17 +76,15 @@ void player_nickname_choice(Player& player) {
 
         if (player.nickname.empty()) {
             console_clear();
-            std::println(stderr, "BŁĄD: Musisz podać nazwę postaci!");
+            std::println(stderr, "BŁĄD: Musisz podać imię postaci!");
             wait_s(3);
-            console_clear();
             continue;
         }
 
         if (player.nickname.length() < 3 || player.nickname.length() > 25) {
             console_clear();
-            std::println(stderr, "BŁĄD: Nazwa musi posiadać od 3 do 25 znaków!");
+            std::println(stderr, "BŁĄD: Imię musi posiadać od 3 do 25 znaków!");
             wait_s(3);
-            console_clear();
             continue;
         }
 
@@ -91,9 +94,8 @@ void player_nickname_choice(Player& player) {
 
         if (!all_characters_is_alpha) {
             console_clear();
-            std::println(stderr, "BŁĄD: Nazwa zawiera niedozwolone znaki!");
+            std::println(stderr, "BŁĄD: Imię zawiera niedozwolone znaki!");
             wait_s(3);
-            console_clear();
             continue;
         }
 
@@ -104,30 +106,55 @@ void player_nickname_choice(Player& player) {
 
         if (banned) {
             console_clear();
-            std::println(stderr, "BŁĄD: Nazwa znajduje się na zakazanej liście!");
+            std::println(stderr, "BŁĄD: Imię znajduje się na zakazanej liście!");
             wait_s(3);
-            console_clear();
             continue;
         }
 
-        if (nickname_helper == "dev") {
-            ++special_nick;
+        break;
+    }
+}
 
-            console_clear();
+void player_gender_choice(Player& player) {
+    while (true) {
+        console_clear();
+        int choice{};
 
-            if (special_nick == 3) {
-                player.nickname = "dev";
-                player.hit_power = 987654321;
-                player_account = true;
-                break;
-            }
+        std::print("========================================\n"
+            "          TWORZENIE POSTACI            \n"
+            "========================================\n"
+            " Wybierz płeć swojej postaci:\n\n"
+            "   [1] Kobieta\n"
+            "   [2] Mężczyzna\n\n"
+            "----------------------------------------\n"
+            " > "
+        );
 
+        if (!(std::cin >> choice)) {
+            clear_all();
+            std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
+            wait_s(2);
             continue;
         }
 
-        player_account = true;
+        input_clear();
 
-    } while (!player_account);
+        switch (choice) {
+        case 1:
+            player.gender = Gender::FEMALE;
+            break;
+        case 2:
+            player.gender = Gender::MALE;
+            break;
+        default:
+            console_clear();
+            std::println(stderr, "BŁĄD: Wybierz jedną z dostępnych opcji!");
+            wait_s(2);
+            continue;
+        }
+
+        break;
+    }
 }
 
 void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
@@ -195,7 +222,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         }
     }
     case 19062009:
-        if (player.nickname == "dev" || player.nickname == "Melka") {
+        if (player.nickname == "Melka") {
             console_clear();
             dev_info(player, game);
             return;
