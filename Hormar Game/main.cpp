@@ -23,6 +23,8 @@ int main() {
 
 	player_nickname_choice(player);
 
+	player_gender_choice(player);
+
 	uid(player);
 
 	start_history(player, game);
