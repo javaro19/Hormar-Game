@@ -70,7 +70,7 @@ void player_nickname_choice(Player& player) {
             continue;
         }
 
-        input_clear();
+        input_clear(); 
 
         trim(player.nickname);
 
