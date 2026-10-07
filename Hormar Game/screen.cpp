@@ -89,12 +89,22 @@ void welcome_screen(Game& game) {
 
 void start_history(Player& player, Game& game) {
 	console_clear();
+	
+	std::string text1{}, text2{}, text3{};
 
-	std::string text1{ "Pewnego razu " + player.nickname + ", najlepszy wojownik królestwa,\ndostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\nktóry terroryzował pobliskie wioski.\nZadanie było ekstremalnie niebezpieczne,\nale on nie zawahał się ani przez chwilę." };
+	if (player.gender == Gender::FEMALE) {
+		text1 = "Pewnego razu " + player.nickname + ", najlepsza wojowniczka królestwa,\ndostała zadanie od dowódcy: zabić smoka zwanego Kribblerem,\nktóry terroryzował pobliskie wioski.\nZadanie było ekstremalnie niebezpieczne,\nale ona nie zawahała się ani przez chwilę.";
 
-	std::string text2{ "Dzielny łowca bez zbędnego wahania wyruszył w drogę.\nPierwszym przystankiem był zagajnik Ghuli,\ngdzieś na południe od miasta zwanego Torneg.\nPrzy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie." };
+		text2 = "Dzielna łowczyni bez zbędnego wahania wyruszyła w drogę.\nPierwszym przystankiem był zagajnik Ghuli,\ngdzieś na południe od miasta zwanego Torneg.\nPrzy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
 
-	std::string text3{ "W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\nBy pokonać Kribblera, musiał stawić im czola.\nLos miał jednak co do niego inne plany..." };
+		text3 = "W trakcie wyprawy napotkała ona jednak wiele niebezpieczeństw.\nBy pokonać Kribblera, musiała stawić im czola.\nLos miał jednak co do niej inne plany...";
+	} else {
+		text1 = "Pewnego razu " + player.nickname + ", najlepszy wojownik królestwa,\ndostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\nktóry terroryzował pobliskie wioski.\nZadanie było ekstremalnie niebezpieczne,\nale on nie zawahał się ani przez chwilę.";
+
+		text2 = "Dzielny łowca bez zbędnego wahania wyruszył w drogę.\nPierwszym przystankiem był zagajnik Ghuli,\ngdzieś na południe od miasta zwanego Torneg.\nPrzy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
+
+		text3 = "W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\nBy pokonać Kribblera, musiał stawić im czola.\nLos miał jednak co do niego inne plany...";
+	}
 
 	std::string text4{ "Gra " + static_cast<std::string>(game.NAME[0]) + " opiera się na klasycznym systemie RPG.\nProducentem i wydawcą jest studio " + static_cast<std::string>(game.STUDIO) + "\nWszelkie prawa zastrzeżone." };
 
@@ -174,11 +184,21 @@ void start_history(Player& player, Game& game) {
 void game_over_screen(Player& player, Game& game) {
 	console_clear();
 
-	std::string text1{ "Mimo że " + player.nickname + " poległ podczas swojej\nbohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\nKrólestwo opłakuje swojego najlepszego wojownika." };
+	std::string text1{}, text2{}, text3{};
 
-	std::string text2{ "Kribbler, smok z piekła rodem, odebrał mu życie.\nAle legenda o dzielnym łowcy potworów nigdy nie zginie." };
+	if (player.gender == Gender::FEMALE) {
+		text1 = "Mimo że " + player.nickname + " poległa podczas swojej\nbohaterskiej wędrówki, jej odwaga pozostanie w pamięci.\nKrólestwo opłakuje swoją najlepszą wojowniczkę.";
 
-	std::string text3{ "Wioski, które miał chronić, wspominają go z szacunkiem.\n" + player.nickname + " stał się symbolem odwagi, nawet w śmierci.\nKrólestwo nigdy o nim nie zapomni." };
+		text2 = "Kribbler, smok z piekła rodem, odebrał jej życie.\nAle legenda o dzielnej łowczyni potworów nigdy nie zginie.";
+
+		text3 = "Wioski, które miała chronić, wspominają ją z szacunkiem.\n" + player.nickname + " stała się symbolem odwagi, nawet w śmierci.\nKrólestwo nigdy o niej nie zapomni.";
+	} else {
+		text1 = "Mimo że " + player.nickname + " poległ podczas swojej\nbohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\nKrólestwo opłakuje swojego najlepszego wojownika.";
+
+		text2 = "Kribbler, smok z piekła rodem, odebrał mu życie.\nAle legenda o dzielnym łowcy potworów nigdy nie zginie.";
+
+		text3 = "Wioski, które miał chronić, wspominają go z szacunkiem.\n" + player.nickname + " stał się symbolem odwagi, nawet w śmierci.\nKrólestwo nigdy o nim nie zapomni.";
+	}
 
 	std::string text4{ "Dziękujemy za grę w " + static_cast<std::string>(game.NAME[0]) + ".\nCałe studio " + static_cast<std::string>(game.STUDIO) + " docenia Twoją odwagę i poświęcenie dla królestwa!" };
 
