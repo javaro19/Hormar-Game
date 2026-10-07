@@ -5,8 +5,15 @@
 #include <string_view>
 #include <array>
 
+enum class Gender {
+	NONE = 0,
+	FEMALE,
+	MALE
+};
+
 struct Player {
 	std::string nickname{};
+	Gender gender{ Gender::NONE };
 	unsigned int uid{ 0 };
 	unsigned int mora{ 1000 };
 	int hp{ 100 };
@@ -58,5 +65,5 @@ enum itemID {
 	KUSZA_ID = 2,
 	JAD_POTWORA_ID = 3,
 	KOLCZUGA_ID = 4,
-	OSTRZE_ID = 5,
+	OSTRZE_ID = 5
 };
