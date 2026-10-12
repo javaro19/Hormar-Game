@@ -11,6 +11,8 @@ void input_clear();
 void trim(std::string& s);
 void to_lower(std::string& s);
 void to_upper(std::string& s);
+void show_console_cursor();
+void hide_console_cursor();
 void console_setup(const std::string& title);
 int irandom(int x, int y);
 double frandom(double x, double y);

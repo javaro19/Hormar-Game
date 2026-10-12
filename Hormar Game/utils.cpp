@@ -106,12 +106,42 @@ void to_upper(std::string& s) {
 	}
 }
 
+void show_console_cursor() {
+#ifdef _WIN32
+	HANDLE h{ GetStdHandle(STD_OUTPUT_HANDLE) };
+	CONSOLE_CURSOR_INFO info{};
+	if (GetConsoleCursorInfo(h, &info)) {
+		info.bVisible = true;
+		SetConsoleCursorInfo(h, &info);
+		return;
+	}
+#endif // _WIN32
+	std::print("\033[?25h");
+	std::fflush(stdout);
+}
+
+void hide_console_cursor() {
+#ifdef _WIN32
+	HANDLE h{ GetStdHandle(STD_OUTPUT_HANDLE) };
+	CONSOLE_CURSOR_INFO info{};
+	if (GetConsoleCursorInfo(h, &info)) {
+		info.bVisible = false;
+		SetConsoleCursorInfo(h, &info);
+		return;
+	}
+#endif // _WIN32
+	std::print("\033[?25l");
+	std::fflush(stdout);
+}
+
 void console_setup(const std::string& title) {
 	std::string t{ title };
 	trim(t);
 	if (t.empty()) {
 		throw std::invalid_argument("Title cannot be empty!");
 	}
+
+	hide_console_cursor();
 
 #ifdef _WIN32
 	SetConsoleTitleW(std::wstring(t.begin(), t.end()).c_str());
