@@ -62,7 +62,7 @@ void player_nickname_choice(Player& player) {
             " > "
         );
 
-
+        show_console_cursor();
         if (!(std::cin >> player.nickname)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
@@ -70,8 +70,8 @@ void player_nickname_choice(Player& player) {
             continue;
         }
 
-        input_clear(); 
-
+        hide_console_cursor();
+        input_clear();
         trim(player.nickname);
 
         if (player.nickname.empty()) {
@@ -130,6 +130,7 @@ void player_gender_choice(Player& player) {
             " > "
         );
 
+        show_console_cursor();
         if (!(std::cin >> choice)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
@@ -137,6 +138,7 @@ void player_gender_choice(Player& player) {
             continue;
         }
 
+        hide_console_cursor();
         input_clear();
 
         switch (choice) {
@@ -160,6 +162,7 @@ void player_gender_choice(Player& player) {
 void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     int choice{};
 
+    show_console_cursor();
     if (!(std::cin >> choice)) {
         clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
@@ -167,6 +170,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return;
     }
 
+    hide_console_cursor();
     input_clear();
 
     switch (choice) {
@@ -198,6 +202,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             " Twoje postępy zostaną utracone!\n"
             "           [Y / N]\n"
         );
+        show_console_cursor();
         if (!(std::cin >> exit_choice)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
@@ -205,6 +210,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             return;
         }
 
+        hide_console_cursor();
         input_clear();
 
         if (exit_choice == 'Y' || exit_choice == 'y') {
@@ -250,6 +256,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 bool healing_choice(Player& player) {
     int choice{};
 
+    show_console_cursor();
     if (!(std::cin >> choice)) {
         clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
@@ -257,6 +264,7 @@ bool healing_choice(Player& player) {
         return false;
     }
 
+    hide_console_cursor();
     input_clear();
 
     switch (choice) {
@@ -278,6 +286,7 @@ bool healing_choice(Player& player) {
 bool bazar_choice(Player& player, BazarPrice bprice) {
     int choice{};
 
+    show_console_cursor();
     if (!(std::cin >> choice)) {
         clear_all();
         std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
@@ -285,6 +294,7 @@ bool bazar_choice(Player& player, BazarPrice bprice) {
         return false;
     }
 
+    hide_console_cursor();
     input_clear();
 
     switch (choice) {
