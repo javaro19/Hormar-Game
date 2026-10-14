@@ -249,6 +249,7 @@ void dev_opti() {
 }
 
 void dev_info(Player& player, Game& game) {
+	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
 	std::print("\n\n\n ============================================= \n\n\n");
 
 	std::print(
@@ -261,7 +262,7 @@ void dev_info(Player& player, Game& game) {
 		"   PL_Health_Potions : {}\n"
 		"   PL_Lottery_Tickets : {}\n"
 		"   PL_Hit_Power : {}\n"
-		"   PL_Power_Score : {}\n"
+		"   PL_Power_Score : {:.2f}\n"
 		"   PL_Matches : {}\n"
 		"   PL_Wins : {}\n"
 		"   PL_Draws : {}\n"

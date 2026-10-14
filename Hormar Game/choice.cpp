@@ -197,10 +197,14 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 0: {
         console_clear();
         char exit_choice{};
-        std::print(
-            " Na pewno chcesz wyjśś z gry?\n"
-            " Twoje postępy zostaną utracone!\n"
-            "           [Y / N]\n"
+        std::print("========================================\n"
+            "             WYJŚCIE Z GRY              \n"
+            "========================================\n"
+            " Na pewno chcesz wyjść z gry?\n"
+            " Twoje postępy zostaną utracone!\n\n"
+            "   [ Y ] Tak      [ N ] Nie\n\n"
+            "----------------------------------------\n"
+            " > "
         );
         show_console_cursor();
         if (!(std::cin >> exit_choice)) {
@@ -216,8 +220,8 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         if (exit_choice == 'Y' || exit_choice == 'y') {
             console_clear();
             std::println(
-                "Dziękujemy za grę w {}!\n"
-                "Mamy nadzieje że jeszcze do nas wrócisz :3",
+                "\n Dziękujemy za grę w {}!\n"
+                " Mamy nadzieję, że jeszcze do nas wrócisz :3",
                 game.NAME[0]
             );
             get();
@@ -240,11 +244,13 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         player.lottery_tickets += 50;
         return;
     case 96:
-        player.hit_power += 91;
+        player.hit_power += 96;
         return;
     case 159:
         player.hp = player.max_hp;
         return;
+    case 19:
+        player.mora += 19000;
     default:
         console_clear();
         return;

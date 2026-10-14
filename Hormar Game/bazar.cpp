@@ -14,13 +14,15 @@ void bazar_smith(Player& player, BazarPrice bprice) {
 		console_clear();
 
         std::print(
-            "===========================\n"
-            "          BAZAR       \n"
-            "       Kowal Borko       \n"
-            "===========================\n\n\n"
+            "========================================\n"
+            "                 BAZAR                  \n"
+            "              Kowal Borko               \n"
+            "========================================\n\n"
             "  1. Ostrze\n"
             "  2. Sztylet\n"
-            "  0. Powrót\n"
+            "  0. Powrót\n\n"
+            "----------------------------------------\n"
+            " > "
         );
 
         if (bazar_smith_choice(player, bprice)) {
@@ -80,10 +82,10 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             "===========================\n"
             "          BAZAR       \n"
             "       Kowal Borko       \n"
-            "===========================\n"
+            "===========================\n\n"
             "   Ostrze x1 = {} MORA\n"
-            "   Posiadasz Ostrze: x{}\n"
-            "===========================\n\n\n"
+            "   Posiadasz Ostrze: x{}\n\n"
+            "---------------------------\n\n"
             " Borko: Dam ci {} za sztuke. Ile ich dla mnie masz? : ",
             bprice.OSTRZE,
             ostrze_count,
@@ -119,10 +121,18 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             unsigned int profit{ static_cast<unsigned int>(choice * bprice.OSTRZE) };
             player.mora += profit;
 
-            std::print("- Ostrze x{}\n", choice);
-            std::print("\n");
-            std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "===========================\n"
+                "          BAZAR       \n"
+                "       Kowal Borko       \n"
+                "===========================\n\n"
+                " - Ostrze x{}\n\n"
+                " + {} MORA\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                choice,
+                profit
+            );
             get();
             console_clear();
             return;
@@ -154,10 +164,10 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             "===========================\n"
             "          BAZAR       \n"
             "       Kowal Borko       \n"
-            "===========================\n"
+            "===========================\n\n"
             "   Sztylet x1 = {} MORA\n"
             "   Posiadasz Sztylet: x{}\n"
-            "===========================\n\n\n"
+            "---------------------------\n\n"
             " Borko: Dam ci {} za sztukę. Ile ich dla mnie masz? : ",
             bprice.SZTYLET,
             sztylet_count,
@@ -193,10 +203,18 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             unsigned int profit{ static_cast<unsigned int>(choice * bprice.SZTYLET) };
             player.mora += profit;
 
-            std::print("- Sztylet x{}\n", choice);
-            std::print("\n");
-            std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "===========================\n"
+                "          BAZAR       \n"
+                "       Kowal Borko       \n"
+                "===========================\n\n"
+                " - Sztylet x{}\n\n"
+                " + {} MORA\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                choice,
+                profit
+            );
             get();
             console_clear();
             return;
@@ -216,13 +234,15 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "===========================\n"
-            "          BAZAR       \n"
-            "        Mag Lahib       \n"
-            "===========================\n\n\n"
-            "  1. Jad Potwora\n"
-            "  2. Amulet Wilka\n"
-            "  0. Powrót\n"
+            "========================================\n"
+            "                 BAZAR                  \n"
+            "               Mag Lahib                \n"
+            "========================================\n\n"
+            "  1. Jad potwora\n"
+            "  2. Amulet wilka\n"
+            "  0. Powrót\n\n"
+            "----------------------------------------\n"
+            " > "
         );
 
         if (bazar_wizard_choice(player, bprice)) {
@@ -282,10 +302,10 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             "================================\n"
             "          BAZAR       \n"
             "        Mag Lahib       \n"
-            "================================\n"
+            "================================\n\n"
             "   Jad Potwora x1 = {} MORA\n"
-            "   Posiadasz Jad Potwora: x{}\n"
-            "================================\n\n\n"
+            "   Posiadasz Jad Potwora: x{}\n\n"
+            "--------------------------------\n\n"
             " Lahib: Dam ci {} za fiolkę. Ile udało ci sie ich zebrać? : ",
             bprice.JAD_POTWORA,
             jad_potwora_count,
@@ -321,10 +341,18 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             unsigned int profit{ static_cast<unsigned int>(choice * bprice.JAD_POTWORA) };
             player.mora += profit;
 
-            std::print("- Jad Potwora x{}\n", choice);
-            std::print("\n");
-            std::print("+ {} MORA", profit);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "================================\n"
+                "          BAZAR       \n"
+                "        Mag Lahib       \n"
+                "================================\n\n"
+                " - Jad Potwora x{}\n\n"
+                " + {} MORA\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                choice,
+                profit
+            );
             get();
             console_clear();
             return;
@@ -352,10 +380,10 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
             "================================\n"
             "          BAZAR       \n"
             "        Mag Lahib       \n"
-            "================================\n"
+            "================================\n\n"
             "   Amulet Wilka x1 = {} MORA\n"
-            "   Posiadasz: {} MORA\n"
-            "================================\n\n\n"
+            "   Posiadasz: {} MORA\n\n"
+            "--------------------------------\n\n"
             " Lahib: W tych amuletach drzemie ogromna moc. Ile ich potrzebujesz? : ",
             bprice.POWER_AMULET,
             player.mora
@@ -385,9 +413,17 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
 
         console_clear();
 
-        std::print(
-            "Koszt {} amuletów to: {} MORA\n"
-            "Czy na pewno chcesz dokonać zakupu? [Y / N]\n", amulet_count, final_cost);
+        std::print("========================================\n"
+            "           POTWIERDZENIE ZAKUPU         \n"
+            "========================================\n"
+            " Koszt {} amuletów to: {} MORA\n"
+            " Czy na pewno chcesz dokonać zakupu?\n\n"
+            "   [ Y ] Tak      [ N ] Nie\n\n"
+            "----------------------------------------\n"
+            " > ",
+            amulet_count,
+            final_cost
+        );
         show_console_cursor();
         if (!(std::cin >> choice)) {
             clear_all();
@@ -405,9 +441,18 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
                 int final_power{ amulet_count * 5 };
                 player.mora -= final_cost;
                 player.hit_power += final_power;
-                std::print("\n- {} MORA\n", final_cost);
-                std::print("\n+ {} pkt. obrażeń\n", final_power);
-                std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+                std::print(
+                    "================================\n"
+                    "          BAZAR       \n"
+                    "        Mag Lahib       \n"
+                    "================================\n\n"
+                    " - {} MORA\n\n"
+                    " + {} pkt. obrażeń\n\n"
+                    "--------------------------------\n\n"
+                    " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                    final_cost,
+                    final_power
+                );
                 get();
                 console_clear();
                 return;
@@ -425,13 +470,15 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "===========================\n"
-            "          BAZAR       \n"
-            "   Tropicielka Zireael       \n"
-            "===========================\n\n\n"
+            "========================================\n"
+            "                 BAZAR                  \n"
+            "          Tropicielka Zireael           \n"
+            "========================================\n\n"
             "  1. Kolczuga\n"
             "  2. Kusza\n"
-            "  0. Powrót\n"
+            "  0. Powrót\n\n"
+            "----------------------------------------\n"
+            " > "
         );
 
         if (bazar_tracker_choice(player, bprice)) {
@@ -488,15 +535,17 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "===========================\n"
+            "================================\n"
             "          BAZAR       \n"
             "   Tropicielka Zireael       \n"
-            "===========================\n"
+            "================================\n\n"
             "   Kolczuga x1 = {} MORA\n"
-            "   Posiadasz Kolczuga: x{}\n"
-            "===========================\n\n\n"
+            "   Posiadasz Kolczuga: x{}\n\n"
+            "--------------------------------\n\n"
             " Zireael: Za solidną kolczugę jestem w stanie dać ci {}. Ile jesteś ich w stanie sprzedać? : ",
-            bprice.KOLCZUGA, kolczuga_count, bprice.KOLCZUGA
+            bprice.KOLCZUGA,
+            kolczuga_count,
+            bprice.KOLCZUGA
         );
 
         show_console_cursor();
@@ -528,9 +577,18 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             unsigned int profit{ static_cast<unsigned int>(choice * bprice.KOLCZUGA) };
             player.mora += profit;
 
-            std::print("- Kolczuga x{}\n", choice);
-            std::print("\n+ {} MORA", profit);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "================================\n"
+                "          BAZAR       \n"
+                "   Tropicielka Zireael       \n"
+                "================================\n\n"
+                " - Kolczuga x{}\n\n"
+                " + {} MORA\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować",
+                choice,
+                profit
+            );
             get();
             console_clear();
             return;
@@ -563,15 +621,17 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "===========================\n"
+            "================================\n"
             "          BAZAR       \n"
             "   Tropicielka Zireael       \n"
-            "===========================\n"
+            "================================\n\n"
             "   Kusza x1 = {} MORA\n"
-            "   Posiadasz Kusza: x{}\n"
-            "===========================\n\n\n"
+            "   Posiadasz Kusza: x{}\n\n"
+            "--------------------------------\n\n"
             " Zireael: Kusze z Torneg to majstersztyk. {} za jedną to uczciwa cena. Ile jesteś ich w stanie sprzedać? : ",
-            bprice.KUSZA, kusza_count, bprice.KUSZA
+            bprice.KUSZA,
+            kusza_count,
+            bprice.KUSZA
         );
 
         show_console_cursor();
@@ -603,9 +663,18 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             unsigned int profit{ static_cast<unsigned int>(choice * bprice.KUSZA) };
             player.mora += profit;
 
-            std::print("- Kusza x{}\n", choice);
-            std::print("\n+ {} MORA", profit);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "================================\n"
+                "          BAZAR       \n"
+                "   Tropicielka Zireael       \n"
+                "================================\n\n"
+                " - Kusza x{}\n\n"
+                " + {} MORA\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                choice,
+                profit
+            );
             get();
             console_clear();
             return;
@@ -630,19 +699,20 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "===========================\n"
+            "================================\n"
             "          BAZAR       \n"
             "     Kanciarz Mietek       \n"
-            "===========================\n"
+            "================================\n\n"
             "   Los x1 = {} MORA\n"
-            "   Posiadasz los: x{}\n"
-            "===========================\n"
+            "   Posiadasz los: x{}\n\n"
             "   1. Kup los na loterię\n"
             "   2. Wykorzystaj los\n"
-            "   0. Powrót\n"
-            "================================\n\n\n"
+            "   0. Powrót\n\n"
+            "--------------------------------\n\n"
             " Mietek: Bonjour, Monsieur le General! Co {} sobie życzy? : ",
-            bprice.LOTTERY_TICKET, player.lottery_tickets, (player.gender == Gender::FEMALE) ? "Pani" : "Pan"
+            bprice.LOTTERY_TICKET,
+            player.lottery_tickets,
+            (player.gender == Gender::FEMALE) ? "Pani" : "Pan"
         );
 
         if (bazar_hustler_choice(player, bprice)) {
@@ -696,15 +766,17 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     int ticket_count{};
 
     std::print(
-        "===========================\n"
+        "================================\n"
         "          BAZAR       \n"
         "     Kanciarz Mietek       \n"
-        "===========================\n"
+        "================================\n\n"
         "   Los x1 = {} MORA\n"
-        "   Posiadasz: {} MORA\n"
-        "================================\n\n\n"
+        "   Posiadasz: {} MORA\n\n"
+        "--------------------------------\n\n"
         " Mietek: {}! Ile losów Ci potrzeba? : ",
-        bprice.LOTTERY_TICKET, player.mora, (player.gender == Gender::FEMALE) ? "Szefowo" : "Szefie"
+        bprice.LOTTERY_TICKET,
+        player.mora,
+        (player.gender == Gender::FEMALE) ? "Szefowo" : "Szefie"
     );
     
     show_console_cursor();
@@ -728,9 +800,17 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
 
     char choice{};
 
-    std::print(
-        "Koszt {} losów to: {} MORA\n"
-        "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", ticket_count, final_cost);
+    std::print("========================================\n"
+        "           POTWIERDZENIE ZAKUPU         \n"
+        "========================================\n"
+        " Koszt {} losów to: {} MORA\n"
+        " Czy na pewno chcesz dokonać zakupu?\n\n"
+        "   [ Y ] Tak      [ N ] Nie\n\n"
+        "----------------------------------------\n"
+        " > ",
+        ticket_count,
+        final_cost
+    );
     show_console_cursor();
     if (!(std::cin >> choice)) {
         clear_all();
@@ -747,9 +827,18 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
             console_clear();
             player.mora -= final_cost;
             player.lottery_tickets += ticket_count;
-            std::print("\n- {} MORA\n", final_cost);
-            std::print("\n+ Los na Loterię x{}\n", ticket_count);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+            std::print(
+                "================================\n"
+                "          BAZAR       \n"
+                "     Kanciarz Mietek       \n"
+                "================================\n\n"
+                " - {} MORA\n\n"
+                " + Los na Loterię x{}\n\n"
+                "--------------------------------\n\n"
+                " Kliknij przycisk [ ENTER ] aby kontynuować\n",
+                final_cost,
+                ticket_count
+            );
             get();
             console_clear();
             return;
@@ -772,16 +861,18 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
         console_clear();
 
         std::print(
-            "=====================================\n"
+            "================================\n"
             "          BAZAR       \n"
             "     Alchemik Ronin       \n"
-            "=====================================\n"
+            "================================\n\n"
             "   Mikstura Zdrowia x1 = {} MORA\n"
             "   Posiadasz: Mikstura Zdrowia x{}\n"
-            "   Posiadasz: {} MORA\n"
-            "=====================================\n\n\n"
+            "   Posiadasz: {} MORA\n\n"
+            "--------------------------------\n\n"
             " Ronin: Ile fiolek tego specyfiku potrzebujesz? : ",
-            bprice.HEAL_POTION, player.health_potions, player.mora
+            bprice.HEAL_POTION,
+            player.health_potions,
+            player.mora
         );
 
         show_console_cursor();
@@ -808,9 +899,17 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
 
         console_clear();
 
-        std::print(
-            "Koszt {} mikstur to: {} MORA\n"
-            "Czy na pewno chcesz dokonać zakupu? [Y/N]\n", potion_count, final_cost);
+        std::print("========================================\n"
+            "           POTWIERDZENIE ZAKUPU         \n"
+            "========================================\n"
+            " Koszt {} mikstur to: {} MORA\n"
+            " Czy na pewno chcesz dokonać zakupu?\n\n"
+            "   [ Y ] Tak      [ N ] Nie\n\n"
+            "----------------------------------------\n"
+            " > ",
+            potion_count,
+            final_cost
+        );
         show_console_cursor();
         if (!(std::cin >> choice)) {
             clear_all();
@@ -827,9 +926,19 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
                 console_clear();
                 player.mora -= final_cost;
                 player.health_potions += potion_count;
-                std::print("\n- {} MORA\n", final_cost);
-                std::print("\n+ Mikstura Zdrowia x{}\n", potion_count);
-                std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+
+                std::print(
+                    "================================\n"
+                    "          BAZAR       \n"
+                    "     Alchemik Ronin       \n"
+                    "================================\n\n"
+                    " - {} MORA\n\n"
+                    " + Mikstura Zdrowia x{}\n\n"
+                    "--------------------------------\n\n"
+                    " Kliknij przycisk [ ENTER ] aby kontynuowa\n",
+                    final_cost,
+                    potion_count
+                );
                 get();
                 console_clear();
                 return;

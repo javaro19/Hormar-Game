@@ -27,7 +27,7 @@ void loot_system(Player& player) {
         size_t loot_id{ static_cast<size_t>(irandom(1, 5)) };
         player.equipment[random_empty_id] = loot_id;
 
-        std::println("+ {} x1", LOOT_ITEMS[loot_id - 1]);
+        std::println(" + {} x1", LOOT_ITEMS[loot_id - 1]);
     }
 }
 
@@ -52,7 +52,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
 void mora_random_add_system(unsigned int x, unsigned int y, Player& player) {
     unsigned int add_mora{ static_cast<unsigned int>(irandom(x, y)) };
 
-    std::print("+ {} MORA\n", add_mora);
+    std::print(" + {} MORA\n", add_mora);
 
     player.mora += add_mora;
 }
@@ -60,7 +60,7 @@ void mora_random_add_system(unsigned int x, unsigned int y, Player& player) {
 void exp_random_add_system(unsigned int x, unsigned int y, Player& player) {
     unsigned int add_exp{ static_cast<unsigned int>(irandom(x, y)) };
 
-    std::print("+ {} EXP\n", add_exp);
+    std::print(" + {} EXP\n", add_exp);
 
     player.exp += add_exp;
 }
@@ -71,16 +71,21 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
     size_t enemy_id{ static_cast<size_t>(irandom(0, 9)) };
-    unsigned int enemy_hit_power{ enemy.hit_power_base + static_cast<size_t>(irandom(1, 10)) };
+    unsigned int enemy_hit_power{ enemy.hit_power_base + static_cast<unsigned int>(irandom(1, 10)) };
 
     while (true) {
         char player_choice{};
 
-        std::print("Przeciwnik: {}\n"
-            "Aktualnie możesz zadać: {} pkt. obrażeń!\n"
-            "Przeciwnik może zadac ci {} pkt. obrażeń!\n\n\n"
-            "Kliknij [ {} ] aby rozpocząć walkę\n"
-            "Kliknij [ {} ] aby uciec z pola walki\n",
+        std::print("========================================\n"
+            "                 WALKA                  \n"
+            "========================================\n\n"
+            " Przeciwnik: {}\n"
+            " Twoje obrażenia: {} pkt.\n"
+            " Obrażenia wroga: {} pkt.\n\n"
+            "   [ {} ] Rozpocznij walkę\n"
+            "   [ {} ] Ucieknij z pola walki\n\n"
+            "----------------------------------------\n"
+            " > ",
             enemy.ENEMIES_LIST[enemy_id],
             player.hit_power,
             enemy_hit_power,
@@ -114,27 +119,30 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     size_t tura{ 1 };
 
     do {
-        std::print("TURA {}\n\n", tura);
+        std::print("========================================\n"
+            "              TURA {}               \n"
+            "========================================\n\n",
+            tura);
 
         wait_s(1);
 
         if (player.hp > player_min_hp && enemy_hp > 0) {
-            std::print("Gracz atakuje i zadaje przeciwnikowi {} pkt obrażeń!\n", player.hit_power);
+            std::print(" Gracz atakuje i zadaje przeciwnikowi {} pkt obrażeń!\n", player.hit_power);
             enemy_hp -= player.hit_power;
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::print("Przeciwnikowi zostało {} hp!\n", enemy_hp);
+            std::print(" Przeciwnikowi zostało {} hp!\n", enemy_hp);
         } else {
-            std::print("Przeciwnikowi zostało 0 hp!\n");
+            std::print(" Przeciwnikowi zostało 0 hp!\n");
         }
 
         wait_s(1);
 
         if (enemy_hp > 0) {
-            std::print("\nPrzeciwnik atakuje i zadaje graczowi {} pkt obrażeń!\n", enemy_hit_power);
+            std::print("\n Przeciwnik atakuje i zadaje graczowi {} pkt obrażeń!\n", enemy_hit_power);
             player.hp -= enemy_hit_power;
             if (player.hp < player_min_hp) {
                 player.hp = player_min_hp; 
@@ -144,10 +152,12 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         wait_s(1);
 
         if (player.hp > player_min_hp) {
-            std::print("Graczowi zostało {} hp!\n", player.hp);
+            std::print(" Graczowi zostało {} hp!\n", player.hp);
         } else {
-            std::print("Graczowi zostało 0 hp!\n");
+            std::print(" Graczowi zostało 0 hp!\n");
         }
+
+        std::print("\n----------------------------------------");
 
         wait_s(2);
         console_clear();
@@ -156,31 +166,47 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     } while (player.hp > player_min_hp && enemy_hp > 0);
 
     if (player.hp > enemy_hp) { // PLAYER WIN
-        std::print("Zwycięzko z walki wyszedł Gracz!\n\n\n\n");
+        std::print("========================================\n"
+            "              ZWYCIĘSTWO               \n"
+            "========================================\n\n"
+            " Zwycięzko z walki wyszedł Gracz!\n\n"
+        );
         mora_random_add_system(500, 2000, player);
         std::print("\n");
         exp_random_add_system(1000, 3000, player);
         std::print("\n");
         loot_system(player);
+        std::print("\n----------------------------------------\n\n");
         ++player.wins;
     } else if (player.hp < enemy_hp) { // ENEMY WIN
-        std::print("Zwycięzko z walki wyszedł Przeciwnik!\n");
-        std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+        std::print("========================================\n"
+            "                PORAŻKA                 \n"
+            "========================================\n\n"
+            " Zwycięzko z walki wyszedł Przeciwnik!\n"
+            "\n----------------------------------------\n\n"
+            " Kliknij przycisk [ ENTER ] aby kontynuować"
+        );
+        input_clear();
         get();
         console_clear();
         game_over_screen(player, game);
     } else { // TIE
-        std::print("Walka zakończyła się remisem!\n\n\n\n");
+        std::print("========================================\n"
+            "                 REMIS                  \n"
+            "========================================\n\n"
+            " Walka zakończyła się remisem!\n\n"
+        );
         mora_random_add_system(500, 1000, player);
         std::print("\n");
         exp_random_add_system(250, 500, player);
+        std::print("\n----------------------------------------\n\n");
         ++player.draws;
     }
 
     lvl_system(player, game, enemy);
 
     input_clear();
-    std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+    std::print(" Kliknij przycisk [ ENTER ] aby kontynuować");
     get();
 
     return;
@@ -237,13 +263,23 @@ void lottery_system(Player& player) {
 
         --player.lottery_tickets;
 
-        std::print("\n- Los na loterię x1");
+        std::print("========================================\n"
+            "                LOTERIA                 \n"
+            "========================================\n\n"
+            " - Los na loterię x1\n"
+            "\n----------------------------------------"
+        );
 
         wait_s(2);
 
         console_clear();
 
-        std::print("\n Obstawiona liczba {}\n\n", choice);
+        std::print("========================================\n"
+            "                LOTERIA                 \n"
+            "========================================\n\n"
+        );
+
+        std::print(" Obstawiona liczba {}\n\n", choice);
 
         wait_s(3);
 
@@ -255,19 +291,16 @@ void lottery_system(Player& player) {
             std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!\n");
             player.mora += WIN_REWARD;
 
-            std::print("\n\n\n+ {} MORA\n", WIN_REWARD);
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
+            std::print("\n----------------------------------------\n\n");
 
-            get();
-            console_clear();
-            return;
+            std::print(" + {} MORA\n", WIN_REWARD);
         } else {
             std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
-            std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuowac\n");
-
-            get();
-            console_clear();
-            return;
         }
+        std::print("\n----------------------------------------\n\n");
+        std::print(" Kliknij przycisk [ ENTER ] aby kontynuować\n");
+        get();
+        console_clear();
+        return;
     }
 }
