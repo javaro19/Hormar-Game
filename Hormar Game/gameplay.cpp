@@ -70,7 +70,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr int player_min_hp{ 0 };
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
-    size_t enemy_id{ static_cast<size_t>(irandom(0, 9)) };
+    size_t enemy_id{ static_cast<size_t>(irandom(0, static_cast<int>((enemy.ENEMIES_LIST.size() - 1)))) };
     unsigned int enemy_hit_power{ enemy.hit_power_base + static_cast<unsigned int>(irandom(1, 10)) };
 
     while (true) {
