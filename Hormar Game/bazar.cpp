@@ -628,7 +628,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             "   Kusza x1 = {} MORA\n"
             "   Posiadasz Kusza: x{}\n\n"
             "--------------------------------\n\n"
-            " Zireael: Kusze z Torneg to majstersztyk. {} za jedną to uczciwa cena. Ile jesteś ich w stanie sprzedać? : ",
+            " Zireael: Za kuszę dam ci {}. Ile jesteś ich w stanie sprzedać? : ",
             bprice.KUSZA,
             kusza_count,
             bprice.KUSZA
@@ -709,7 +709,7 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
             "   2. Wykorzystaj los\n"
             "   0. Powrót\n\n"
             "--------------------------------\n\n"
-            " Mietek: Bonjour, Monsieur le General! Co {} sobie życzy? : ",
+            " Mietek: Bonjour! Co {} sobie życzy? : ",
             bprice.LOTTERY_TICKET,
             player.lottery_tickets,
             (player.gender == Gender::FEMALE) ? "Pani" : "Pan"
