@@ -23,7 +23,7 @@ void loot_system(Player& player) {
     }
 
     if (!all_slots_full && !empty_slots.empty()) {
-        size_t random_empty_id{ empty_slots[static_cast<size_t>(irandom(0, empty_slots.size() - 1))] };
+        size_t random_empty_id{ empty_slots[static_cast<size_t>(irandom(0, static_cast<int>(empty_slots.size() - 1)))] };
         size_t loot_id{ static_cast<size_t>(irandom(1, 5)) };
         player.equipment[random_empty_id] = loot_id;
 
