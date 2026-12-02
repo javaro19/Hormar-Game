@@ -403,6 +403,7 @@ FodyWeavers.xsd
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
+*.vcxproj.filters
 
 # Local History for Visual Studio Code
 .history/
@@ -419,3 +420,6 @@ FodyWeavers.xsd
 
 # Workshop
 workshop.txt
+
+# registry.dat
+Hormar Game/registry.dat
