@@ -198,56 +198,6 @@ void uid(Player& player) {
 	uid_registry(player);
 }
 
-int licence_check_system(Game& game) {
-	std::ifstream file("licence.dat");
-	if (!file.is_open()) {
-		std::println(stderr, "BŁĄD: Nie udało sie otworzyć pliku zawierającego klucz licencji!");
-		get();
-		return OPEN_FILE_FAIL;
-	}
-
-	std::string licence_key_from_file{};
-	if (!(file >> licence_key_from_file)) {
-		file.close();
-		std::println(stderr, "BŁĄD: Plik licencji jest niepoprawny!");
-		get();
-		return LICENSE_FILE_CORRUPT;  
-	}
-
-	file.close();
-
-	if (licence_key_from_file == game.LICENCE_KEY) {
-		return OK;
-	} else {
-		std::println(stderr, "BŁĄD: Niepoprawny klucz licencji!");
-		std::println(stderr, "\nZakup pełną wersję gry na stronie HormarRPG.pl");
-		get(); 
-		return LICENCE_FAIL;
-	}
-
-	return OK;
-}
-
-void dev_opti() {
-	static auto start{ std::chrono::high_resolution_clock::now() };
-
-	auto end{ std::chrono::high_resolution_clock::now() };
-	float delta_time{ std::chrono::duration<float>(end - start).count() };
-	start = end;
-
-	if (delta_time <= 0.0f) {
-		delta_time = 0.00001f;
-	}
-
-	float fps{ 1.0f / delta_time };
-
-	std::print("FPS: ");
-	if (fps > 1000000.0f) std::print("{:.2f}M", fps / 1000000.0f);
-	else if (fps > 1000.0f) std::print("{:.2f}K", fps / 1000.0f);
-	else std::print("{}", static_cast<int>(fps));
-	std::println();
-}
-
 void dev_info(Player& player, Game& game) {
 	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
 	std::print("\n\n\n ============================================= \n\n\n");

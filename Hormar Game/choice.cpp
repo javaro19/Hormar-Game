@@ -251,6 +251,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         return;
     case 19:
         player.mora += 19000;
+        return;
     default:
         console_clear();
         return;

@@ -18,8 +18,6 @@ int irandom(int x, int y);
 double frandom(double x, double y);
 void uid_registry(Player& player);
 void uid(Player& player);
-int licence_check_system(Game& game);
-void dev_opti();
 void dev_info(Player& player, Game& game);
 void get();
 void white_line(unsigned int n);

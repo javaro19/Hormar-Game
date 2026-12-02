@@ -14,11 +14,6 @@ int main() {
 	Enemy enemy{};
 	BazarPrice bprice{};
 
-	int result{ licence_check_system(game) };
-	if (result != OK) {
-		return result;
-	}
-
 	welcome_screen(game);
 
 	player_nickname_choice(player);
