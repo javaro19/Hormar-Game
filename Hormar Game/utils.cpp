@@ -20,6 +20,7 @@
 #include <print>
 #include <cstddef>
 #include <clocale>
+#include <ranges>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -67,8 +68,9 @@ void input_clear() {
 
 void trim(std::string& s) {
 	auto not_space{ [](unsigned char c) { return !std::isspace(c); } };
-	s.erase(s.begin(), std::find_if(s.begin(), s.end(), not_space));
-	s.erase(std::find_if(s.rbegin(), s.rend(), not_space).base(), s.end());
+	s.erase(s.begin(), std::ranges::find_if(s, not_space));
+	auto last_non_space{ std::ranges::find_if(s | std::views::reverse, not_space) };
+	s.erase(last_non_space.base(), s.end());
 }
 
 void to_lower(std::string& s) {
