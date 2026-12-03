@@ -189,9 +189,9 @@ void uid_registry(Player& player) {
 
 void uid(Player& player) {
 	if (player.nickname == "Melcia") {
-		player.uid = 1902009;
+		player.uid = "1902009";
 	} else {
-		player.uid = static_cast<unsigned int>(irandom(100000, 999999));
+		player.uid = std::to_string(irandom(100000, 999999));
 	}
 
 	uid_registry(player);

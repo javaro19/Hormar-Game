@@ -13,8 +13,8 @@ enum class Gender {
 
 struct Player {
 	std::string nickname{};
+	std::string uid{};
 	Gender gender{ Gender::NONE };
-	unsigned int uid{ 0 };
 	unsigned int mora{ 1000 };
 	int hp{ 100 };
 	unsigned int max_hp{ 100 };
