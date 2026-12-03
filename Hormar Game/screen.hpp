@@ -10,4 +10,3 @@ void equipment(Player& player);
 void stats(Player& player, Game& game);
 void healing_menu(Player& player);
 void bazar_menu(Player& player, BazarPrice bprice);
-void chapter2_history(Player& player, Game& game);
