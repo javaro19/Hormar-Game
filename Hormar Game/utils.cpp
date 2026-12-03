@@ -18,7 +18,6 @@
 #include <cassert>
 #include <stdexcept>
 #include <print>
-#include <string_view>
 #include <cstddef>
 #include <clocale>
 
@@ -189,7 +188,7 @@ void uid_registry(Player& player) {
 }
 
 void uid(Player& player) {
-	if (player.nickname == "JavarOwO") {
+	if (player.nickname == "Melcia") {
 		player.uid = 1902009;
 	} else {
 		player.uid = static_cast<unsigned int>(irandom(100000, 999999));
