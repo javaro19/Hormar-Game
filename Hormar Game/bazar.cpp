@@ -293,7 +293,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             if (slot == JAD_POTWORA_ID) {
                 ++jad_potwora_count;
             }
-            });
+        });
 
         int choice{};
         console_clear();
@@ -529,7 +529,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             if (slot == KOLCZUGA_ID) {
                 ++kolczuga_count;
             }
-            });
+        });
 
         int choice{};
         console_clear();
@@ -615,7 +615,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             if (slot == KUSZA_ID) {
                 ++kusza_count;
             }
-            });
+        });
 
         int choice{};
         console_clear();
