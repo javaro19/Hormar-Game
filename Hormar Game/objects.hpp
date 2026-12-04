@@ -4,6 +4,7 @@
 #include <string>
 #include <string_view>
 #include <array>
+#include <utility>
 
 enum class Gender {
 	NONE = 0,
@@ -11,43 +12,81 @@ enum class Gender {
 	MALE
 };
 
-struct Player {
-	std::string nickname{};
-	std::string uid{};
-	Gender gender{ Gender::NONE };
-	unsigned int mora{ 1000 };
-	int hp{ 100 };
-	unsigned int max_hp{ 100 };
-	unsigned int exp{ 100 };
-	unsigned int lvl{ 1 };
-	unsigned int health_potions{ 1 };
-	unsigned int lottery_tickets{ 0 };
-	unsigned int hit_power{ 15 };
-	unsigned int matches{ 0 };
-	unsigned int wins{ 0 };
-	unsigned int draws{ 0 };
-	unsigned int escape{ 0 };
-	unsigned int heal{ 0 };
-	int reputation{ 100 };
-	double power_score{ static_cast<double>(hit_power) * static_cast<double>(hit_power) / (static_cast<double>(max_hp) + 50.0) };
-	std::vector<int> equipment{ 0,0,0,0,0,0,0,0,0,0,0,0 };
+class Player {
+public:
+	Player() = default;
+
+	Player(std::string nickname, Gender gender, std::string uid)
+		: nickname_{ std::move(nickname) },
+		  uid_{ std::move(uid) },
+		  gender_{ gender } {}
+
+	[[nodiscard]] std::string_view get_nickname() const noexcept { return nickname_; }
+	[[nodiscard]] std::string_view get_uid() const noexcept { return uid_; }
+	[[nodiscard]] Gender get_gender() const noexcept { return gender_; }
+	[[nodiscard]] unsigned int get_mora() const noexcept { return mora_; }
+	[[nodiscard]] int get_hp() const noexcept { return hp_; }
+	[[nodiscard]] unsigned int get_max_hp() const noexcept { return max_hp_; }
+	[[nodiscard]] unsigned int get_exp() const noexcept { return exp_; }
+	[[nodiscard]] unsigned int get_lvl() const noexcept { return lvl_; }
+	[[nodiscard]] unsigned int get_health_potions() const noexcept { return health_potions_; }
+	[[nodiscard]] unsigned int get_lottery_tickets() const noexcept { return lottery_tickets_; }
+	[[nodiscard]] unsigned int get_hit_power() const noexcept { return hit_power_; }
+	[[nodiscard]] unsigned int get_matches() const noexcept { return matches_; }
+	[[nodiscard]] unsigned int get_wins() const noexcept { return wins_; }
+	[[nodiscard]] unsigned int get_draws() const noexcept { return draws_; }
+	[[nodiscard]] unsigned int get_escapes() const noexcept { return escapes_; }
+	[[nodiscard]] unsigned int get_heals() const noexcept { return heals_; }
+	[[nodiscard]] const std::vector<int>& get_equipment() const { return equipment_; }
+	[[nodiscard]] double get_power_score() const {
+		return static_cast<double>(hit_power_) * static_cast<double>(hit_power_) / (static_cast<double>(max_hp_) + 50.0);
+	}
+
+private:
+	std::string nickname_{};
+	std::string uid_{};
+	Gender gender_{ Gender::NONE };
+	unsigned int mora_{ 1000 };
+	int hp_{ 100 };
+	unsigned int max_hp_{ 100 };
+	unsigned int exp_{ 100 };
+	unsigned int lvl_{ 1 };
+	unsigned int health_potions_{ 1 };
+	unsigned int lottery_tickets_{ 0 };
+	unsigned int hit_power_{ 15 };
+	unsigned int matches_{ 0 };
+	unsigned int wins_{ 0 };
+	unsigned int draws_{ 0 };
+	unsigned int escapes_{ 0 };
+	unsigned int heals_{ 0 };
+	[[maybe_unused]] int reputation_{ 100 };
+	std::vector<int> equipment_{ 0,0,0,0,0,0,0,0,0,0,0,0 };
 };
 
-struct Game {
-	const std::array<std::string_view, 2> NAME{ "Hormar Game", "Hormar - Game" };
-	const std::string_view AUTHOR{ "Mela" };
-	const std::string_view STUDIO{ "Mela S.A." };
-	const double VERSION{ 1.0 };
-	unsigned int chapter{ 1 };
+class Game {
+public:
+	// xyz
+private:
+	const std::array<std::string_view, 2> NAME_{ "Hormar Game", "Hormar - Game" };
+	const std::string_view AUTHOR_{ "Mela" };
+	const std::string_view STUDIO_{ "Mela S.A." };
+	const double VERSION_{ 1.1 };
+	unsigned int chapter_{ 1 };
 };
 
-struct Enemy {
+class Enemy {
+public:
+	// xyz
+private:
 	unsigned int hit_power_base{ 5 };
 	const std::array<std::string_view, 10> ENEMIES_LIST{ "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Ozhi", "Szkielet", "Szerp" };
 	const std::array<std::string_view, 5> HEROES_LIST{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
 };
 
-struct BazarPrice {
+class BazarPrice {
+public:
+	// xyz
+private:
 	const int SZTYLET{ 260 };
 	const int KUSZA{ 713 };
 	const int JAD_POTWORA{ 415 };
