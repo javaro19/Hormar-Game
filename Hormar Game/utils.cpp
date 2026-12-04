@@ -229,8 +229,13 @@ void dev_info(Player& player, Game& game) {
 		game.chapter
 	);
 
-	std::ranges::for_each(player.equipment, [](auto& slot) {
-		std::print("{} | ", slot);
+	std::ranges::for_each(player.equipment, [is_first{true}](const int slot) mutable {
+		if (is_first) {
+			std::print("{}", slot);
+			is_first = false;
+		} else {
+			std::print(" | {}", slot);
+		}
 	});
 
 	std::print("\n\n\n ============================================= \n\n\n");
