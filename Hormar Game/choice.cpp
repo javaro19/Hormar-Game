@@ -225,6 +225,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
                 game.NAME[0]
             );
             get();
+            show_console_cursor();
             exit(OK);
             return;
         } else {
