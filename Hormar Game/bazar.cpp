@@ -73,7 +73,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             if (slot == OSTRZE_ID) {
                 ++ostrze_count;
             }
-            });
+        });
 
         int choice{};
         console_clear();
@@ -155,7 +155,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             if (slot == SZTYLET_ID) {
                 ++sztylet_count;
             }
-            });
+        });
 
         int choice{};
         console_clear();
