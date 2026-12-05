@@ -40,18 +40,28 @@ public:
 	[[nodiscard]] unsigned int get_draws() const noexcept { return draws_; }
 	[[nodiscard]] unsigned int get_escapes() const noexcept { return escapes_; }
 	[[nodiscard]] unsigned int get_heals() const noexcept { return heals_; }
-	[[nodiscard]] const std::vector<int>& get_equipment() const { return equipment_; }
-	[[nodiscard]] double get_power_score() const {
+	[[nodiscard]] const std::vector<int>& get_equipment() const noexcept { return equipment_; }
+	[[nodiscard]] double get_power_score() const noexcept {
 		return static_cast<double>(hit_power_) * static_cast<double>(hit_power_) / (static_cast<double>(max_hp_) + 50.0);
 	}
 
+	void set_nickname(std::string nickname) noexcept { nickname_ = std::move(nickname); }
+	void set_uid(std::string uid) noexcept { uid_ = std::move(uid); }
+	void set_gender(Gender gender) noexcept { gender_ = gender; }
+	void set_mora(unsigned int mora) noexcept { mora_ = mora; }
+	void set_hp(int hp) noexcept { hp_ = hp; }
+	void set_exp(unsigned int exp) noexcept { exp_ = exp; }
+	void set_lvl(unsigned int lvl) noexcept { lvl_ = lvl; }
+	void set_health_potions(unsigned int potions) noexcept { health_potions_ = potions; }
+	void set_lottery_tickets(unsigned int tickets) noexcept { lottery_tickets_ = tickets; }
+	void set_hit_power(unsigned int hit_power) noexcept { hit_power_ = hit_power; }
 private:
 	std::string nickname_{};
 	std::string uid_{};
 	Gender gender_{ Gender::NONE };
 	unsigned int mora_{ 1000 };
 	int hp_{ 100 };
-	unsigned int max_hp_{ 100 };
+	const unsigned int max_hp_{ 100 };
 	unsigned int exp_{ 100 };
 	unsigned int lvl_{ 1 };
 	unsigned int health_potions_{ 1 };
