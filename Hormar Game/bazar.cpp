@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amelia Misiek (Mela)
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include "bazar.hpp"
 #include "utils.hpp"
 #include "gameplay.hpp"
