@@ -79,22 +79,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     while (true) {
         char player_choice{};
 
-        std::print("========================================\n"
-            "                 WALKA                  \n"
-            "========================================\n\n"
-            " Przeciwnik: {}\n"
-            " Twoje obrażenia: {} pkt.\n"
-            " Obrażenia wroga: {} pkt.\n\n"
-            "   [ {} ] Rozpocznij walkę\n"
-            "   [ {} ] Ucieknij z pola walki\n\n"
-            "----------------------------------------\n"
-            " > ",
-            enemy.get_enemy_idx(enemy_idx),
-            player.get_hit_power(),
-            enemy_hit_power,
-            COMBAT_BUTTON[0],
-            ESCAPE_BUTTON[0]
-        );
+        print_combat_intro(player, enemy, enemy_idx, enemy_hit_power);
 
         show_console_cursor();
         if (std::cin >> player_choice) {
@@ -120,14 +105,10 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     hide_console_cursor();
 
-    size_t tura{ 1 };
+    size_t turn{ 1 };
 
     do {
-        std::print("========================================\n"
-            "              TURA {}               \n"
-            "========================================\n\n",
-            tura
-        );
+        print_turn_header(turn);
 
         wait_s(1);
 
@@ -152,36 +133,34 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
                 std::print(" Graczowi zostało {} hp!\n", player.get_hp());
             }
         }
-
-        std::print("\n----------------------------------------");
+        print_divider(1, 0, 40);
 
         wait_s(2);
         console_clear();
-        ++tura;
+        ++turn;
 
     } while (player.is_alive() && enemy.is_alive());
 
     if (player.is_alive()) {
-        std::print("========================================\n"
-            "              ZWYCIĘSTWO               \n"
-            "========================================\n\n"
-            " Zwycięzko z walki wyszedł Gracz!\n\n"
-        );
+        print_divider(0, 1, 40, '=');
+        std::print("              ZWYCIĘSTWO               \n");
+        print_divider(0, 2, 40, '=');
+        std::print(" Zwycięzko z walki wyszedł Gracz!\n\n");
         mora_random_add_system(500, 2000, player);
         std::print("\n");
         exp_random_add_system(1000, 3000, player);
         std::print("\n");
         loot_system(player);
-        std::print("\n----------------------------------------\n\n");
+        print_divider(1, 2, 40);
         player.add_win();
     } else {
-        std::print("========================================\n"
-            "                PORAŻKA                 \n"
-            "========================================\n\n"
-            " Zwycięzko z walki wyszedł Przeciwnik!\n"
-            "\n----------------------------------------\n\n"
-            " Kliknij przycisk [ ENTER ] aby kontynuować"
-        );
+        print_divider(0, 1, 40, '=');
+        std::print("                PORAŻKA                 \n");
+        print_divider(0, 2, 40, '=');
+        std::print(" Zwycięzko z walki wyszedł Przeciwnik!\n\n");
+        print_divider(1, 2, 40);
+        print_continue_prompt();
+
         input_clear();
         get();
         console_clear();
@@ -192,7 +171,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     lvl_system(player, game, enemy);
 
     input_clear();
-    std::print(" Kliknij przycisk [ ENTER ] aby kontynuować");
+    print_continue_prompt();
     get();
 
     return;
@@ -245,22 +224,18 @@ void lottery_system(Player& player) {
 
         player.spend_lottery_tickets();
 
-        std::print("========================================\n"
-            "                LOTERIA                 \n"
-            "========================================\n\n"
-            " - Los na loterię x1\n"
-            "\n----------------------------------------"
-        );
+        print_divider(0, 2, 40, '=');
+        std::print("                LOTERIA                 \n");
+        print_divider(0, 2, 40, '=');
+        std::print( " - Los na loterię x1\n");
+        print_divider(1, 0, 40);
 
         wait_s(2);
-
         console_clear();
 
-        std::print("========================================\n"
-            "                LOTERIA                 \n"
-            "========================================\n\n"
-        );
-
+        print_divider(0, 1, 40, '=');
+        std::print("                LOTERIA                 \n");
+        print_divider(0, 2, 40, '=');
         std::print(" Obstawiona liczba {}\n\n", choice);
 
         wait_s(3);
@@ -272,15 +247,13 @@ void lottery_system(Player& player) {
         if (choice == win_number) {
             std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!\n");
             player.add_mora(WIN_REWARD);
-
-            std::print("\n----------------------------------------\n\n");
-
+            print_divider(1, 2, 40);
             std::print(" + {} MORA\n", WIN_REWARD);
         } else {
             std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
         }
-        std::print("\n----------------------------------------\n\n");
-        std::print(" Kliknij przycisk [ ENTER ] aby kontynuować\n");
+        print_divider(1, 2, 40);
+        print_continue_prompt();
         get();
         console_clear();
         return;
