@@ -13,11 +13,9 @@
 #include <cstdio>
 #include <cstddef>
 #include <algorithm>
+#include <cstdint>
 
 void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-	std::string header_game_name{ static_cast<std::string>(game.NAME[0]) };
-	to_upper(header_game_name);
-
 	while (true) {
 		console_clear();
 
@@ -39,12 +37,12 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 			"  0. Wyjście\n\n"
 			"----------------------------------------\n"
 			" > ",
-			header_game_name,
-			player.nickname,
-			game.chapter,
-			player.mora,
-			player.lvl,
-			player.hp
+			to_upper(static_cast<std::string>(game.get_name_idx(0))),
+			player.get_nickname(),
+			game.get_chapter(),
+			player.get_mora(),
+			player.get_lvl(),
+			player.get_hp()
 		);
 
 		menu_choice(player, game, enemy, bprice);
@@ -56,7 +54,7 @@ void welcome_screen(Game& game) {
 	std::string space{ "     " };
 
 	std::print("\n");
-	std::ranges::for_each(game.NAME[1], [&](char c) {
+	std::ranges::for_each(game.get_name_idx(1), [&](char c) {
 		std::println("{}{}", space, c);
 		space += " ";
 		wait_ms(350);
@@ -72,25 +70,25 @@ void start_history(Player& player, Game& game) {
 	
 	std::string text1{}, text2{}, text3{};
 
-	if (player.gender == Gender::FEMALE) {
-		text1 = "\n Pewnego razu " + player.nickname + ", najlepsza wojowniczka królestwa,\n dostała zadanie od dowódcy: zabić smoka zwanego Kribblerem,\n który terroryzował pobliskie wioski.\n Zadanie było ekstremalnie niebezpieczne,\n ale ona nie zawahała się ani przez chwilę.";
+	if (player.get_gender() == Gender::FEMALE) {
+		text1 = "\n Pewnego razu " + static_cast<std::string>(player.get_nickname()) + ", najlepsza wojowniczka królestwa,\n dostała zadanie od dowódcy: zabić smoka zwanego Kribblerem,\n który terroryzował pobliskie wioski.\n Zadanie było ekstremalnie niebezpieczne,\n ale ona nie zawahała się ani przez chwilę.";
 
 		text2 = " Dzielna łowczyni bez zbędnego wahania wyruszyła w drogę.\n Pierwszym przystankiem był zagajnik Ghuli,\n gdzieś na południe od miasta zwanego Torneg.\n Przy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
 
 		text3 = " W trakcie wyprawy napotkała ona jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiała stawić im czola.\n Los miał jednak co do niej inne plany...";
 	} else {
-		text1 = "\n Pewnego razu " + player.nickname + ", najlepszy wojownik królestwa,\n dostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\n który terroryzował pobliskie wioski.\n Zadanie było ekstremalnie niebezpieczne,\n ale on nie zawahał się ani przez chwilę.";
+		text1 = "\n Pewnego razu " + static_cast<std::string>(player.get_nickname()) + ", najlepszy wojownik królestwa,\n dostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\n który terroryzował pobliskie wioski.\n Zadanie było ekstremalnie niebezpieczne,\n ale on nie zawahał się ani przez chwilę.";
 
 		text2 = " Dzielny łowca bez zbędnego wahania wyruszył w drogę.\n Pierwszym przystankiem był zagajnik Ghuli,\n gdzieś na południe od miasta zwanego Torneg.\n Przy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
 
 		text3 = " W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiał stawić im czola.\n Los miał jednak co do niego inne plany...";
 	}
 
-	std::string text4{ "\n Gra " + static_cast<std::string>(game.NAME[0]) + " opiera się na klasycznym systemie RPG.\n Producentem i wydawcą jest studio " + static_cast<std::string>(game.STUDIO) + "\n Wszelkie prawa zastrzeżone." };
+	std::string text4{ "\n Gra " + static_cast<std::string>(game.get_name_idx(0)) + " opiera się na klasycznym systemie RPG.\n Producentem i wydawcą jest studio " + static_cast<std::string>(game.get_studio()) + "\n Wszelkie prawa zastrzeżone." };
 
-	std::string text5{ "\n Powodzenia, " + player.nickname + "!" };
+	std::string text5{ "\n Powodzenia, " + static_cast<std::string>(player.get_nickname()) + "!" };
 
-	unsigned int load_time_1{ static_cast<unsigned int>(irandom(65, 85)) };
+	std::uint32_t load_time_1{ static_cast<std::uint32_t>(irandom(65, 85)) };
 
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
@@ -154,21 +152,21 @@ void game_over_screen(Player& player, Game& game) {
 
 	std::string text1{}, text2{}, text3{};
 
-	if (player.gender == Gender::FEMALE) {
-		text1 = "\n Mimo że " + player.nickname + " poległa podczas swojej\n bohaterskiej wędrówki, jej odwaga pozostanie w pamięci.\n Królestwo opłakuje swoją najlepszą wojowniczkę.";
+	if (player.get_gender() == Gender::FEMALE) {
+		text1 = "\n Mimo że " + static_cast<std::string>(player.get_nickname()) + " poległa podczas swojej\n bohaterskiej wędrówki, jej odwaga pozostanie w pamięci.\n Królestwo opłakuje swoją najlepszą wojowniczkę.";
 
 		text2 = " Kribbler, smok z piekła rodem, odebrał jej życie.\n Ale legenda o dzielnej łowczyni potworów nigdy nie zginie.";
 
-		text3 = " Wioski, które miała chronić, wspominają ją z szacunkiem.\n " + player.nickname + " stała się symbolem odwagi, nawet w śmierci.\n Królestwo nigdy o niej nie zapomni.";
+		text3 = " Wioski, które miała chronić, wspominają ją z szacunkiem.\n " + static_cast<std::string>(player.get_nickname()) + " stała się symbolem odwagi, nawet w śmierci.\n Królestwo nigdy o niej nie zapomni.";
 	} else {
-		text1 = "\n Mimo że " + player.nickname + " poległ podczas swojej\n bohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\n Królestwo opłakuje swojego najlepszego wojownika.";
+		text1 = "\n Mimo że " + static_cast<std::string>(player.get_nickname()) + " poległ podczas swojej\n bohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\n Królestwo opłakuje swojego najlepszego wojownika.";
 
 		text2 =  "Kribbler, smok z piekła rodem, odebrał mu życie.\n Ale legenda o dzielnym łowcy potworów nigdy nie zginie.";
 
-		text3 = " Wioski, które miał chronić, wspominają go z szacunkiem.\n " + player.nickname + " stał się symbolem odwagi, nawet w śmierci.\n Królestwo nigdy o nim nie zapomni.";
+		text3 = " Wioski, które miał chronić, wspominają go z szacunkiem.\n " + static_cast<std::string>(player.get_nickname()) + " stał się symbolem odwagi, nawet w śmierci.\n Królestwo nigdy o nim nie zapomni.";
 	}
 
-	std::string text4{ "\n Dziękujemy za grę w " + static_cast<std::string>(game.NAME[0]) + ".\n Całe studio " + static_cast<std::string>(game.STUDIO) + " docenia Twoją odwagę i poświęcenie dla królestwa!" };
+	std::string text4{ "\n Dziękujemy za grę w " + static_cast<std::string>(game.get_name_idx(0)) + ".\n Całe studio " + static_cast<std::string>(game.get_studio()) + " docenia Twoją odwagę i poświęcenie dla królestwa!" };
 
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
@@ -220,13 +218,13 @@ void game_over_screen(Player& player, Game& game) {
 void equipment(Player& player) {
 	console_clear();
 
-	size_t sztylet_count{ 0 },
+	std::size_t sztylet_count{ 0 },
 		kusza_count{ 0 },
 		jad_potwora_count{ 0 },
 		kolczuga_count{ 0 },
 		ostrze_count{ 0 };
 
-	std::ranges::for_each(player.equipment, [&](auto& slot) {
+	std::ranges::for_each(player.get_equipment(), [&](auto& slot) {
 		switch (slot) {
 		case SZTYLET_ID:
 			++sztylet_count;
@@ -259,8 +257,8 @@ void equipment(Player& player) {
 		"  Ostrze: x{}\n\n"
 		"----------------------------------------\n\n"
 		" Kliknij przycisk [ ENTER ] aby wrócić",
-		player.health_potions,
-		player.lottery_tickets,
+		player.get_health_potions(),
+		player.get_lottery_tickets(),
 		sztylet_count,
 		kusza_count,
 		jad_potwora_count,
@@ -274,8 +272,6 @@ void equipment(Player& player) {
 }
 
 void stats(Player& player, Game& game) {
-	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
-
 	std::print(
 		"========================================\n"
 		"             STATYSTYKI                 \n"
@@ -295,19 +291,19 @@ void stats(Player& player, Game& game) {
 		"  Użyte mikstury leczenia: {}\n\n"
 		"----------------------------------------\n\n"
 		" Kliknij przycisk [ ENTER ] aby wrócić",
-		player.nickname,
-		game.chapter,
-		player.mora,
-		player.lvl,
-		player.exp,
-		player.hp,
-		player.hit_power,
-		player.power_score,
-		player.matches,
-		player.wins,
-		player.draws,
-		player.escape,
-		player.heal
+		player.get_nickname(),
+		game.get_chapter(),
+		player.get_mora(),
+		player.get_lvl(),
+		player.get_exp(),
+		player.get_hp(),
+		player.get_hit_power(),
+		player.get_power_score(),
+		player.get_matches(),
+		player.get_wins(),
+		player.get_draws(),
+		player.get_escapes(),
+		player.get_heals()
 	);
 
 	get();
@@ -330,8 +326,8 @@ void healing_menu(Player& player) {
 			"  2. Powrót\n\n"
 			"----------------------------------------\n"
 			" > ",
-			player.hp,
-			player.health_potions
+			player.get_hp(),
+			player.get_health_potions()
 		);
 
 		if (healing_choice(player)) {
