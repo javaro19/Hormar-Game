@@ -16,10 +16,10 @@
 
 void loot_system(Player& player) {
     bool all_slots_full{ true };
-    std::vector<size_t> empty_slots{};
+    std::vector<std::size_t> empty_slots{};
     const std::array<std::string, 5> LOOT_ITEMS{ "Sztylet", "Kusza", "Jad Potwora", "Kolczuga", "Ostrze" };
 
-    for (size_t i{ 0 }; i < player.get_equipment().size(); ++i) {
+    for (std::size_t i{ 0 }; i < player.get_equipment().size(); ++i) {
         if (player.get_equipment()[i] == 0) {
             all_slots_full = false;
             empty_slots.push_back(i);
@@ -27,8 +27,8 @@ void loot_system(Player& player) {
     }
 
     if (!all_slots_full && !empty_slots.empty()) {
-        size_t random_empty_id{ empty_slots[static_cast<size_t>(irandom(0, static_cast<int>(empty_slots.size() - 1)))] };
-        size_t loot_id{ static_cast<size_t>(irandom(1, 5)) };
+        std::size_t random_empty_id{ empty_slots[static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>(empty_slots.size() - 1)))] };
+        std::size_t loot_id{ static_cast<size_t>(irandom(1, 5)) };
         if(player.add_item(random_empty_id, static_cast<std::uint32_t>(loot_id))) {
             std::println(" + {} x1", LOOT_ITEMS[loot_id - 1]);
         } else {
@@ -55,7 +55,7 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
 }
 
 void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
-    std::uint32_t add_mora{ static_cast<std::uint32_t>(irandom(x, y)) };
+    std::uint32_t add_mora{ static_cast<std::uint32_t>(irandom(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y))) };
 
     player.add_mora(add_mora);
 
@@ -63,7 +63,7 @@ void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
 }
 
 void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
-    std::uint32_t add_exp{ static_cast<std::uint32_t>(irandom(x, y)) };
+    std::uint32_t add_exp{ static_cast<std::uint32_t>(irandom(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y))) };
 
     player.add_exp(add_exp);
 
@@ -73,7 +73,7 @@ void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
 void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
-    size_t enemy_idx{ static_cast<size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1))))};
+    std::size_t enemy_idx{ static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1))))};
     std::uint32_t enemy_hit_power{ enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10))};
 
     while (true) {
