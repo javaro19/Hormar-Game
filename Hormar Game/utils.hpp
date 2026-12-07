@@ -4,8 +4,8 @@
 #pragma once
 
 #include "objects.hpp"
-#include <cstdint>
 
+#include <cstdint>
 #include <string>
 
 void console_clear();
@@ -13,8 +13,8 @@ void wait_ms(std::uint32_t ms);
 void wait_s(std::uint32_t s);
 void input_clear();
 void trim(std::string& s);
-void to_lower(std::string& s);
-void to_upper(std::string& s);
+[[nodiscard]] std::string to_lower(std::string s);
+[[nodiscard]] std::string to_upper(std::string s);
 void show_console_cursor();
 void hide_console_cursor();
 void console_setup(const std::string& title);

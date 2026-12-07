@@ -76,12 +76,14 @@ void trim(std::string& s) {
 	s.erase(last_non_space.base(), s.end());
 }
 
-void to_lower(std::string& s) {
+[[nodiscard]] std::string to_lower(std::string s) {
 	std::ranges::transform(s, s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+	return s;
 }
 
-void to_upper(std::string& s) {
+[[nodiscard]] std::string to_upper(std::string s) {
 	std::ranges::transform(s, s.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+	return s;
 }
 
 void show_console_cursor() {
