@@ -1,11 +1,16 @@
+// Copyright (C) 2026 Amelia Misiek (Mela)
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #pragma once
 
 #include "objects.hpp"
 
+#include <cstdint>
+
 void loot_system(Player& player);
 void lvl_system(Player& player, Game& game, Enemy& enemy);
-void mora_random_add_system(unsigned int x, unsigned int y, Player& player);
-void exp_random_add_system(unsigned int x, unsigned int y, Player& player);
+void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player);
+void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player);
 void combat_system(Player& player, Game& game, Enemy& enemy);
 void healing_system(Player& player);
 void lottery_system(Player& player);

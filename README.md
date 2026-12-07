@@ -2,11 +2,11 @@
 
 # Hormar Game
 
-![Version](https://img.shields.io/badge/Version-1.0-ff7aa2?style=for-the-badge&labelColor=24292f)
+![Version](https://img.shields.io/badge/Version-1.1-ff7aa2?style=for-the-badge&labelColor=24292f)
 ![Status](https://img.shields.io/badge/Status-Early_Access-f59e0b?style=for-the-badge&labelColor=24292f)
 ![C++](https://img.shields.io/badge/C++-23-38bdf8?style=for-the-badge&labelColor=24292f&logo=c%2B%2B)
 ![Platform](https://img.shields.io/badge/Platform-Console-a78bfa?style=for-the-badge&labelColor=24292f)
-![License](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge&labelColor=24292f)
+![License](https://img.shields.io/badge/License-GPLv3-34d399?style=for-the-badge&labelColor=24292f)
 
 **Console RPG written in modern C++23**
 

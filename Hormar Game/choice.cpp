@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Amelia Misiek (Mela)
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include "choice.hpp"
 #include "utils.hpp"
 #include "gameplay.hpp"
@@ -16,6 +19,7 @@
 #include <print>
 #include <cstdio>
 #include <algorithm>
+#include <cstdint>
 
 void player_nickname_choice(Player& player) {
     constexpr std::array<std::string_view, 145> banned_nicknames = {
@@ -51,6 +55,7 @@ void player_nickname_choice(Player& player) {
     };
 
     while(true) {
+        std::string player_nickname{};
         console_clear();
 
         std::print(
@@ -63,7 +68,7 @@ void player_nickname_choice(Player& player) {
         );
 
         show_console_cursor();
-        if (!(std::cin >> player.nickname)) {
+        if (!(std::cin >> player_nickname)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało sie wczytać danych!");
             wait_s(3);
@@ -72,23 +77,23 @@ void player_nickname_choice(Player& player) {
 
         hide_console_cursor();
         input_clear();
-        trim(player.nickname);
+        trim(player_nickname);
 
-        if (player.nickname.empty()) {
+        if (player_nickname.empty()) {
             console_clear();
             std::println(stderr, "BŁĄD: Musisz podać imię postaci!");
             wait_s(3);
             continue;
         }
 
-        if (player.nickname.length() < 3 || player.nickname.length() > 25) {
+        if (player_nickname.length() < 3 || player_nickname.length() > 25) {
             console_clear();
             std::println(stderr, "BŁĄD: Imię musi posiadać od 3 do 25 znaków!");
             wait_s(3);
             continue;
         }
 
-        const bool all_characters_is_alpha{ std::ranges::all_of(player.nickname, [](unsigned char c) {
+        const bool all_characters_is_alpha{ std::ranges::all_of(player_nickname, [](unsigned char c) {
             return std::isalpha(c);
         }) };
 
@@ -99,18 +104,14 @@ void player_nickname_choice(Player& player) {
             continue;
         }
 
-        std::string nickname_helper{ player.nickname };
-        to_lower(nickname_helper);
-
-        const bool banned{ std::ranges::contains(banned_nicknames, nickname_helper) };
-
-        if (banned) {
+        if (std::ranges::contains(banned_nicknames, to_lower(player_nickname))) {
             console_clear();
             std::println(stderr, "BŁĄD: Imię znajduje się na zakazanej liście!");
             wait_s(3);
             continue;
         }
-
+        
+        player.set_nickname(player_nickname);
         break;
     }
 }
@@ -118,7 +119,7 @@ void player_nickname_choice(Player& player) {
 void player_gender_choice(Player& player) {
     while (true) {
         console_clear();
-        int choice{};
+        std::int32_t choice{};
 
         std::print("========================================\n"
             "          TWORZENIE POSTACI            \n"
@@ -143,10 +144,10 @@ void player_gender_choice(Player& player) {
 
         switch (choice) {
         case 1:
-            player.gender = Gender::FEMALE;
+            player.set_gender(Gender::FEMALE);
             break;
         case 2:
-            player.gender = Gender::MALE;
+            player.set_gender(Gender::MALE);
             break;
         default:
             console_clear();
@@ -160,7 +161,7 @@ void player_gender_choice(Player& player) {
 }
 
 void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
-    int choice{};
+    std::int32_t choice{};
 
     show_console_cursor();
     if (!(std::cin >> choice)) {
@@ -222,7 +223,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             std::println(
                 "\n Dziękujemy za grę w {}!\n"
                 " Mamy nadzieję, że jeszcze do nas wrócisz :3",
-                game.NAME[0]
+                game.get_name_idx(0)
             );
             get();
             show_console_cursor();
@@ -233,7 +234,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         }
     }
     case 19062009:
-        if (player.nickname == "Melka") {
+        if (player.get_nickname() == "Melka") {
             console_clear();
             dev_info(player, game);
             return;
@@ -242,16 +243,16 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             return;
         }
     case 31:
-        player.lottery_tickets += 50;
+        player.add_lottery_tickets(50);
         return;
     case 96:
-        player.hit_power += 96;
+        player.add_hit_power(96);
         return;
     case 159:
-        player.hp = player.max_hp;
+        player.heal();
         return;
     case 19:
-        player.mora += 19000;
+        player.add_mora(19000);
         return;
     default:
         console_clear();
@@ -261,8 +262,8 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     return;
 }
 
-bool healing_choice(Player& player) {
-    int choice{};
+[[nodiscard]] bool healing_choice(Player& player) {
+    std::int32_t choice{};
 
     show_console_cursor();
     if (!(std::cin >> choice)) {
@@ -291,8 +292,8 @@ bool healing_choice(Player& player) {
     return false;
 }
 
-bool bazar_choice(Player& player, BazarPrice bprice) {
-    int choice{};
+[[nodiscard]] bool bazar_choice(Player& player, BazarPrice bprice) {
+    std::int32_t choice{};
 
     show_console_cursor();
     if (!(std::cin >> choice)) {
