@@ -873,7 +873,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
 
         if (potion_count < 0) {
             console_clear();
-            std::print(" Ronin: Za taką próbę oszustwa rzucę na ciebie klatwę!\n");
+            std::print(" Ronin: Za taką próbę oszustwa rzucę na ciebie klątwę!\n");
             wait_s(3);
             continue;
         } else if (potion_count == 0) {
