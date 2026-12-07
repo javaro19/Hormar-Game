@@ -4,12 +4,13 @@
 #pragma once
 
 #include "objects.hpp"
+#include <cstdint>
 
 #include <string>
 
 void console_clear();
-void wait_ms(int ms);
-void wait_s(int s);
+void wait_ms(std::uint32_t ms);
+void wait_s(std::uint32_t s);
 void input_clear();
 void trim(std::string& s);
 void to_lower(std::string& s);
@@ -17,11 +18,11 @@ void to_upper(std::string& s);
 void show_console_cursor();
 void hide_console_cursor();
 void console_setup(const std::string& title);
-int irandom(int x, int y);
-double frandom(double x, double y);
+[[nodiscard]] std::int32_t irandom(std::int32_t x, std::int32_t y);
+[[nodiscard]] double frandom(double x, double y);
 void uid_registry(Player& player);
 void uid(Player& player);
 void dev_info(Player& player, Game& game);
 void get();
-void white_line(unsigned int n);
+void white_line(std::uint32_t n);
 void clear_all();

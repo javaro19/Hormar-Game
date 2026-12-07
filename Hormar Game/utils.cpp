@@ -16,7 +16,6 @@
 #include <random>
 #include <ios>
 #include <cstdio>
-#include <unordered_map>
 #include <algorithm>
 #include <cassert>
 #include <stdexcept>
@@ -24,6 +23,7 @@
 #include <cstddef>
 #include <clocale>
 #include <ranges>
+#include <cstdint>
 
 #ifdef _WIN32
 #	include <windows.h>
@@ -52,11 +52,11 @@ void console_clear() {
 	std::fflush(stdout);
 }
 
-void wait_ms(int ms) {
+void wait_ms(std::uint32_t ms) {
 	std::this_thread::sleep_for(std::chrono::milliseconds(ms));
 }
 
-void wait_s(int s) {
+void wait_s(std::uint32_t s) {
 	std::this_thread::sleep_for(std::chrono::seconds(s));
 }
 
@@ -77,37 +77,11 @@ void trim(std::string& s) {
 }
 
 void to_lower(std::string& s) {
-	static const std::unordered_map<unsigned char, unsigned char> pl_PL{
-		{'Ą', 'ą'}, {'Ć', 'ć'}, {'Ę', 'ę'},
-		{'Ł', 'ł'}, {'Ń', 'ń'}, {'Ó', 'ó'},
-		{'Ś', 'ś'}, {'Ź', 'ź'}, {'Ż', 'ż'}
-	};
-
-	for (auto& c : s) {
-		auto it{ pl_PL.find(static_cast<unsigned char>(c)) };
-		if (it != pl_PL.end()) {
-			c = static_cast<char>(it->second);
-		} else {
-			c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-		}
-	}
+	std::ranges::transform(s, s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 }
 
 void to_upper(std::string& s) {
-	static const std::unordered_map<unsigned char, unsigned char> pl_PL{
-		{'ą', 'Ą'}, {'ć', 'Ć'}, {'ę', 'Ę'},
-		{'ł', 'Ł'}, {'ń', 'Ń'}, {'ó', 'Ó'},
-		{'ś', 'Ś'}, {'ź', 'Ź'}, {'ż', 'Ż'}
-	};
-
-	for (auto& c : s) {
-		auto it{ pl_PL.find(static_cast<unsigned char>(c)) };
-		if (it != pl_PL.end()) {
-			c = static_cast<char>(it->second);
-		} else {
-			c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-		}
-	}
+	std::ranges::transform(s, s.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 }
 
 void show_console_cursor() {
@@ -159,13 +133,13 @@ void console_setup(const std::string& title) {
 #endif // _WIN32
 }
 
-[[nodiscard]] int irandom(int x, int y) {
+[[nodiscard]] std::int32_t irandom(std::int32_t x, std::int32_t y) {
 	assert(x <= y);
 	if (x > y) {
 		throw std::invalid_argument("x is greater than y!");
 	}
 
-	std::uniform_int_distribution<int> disc(x, y);
+	std::uniform_int_distribution<std::int32_t> disc(x, y);
 	return disc(detail::gen);
 }
 
@@ -187,23 +161,22 @@ void uid_registry(Player& player) {
 		exit(OPEN_FILE_FAIL);
 	}
 
-	file << player.nickname << " : " << player.uid << "\n";
+	file << player.get_nickname() << " : " << player.get_uid() << "\n";
 
 	file.close();
 }
 
 void uid(Player& player) {
-	if (player.nickname == "Melcia") {
-		player.uid = "1902009";
+	if (player.get_nickname() == "Melcia") {
+		player.set_uid("1902009");
 	} else {
-		player.uid = std::to_string(irandom(100000, 999999));
+		player.set_uid(std::to_string(irandom(100000, 999999)));
 	}
 
 	uid_registry(player);
 }
 
 void dev_info(Player& player, Game& game) {
-	player.power_score = static_cast<double>(player.hit_power) * static_cast<double>(player.hit_power) / (static_cast<double>(player.max_hp) + 50.0);
 	std::print("\n\n\n ============================================= \n\n\n");
 
 	std::print(
@@ -225,14 +198,14 @@ void dev_info(Player& player, Game& game) {
 		"   PL_Gender : {}\n"
 		"   Game_Chapter : {}\n"
 		"   PL_Equipment : ",
-		player.uid, player.nickname, player.lvl, player.exp, player.mora,
-		player.hp, player.health_potions, player.lottery_tickets, player.hit_power,
-		player.power_score, player.matches, player.wins, player.draws, player.escape,
-		player.heal, (player.gender == Gender::FEMALE) ? "Woman" : ((player.gender == Gender::MALE ? "Man" : "None")),
-		game.chapter
+		player.get_uid(), player.get_nickname(), player.get_lvl(), player.get_exp(), player.get_mora(),
+		player.get_hp(), player.get_health_potions(), player.get_lottery_tickets(), player.get_hit_power(),
+		player.get_power_score(), player.get_matches(), player.get_wins(), player.get_draws(), player.get_escapes(),
+		player.get_heals(), (player.get_gender() == Gender::FEMALE) ? "Woman" : ((player.get_gender() == Gender::MALE ? "Man" : "None")),
+		game.get_chapter()
 	);
 
-	std::ranges::for_each(player.equipment, [is_first{true}](const int slot) mutable {
+	std::ranges::for_each(player.get_equipment(), [is_first{true}](const std::uint32_t slot) mutable {
 		if (is_first) {
 			std::print("{}", slot);
 			is_first = false;
@@ -255,8 +228,8 @@ void get() {
 	std::getline(std::cin, dummy);
 }
 
-void white_line(unsigned int n) {
-	for (size_t i{ 0 }; i < static_cast<size_t>(n); ++i) {
+void white_line(std::uint32_t n) {
+	for (std::size_t i{ 0 }; i < static_cast<std::size_t>(n); ++i) {
 		std::print("\n");
 	}
 }
