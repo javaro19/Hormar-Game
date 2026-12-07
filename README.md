@@ -2,7 +2,7 @@
 
 # Hormar Game
 
-![Version](https://img.shields.io/badge/Version-1.1-ff7aa2?style=for-the-badge&labelColor=24292f)
+![Version](https://img.shields.io/badge/Version-1.2-ff7aa2?style=for-the-badge&labelColor=24292f)
 ![Status](https://img.shields.io/badge/Status-Early_Access-f59e0b?style=for-the-badge&labelColor=24292f)
 ![C++](https://img.shields.io/badge/C++-23-38bdf8?style=for-the-badge&labelColor=24292f&logo=c%2B%2B)
 ![Platform](https://img.shields.io/badge/Platform-Console-a78bfa?style=for-the-badge&labelColor=24292f)
