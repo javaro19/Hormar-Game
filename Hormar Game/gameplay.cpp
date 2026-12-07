@@ -174,7 +174,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         loot_system(player);
         std::print("\n----------------------------------------\n\n");
         player.add_win();
-    } else if (enemy.is_alive()) {
+    } else {
         std::print("========================================\n"
             "                PORAŻKA                 \n"
             "========================================\n\n"
@@ -186,17 +186,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         get();
         console_clear();
         game_over_screen(player, game);
-    } else {
-        std::print("========================================\n"
-            "                 REMIS                  \n"
-            "========================================\n\n"
-            " Walka zakończyła się remisem!\n\n"
-        );
-        mora_random_add_system(500, 1000, player);
-        std::print("\n");
-        exp_random_add_system(250, 500, player);
-        std::print("\n----------------------------------------\n\n");
-        player.add_draw();
+        return;
     }
 
     lvl_system(player, game, enemy);
