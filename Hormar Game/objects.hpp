@@ -98,11 +98,7 @@ public:
 
 	void add_lottery_tickets(std::uint32_t tickets) noexcept { lottery_tickets_ += tickets; }
 
-	[[nodiscard]] bool spend_lottery_tickets(std::uint32_t tickets = 1) noexcept {
-		if (lottery_tickets_ < tickets) { return false; }
-		lottery_tickets_ -= tickets;
-		return true;
-	}
+	void spend_lottery_tickets(std::uint32_t tickets = 1) noexcept { lottery_tickets_ -= tickets; }
 
 	void add_hit_power(std::uint32_t power) noexcept { hit_power_ += power; }
 
@@ -120,6 +116,18 @@ public:
 		if (idx >= equipment_.size()) { return false; }
 		equipment_[idx] = loot_id;
 		return true;
+	}
+
+	[[nodiscard]] std::size_t remove_item(std::uint32_t item_id, std::size_t count) noexcept {
+		std::size_t removed_count{ 0 };
+		for (auto& slot : equipment_) {
+			if (removed_count == count) { break; }
+			if (slot == item_id) {
+				slot = EMPTY_ID;
+				++removed_count;
+			}
+		}
+		return removed_count;
 	}
 private:
 	std::string nickname_{};
@@ -169,8 +177,9 @@ public:
 	[[nodiscard]] std::uint32_t get_hit_power_base() const noexcept { return hit_power_base_; }
 	[[nodiscard]] const std::array<std::string_view, 10>& get_enemies_list() const noexcept { return ENEMIES_LIST_; }
 	[[nodiscard]] std::string_view get_enemy_idx(std::size_t idx) const noexcept { return ENEMIES_LIST_[idx]; }
+	[[nodiscard]] std::int32_t get_hp() const noexcept { return hp_; }
 
-	void set_hp(std::uint32_t hp) noexcept { hp_ = 100; }
+	void set_max_hp() noexcept { hp_ = 100; }
 
 	void add_hit_power(std::uint32_t power) noexcept { hit_power_base_ += power; }
 
