@@ -120,7 +120,9 @@ void start_history(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\n Kliknij przycisk [ ENTER ] aby kontynuować\n");
+	std::print("\n\n\n");
+	print_continue_prompt();
+	std::print("\n");
 
 	get();
 
@@ -196,7 +198,9 @@ void game_over_screen(Player& player, Game& game) {
 
 	wait_s(1);
 
-	std::print("\n\n\nKliknij przycisk [ ENTER ] aby kontynuować\n");
+	std::print("\n\n\n");
+	print_continue_prompt();
+	std::print("\n");
 
 	get();
 
@@ -359,3 +363,39 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 		}
 	}
 }
+
+void print_combat_intro(Player& player, Enemy& enemy, std::size_t enemy_idx, std::uint32_t enemy_hit_power) {
+	std::print("========================================\n"
+		"                 WALKA                  \n"
+		"========================================\n\n"
+		" Przeciwnik: {}\n"
+		" Twoje obrażenia: {} pkt.\n"
+		" Obrażenia wroga: {} pkt.\n\n"
+		"   [ X ] Rozpocznij walkę\n"
+		"   [ E ] Ucieknij z pola walki\n\n"
+		"----------------------------------------\n"
+		" > ",
+		enemy.get_enemy_idx(enemy_idx),
+		player.get_hit_power(),
+		enemy_hit_power
+	);
+}
+
+void print_turn_header(std::size_t turn) {
+	std::print("========================================\n"
+		"              TURA {}               \n"
+		"========================================\n\n",
+		turn
+	);
+}
+
+void print_divider(std::size_t before_newlines, std::size_t after_newlines, std::size_t dash_count, char symbol) {
+	std::string output{ "" };
+	for (std::size_t i{ 0 }; i < before_newlines; ++i) { output += '\n'; }
+	for (std::size_t i{ 0 }; i < dash_count; ++i) { output += symbol; }
+	for (std::size_t i{ 0 }; i < after_newlines; ++i) { output += '\n'; }
+
+	std::print("{}", output);
+}
+
+void print_continue_prompt() { std::print(" Kliknij przycisk [ ENTER ] aby kontynuować"); }
