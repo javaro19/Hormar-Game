@@ -16,6 +16,15 @@ enum class Gender {
 	MALE
 };
 
+enum itemID {
+	EMPTY_ID = 0,
+	SZTYLET_ID = 1,
+	KUSZA_ID = 2,
+	JAD_POTWORA_ID = 3,
+	KOLCZUGA_ID = 4,
+	OSTRZE_ID = 5
+};
+
 class Player {
 public:
 	Player() = default;
@@ -112,6 +121,8 @@ public:
 
 	void add_heal(std::uint32_t heals = 1) noexcept { heals_ += heals; }
 
+	void add_health_potions(std::uint32_t potions = 1) noexcept { health_potions_ += potions; }
+
 	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t loot_id) noexcept {
 		if (idx >= equipment_.size()) { return false; }
 		equipment_[idx] = loot_id;
@@ -206,13 +217,4 @@ struct BazarPrice {
 	const std::uint32_t HEAL_POTION{ 540 };
 	const std::uint32_t LOTTERY_TICKET{ 450 };
 	const std::uint32_t POWER_AMULET{ 3500 };
-};
-
-enum itemID {
-	EMPTY_ID = 0,
-	SZTYLET_ID = 1,
-	KUSZA_ID = 2,
-	JAD_POTWORA_ID = 3,
-	KOLCZUGA_ID = 4,
-	OSTRZE_ID = 5
 };
