@@ -105,7 +105,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     hide_console_cursor();
 
-    size_t turn{ 1 };
+    std::size_t turn{1};
 
     do {
         print_turn_header(turn);
