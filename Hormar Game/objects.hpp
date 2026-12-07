@@ -91,6 +91,7 @@ public:
 	[[nodiscard]] bool use_health_potion() noexcept {
 		if (health_potions_ == 0) { return false; }
 		--health_potions_;
+		++heals_;
 		heal();
 		return true;
 	}
