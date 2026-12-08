@@ -58,14 +58,12 @@ void player_nickname_choice(Player& player) {
         std::string player_nickname{};
         console_clear();
 
-        std::print(
-            "========================================\n"
-            "          TWORZENIE POSTACI            \n"
-            "========================================\n"
-            " Podaj imię swojej postaci:\n\n"
-            "----------------------------------------\n"
-            " > "
-        );
+        print_divider(0, 1, 40, '=');
+        std::print("          TWORZENIE POSTACI            \n");
+        print_divider(0, 1, 40, '=');
+        std::print(" Podaj imię swojej postaci:\n\n");
+        print_divider(0, 1, 40);
+        std::print(" > ");
 
         show_console_cursor();
         if (!(std::cin >> player_nickname)) {
@@ -121,15 +119,14 @@ void player_gender_choice(Player& player) {
         console_clear();
         std::int32_t choice{};
 
-        std::print("========================================\n"
-            "          TWORZENIE POSTACI            \n"
-            "========================================\n"
-            " Wybierz płeć swojej postaci:\n\n"
+        print_divider(0, 1, 40, '=');
+        std::print("          TWORZENIE POSTACI            \n");
+        print_divider(0, 1, 40, '=');
+        std::print(" Wybierz płeć swojej postaci:\n\n"
             "   [1] Kobieta\n"
-            "   [2] Mężczyzna\n\n"
-            "----------------------------------------\n"
-            " > "
-        );
+            "   [2] Mężczyzna\n\n");
+        print_divider(0, 1, 40);
+        std::print(" > ");
 
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -198,15 +195,14 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 0: {
         console_clear();
         char exit_choice{};
-        std::print("========================================\n"
-            "             WYJŚCIE Z GRY              \n"
-            "========================================\n"
-            " Na pewno chcesz wyjść z gry?\n"
+        print_divider(0, 1, 40, '=');
+        std::print("             WYJŚCIE Z GRY              \n");
+        print_divider(0, 1, 40, '=');
+        std::print(" Na pewno chcesz wyjść z gry?\n"
             " Twoje postępy zostaną utracone!\n\n"
-            "   [ Y ] Tak      [ N ] Nie\n\n"
-            "----------------------------------------\n"
-            " > "
-        );
+            "   [ Y ] Tak      [ N ] Nie\n\n");
+        print_divider(0, 1, 40);
+        std::print(" > ");
         show_console_cursor();
         if (!(std::cin >> exit_choice)) {
             clear_all();
