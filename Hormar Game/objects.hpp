@@ -11,7 +11,7 @@
 #include <cstddef>
 
 enum class Gender {
-	NONE = 0,
+	NONE,
 	FEMALE,
 	MALE
 };
