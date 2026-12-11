@@ -124,9 +124,9 @@ public:
 
 	void add_health_potions(std::uint32_t potions = 1) noexcept { health_potions_ += potions; }
 
-	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t loot_id) noexcept {
+	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t item_id) noexcept {
 		if (idx >= equipment_.size()) { return false; }
-		equipment_[idx] = loot_id;
+		equipment_[idx] = item_id;
 		return true;
 	}
 
