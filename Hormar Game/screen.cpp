@@ -88,8 +88,6 @@ void start_history(Player& player, Game& game) {
 
 	std::string text5{ "\n Powodzenia, " + static_cast<std::string>(player.get_nickname()) + "!" };
 
-	std::uint32_t load_time_1{ static_cast<std::uint32_t>(irandom(65, 85)) };
-
 	std::ranges::for_each(text1, [](char c) {
 		std::print("{}", c);
 		std::fflush(stdout);
