@@ -223,6 +223,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
             );
             get();
             show_console_cursor();
+            console_clear();
             exit(OK);
             return;
         } else {
