@@ -46,22 +46,18 @@ void bazar_smith(Player& player, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         bazar_smith_ostrze(player, bprice);
         return false;
     case 2:
-        console_clear();
         bazar_smith_sztylet(player, bprice);
         return false;
     case 0:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
@@ -99,13 +95,13 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice > 0 && ostrze_count >= static_cast<std::size_t>(choice)) {
-            console_clear();
             const auto count{ static_cast<std::size_t>(choice) };
             if (player.remove_item(OSTRZE_ID, count) != count) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
+                return;
             }
 
             std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.OSTRZE };
@@ -115,19 +111,17 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             std::print("                 BAZAR\n"
                 "              Kowal Borko");
             print_divider(1, 2, 40, '=');
-            std::print(" - Ostrze x{}\n\n"
-                " + {} MORA", count, profit);
-            print_divider(2, 1, 40);
+            std::print("  - Ostrze x{}\n\n"
+                "  + {} MORA", count, profit);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
             console_clear();
             return;
         } else if (choice == 0) {
-            console_clear();
             return;
         } else {
-            console_clear();
             std::print(" Borko: Chcesz sprzedać coś, czego nie masz? Nie ze mną te numery!\n");
             wait_s(3);
         }
@@ -165,13 +159,13 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice > 0 && sztylet_count >= static_cast<std::size_t>(choice)) {
-            console_clear();
             const auto count{ static_cast<std::size_t>(choice) };
             if (player.remove_item(SZTYLET_ID, count) != count) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
+                return;
             }
 
             std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.SZTYLET };
@@ -181,19 +175,17 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             std::print("                 BAZAR\n"
                 "              Kowal Borko");
             print_divider(1, 2, 40, '=');
-            std::print(" - Sztylet x{}\n\n"
-                " + {} MORA", count, profit);
-            print_divider(2, 1, 40);
+            std::print("  - Sztylet x{}\n\n"
+                "  + {} MORA", count, profit);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
             console_clear();
             return;
         } else if (choice == 0) {
-            console_clear();
             return;
         } else {
-            console_clear();
             std::print(" Borko: Chcesz sprzedać coś, czego nie masz? Nie ze mną te numery!\n");
             wait_s(3);
         } 
@@ -232,22 +224,18 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         bazar_wizard_venom(player, bprice);
         return false;
     case 2:
-        console_clear();
         bazar_wizard_amulet(player, bprice);
         return false;
     case 0:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
@@ -285,10 +273,9 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice > 0 && jad_potwora_count >= static_cast<std::size_t>(choice)) {
-            console_clear();
             const auto count{ static_cast<std::size_t>(choice) };
             if (player.remove_item(JAD_POTWORA_ID, count) != count) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
@@ -301,21 +288,17 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             std::print("                 BAZAR\n"
                 "               Mag Lahib");
             print_divider(1, 2, 40, '=');
-            std::print(" - Jad Potwora x{}\n\n"
-                " + {} MORA", count, profit);
-            print_divider(2, 1, 40);
+            std::print("  - Jad Potwora x{}\n\n"
+                "  + {} MORA", count, profit);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
             console_clear();
             return;
-        }
-        else if (choice == 0) {
-            console_clear();
+        } else if (choice == 0) {
             return;
-        }
-        else {
-            console_clear();
+        } else {
             std::print(" Lahib: Mnie nie oszukasz. Jeśli nie masz towaru to idź go poszukaj.\n");
             wait_s(3);
         }
@@ -390,11 +373,10 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice == 'Y' || choice == 'y') {
             if (player.spend_mora(final_cost)) {
-                console_clear();
                 const std::uint32_t final_power{ static_cast<std::uint32_t>(amulet_count) * 5 };
                 player.add_hit_power(final_power);
 
@@ -402,16 +384,15 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
                 std::print("                 BAZAR\n"
                     "               Mag Lahib");
                 print_divider(1, 2, 40, '=');
-                std::print(" - {} MORA\n\n"
-                    " + {} pkt. obrażeń", final_cost, final_power);
-                print_divider(2, 1, 40);
+                std::print("  - {} MORA\n\n"
+                    "  + {} pkt. obrażeń", final_cost, final_power);
+                print_divider(2, 2, 40);
                 print_continue_prompt();
 
                 get();
                 console_clear();
                 return;
             } else {
-                console_clear();
                 std::print("  Lahib: Mnie nie oszukasz. Jeśli nie masz kasy to nie zawracaj mi czapy.\n");
                 wait_s(4);
             }
@@ -451,22 +432,18 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         bazar_tracker_kolczuga(player, bprice);
         return false;
     case 2:
-        console_clear();
         bazar_tracker_kusza(player, bprice);
         return false;
     case 0:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
@@ -504,10 +481,9 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice > 0 && kolczuga_count >= static_cast<std::size_t>(choice)) {
-            console_clear();
             const auto count{ static_cast<std::size_t>(choice) };
             if (player.remove_item(KOLCZUGA_ID, count) != count) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
@@ -522,17 +498,15 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             print_divider(1, 2, 40, '=');
             std::print(" - Kolczuga x{}\n\n"
                 " + {} MORA", count, profit);
-            print_divider(2, 1, 40);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
             console_clear();
             return;
         } else if (choice == 0) {
-            console_clear();
             return;
         } else {
-            console_clear();
             if (player.get_gender() == Gender::FEMALE) {
                 std::print(" Zireael: Chyba na głowę upadłaś! Mnie oszukać? Chyba w snach!\n");
             } else {
@@ -574,10 +548,9 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice > 0 && kusza_count >= static_cast<std::size_t>(choice)) {
-            console_clear();
             const auto count{ static_cast<std::size_t>(choice) };
             if (player.remove_item(KUSZA_ID, count) != count) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
@@ -590,19 +563,17 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             std::print("                 BAZAR\n"
                 "          Tropicielka Zireael");
             print_divider(1, 2, 40, '=');
-            std::print(" - Kusza x{}\n\n"
-                " + {} MORA", count, profit);
-            print_divider(2, 1, 40);
+            std::print("  - Kusza x{}\n\n"
+                "  + {} MORA", count, profit);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
             console_clear();
             return;
         } else if (choice == 0) {
-            console_clear();
             return;
         } else {
-            console_clear();
             if (player.get_gender() == Gender::FEMALE) {
                 std::print(" Zireael: Chyba na głowę upadłaś! Mnie oszukać? Chyba w snach!\n");
             } else {
@@ -648,15 +619,13 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         bazar_hustler_buy(player, bprice);
         return false;
     case 2:
-        console_clear();
         if (player.get_lottery_tickets() < 1) {
             std::print(" Mietek: Chcesz grać nie mając losów? U mnie na pewno ci się nie uda.\n");
             wait_s(4);
@@ -666,10 +635,8 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
             return false;
         }
     case 0:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
@@ -743,27 +710,24 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     if (choice == 'Y' || choice == 'y') {
-        if (player.spend_mora(final_cost)) {
-            console_clear();
+        if (player.spend_mora(final_cost)) { 
             player.add_lottery_tickets(static_cast<std::uint32_t>(ticket_count));
 
             print_divider(0, 1, 40, '=');
             std::print("                 BAZAR\n"
                 "            Kanciarz Mietek");
             print_divider(1, 2, 40, '=');
-            std::print(" - {} MORA\n\n"
-                " + Los na Loterię x{}", final_cost, ticket_count);
-            print_divider(2, 1, 40);
+            std::print("  - {} MORA\n\n"
+                "  + Los na Loterię x{}", final_cost, ticket_count);
+            print_divider(2, 2, 40);
             print_continue_prompt();
 
             get();
-            console_clear();
             return;
         } else {
-            console_clear();
             std::print(" Mietek: Słuchaj no jeno byczku. Jeszcze raz odwalisz taką krzywą akcję a nie będzie już tak miło.\n");
             wait_s(4);
             return;
@@ -842,27 +806,25 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice == 'Y' || choice == 'y') {
             if (player.spend_mora(final_cost)) {
-                console_clear();
                 player.add_health_potions(static_cast<std::uint32_t>(potion_count));
 
                 print_divider(0, 1, 40, '=');
                 std::print("                 BAZAR\n"
                     "             Alchemik Ronin");
                 print_divider(1, 2, 40, '=');
-                std::print(" - {} MORA\n\n"
-                    " + Mikstura Zdrowia x{}", final_cost, potion_count);
-                print_divider(2, 1, 40);
+                std::print("  - {} MORA\n\n"
+                    "  + Mikstura Zdrowia x{}", final_cost, potion_count);
+                print_divider(2, 2, 40);
                 print_continue_prompt();
 
                 get();
                 console_clear();
                 return;
             } else {
-                console_clear();
                 std::print(" Ronin: Za taką próbę oszustwa rzucę na ciebie klątwę!");
                 wait_s(3);
                 continue;
