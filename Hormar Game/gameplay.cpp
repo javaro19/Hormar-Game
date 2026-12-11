@@ -30,7 +30,7 @@ void loot_system(Player& player) {
         std::size_t random_empty_id{ empty_slots[static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>(empty_slots.size() - 1)))] };
         std::size_t loot_id{ static_cast<size_t>(irandom(1, 5)) };
         if(player.add_item(random_empty_id, static_cast<std::uint32_t>(loot_id))) {
-            std::println(" + {} x1", LOOT_ITEMS[loot_id - 1]);
+            std::println("  + {} x1", LOOT_ITEMS[loot_id - 1]);
         } else {
             std::println(stderr, "BŁĄD: Nie udało się przyznać zdobytego przedmiotu!");
         }
@@ -59,7 +59,7 @@ void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
 
     player.add_mora(add_mora);
 
-    std::print(" + {} MORA\n", add_mora);
+    std::print("  + {} MORA\n", add_mora);
 }
 
 void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
@@ -67,7 +67,7 @@ void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
 
     player.add_exp(add_exp);
 
-    std::print(" + {} EXP\n", add_exp);
+    std::print("  + {} EXP\n", add_exp);
 }
 
 void combat_system(Player& player, Game& game, Enemy& enemy) {
@@ -143,7 +143,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     if (player.is_alive()) {
         print_divider(0, 1, 40, '=');
-        std::print("              ZWYCIĘSTWO               \n");
+        std::print("              ZWYCIĘSTWO\n");
         print_divider(0, 2, 40, '=');
         std::print(" Zwycięzko z walki wyszedł Gracz!\n\n");
         mora_random_add_system(500, 2000, player);
@@ -155,7 +155,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         player.add_win();
     } else {
         print_divider(0, 1, 40, '=');
-        std::print("                PORAŻKA                 \n");
+        std::print("                PORAŻKA\n");
         print_divider(0, 2, 40, '=');
         std::print(" Zwycięzko z walki wyszedł Przeciwnik!\n\n");
         print_divider(1, 2, 40);
@@ -196,7 +196,7 @@ void healing_system(Player& player) {
 void lottery_system(Player& player) {
     while (true) {
         std::uint32_t choice{};
-        std::uint32_t win_number{ static_cast<std::uint32_t>(irandom(1, 10))};
+        const std::uint32_t win_number{ static_cast<std::uint32_t>(irandom(1, 10))};
         constexpr std::uint32_t WIN_REWARD{ 1500 };
 
         console_clear();
@@ -211,32 +211,29 @@ void lottery_system(Player& player) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (choice < 1 || choice > 10) {
-            console_clear();
             std::println(stderr, " Mietek: Obstaw liczbę od 1 do 10! Chyba wyraźnie mówię.");
             wait_s(3);
             continue;
         }
 
-        console_clear();
-
         player.spend_lottery_tickets();
 
+        print_divider(0, 1, 40, '=');
+        std::print("                LOTERIA\n");
         print_divider(0, 2, 40, '=');
-        std::print("                LOTERIA                 \n");
-        print_divider(0, 2, 40, '=');
-        std::print( " - Los na loterię x1\n");
+        std::print( "  - Los na loterię x1\n");
         print_divider(1, 0, 40);
 
         wait_s(2);
         console_clear();
 
         print_divider(0, 1, 40, '=');
-        std::print("                LOTERIA                 \n");
+        std::print("                LOTERIA\n");
         print_divider(0, 2, 40, '=');
-        std::print(" Obstawiona liczba {}\n\n", choice);
+        std::print(" Obstawiona liczba: {}\n\n", choice);
 
         wait_s(3);
 
@@ -247,8 +244,12 @@ void lottery_system(Player& player) {
         if (choice == win_number) {
             std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!\n");
             player.add_mora(WIN_REWARD);
-            print_divider(1, 2, 40);
-            std::print(" + {} MORA\n", WIN_REWARD);
+            wait_s(4);
+            console_clear();
+            print_divider(0, 1, 40, '=');
+            std::print("                LOTERIA\n");
+            print_divider(0, 2, 40, '=');
+            std::print("  + {} MORA\n", WIN_REWARD);
         } else {
             std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
         }

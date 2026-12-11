@@ -22,7 +22,7 @@
 #include <cstdint>
 
 void player_nickname_choice(Player& player) {
-    constexpr std::array<std::string_view, 145> banned_nicknames = {
+    constexpr std::array<std::string_view, 145> banned_nicknames{
         "admin", "anal", "anonymous", "array", "ashole",
         "async", "bash", "bitch", "boobs", "boobies",
         "bot", "buffer", "child", "children", "chuj",
@@ -74,18 +74,16 @@ void player_nickname_choice(Player& player) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
         trim(player_nickname);
 
         if (player_nickname.empty()) {
-            console_clear();
             std::println(stderr, "BŁĄD: Musisz podać imię postaci!");
             wait_s(3);
             continue;
         }
 
         if (player_nickname.length() < 3 || player_nickname.length() > 25) {
-            console_clear();
             std::println(stderr, "BŁĄD: Imię musi posiadać od 3 do 25 znaków!");
             wait_s(3);
             continue;
@@ -96,14 +94,12 @@ void player_nickname_choice(Player& player) {
         }) };
 
         if (!all_characters_is_alpha) {
-            console_clear();
             std::println(stderr, "BŁĄD: Imię zawiera niedozwolone znaki!");
             wait_s(3);
             continue;
         }
 
         if (std::ranges::contains(banned_nicknames, to_lower(player_nickname))) {
-            console_clear();
             std::println(stderr, "BŁĄD: Imię znajduje się na zakazanej liście!");
             wait_s(3);
             continue;
@@ -137,7 +133,7 @@ void player_gender_choice(Player& player) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         switch (choice) {
         case 1:
@@ -147,7 +143,6 @@ void player_gender_choice(Player& player) {
             player.set_gender(Gender::MALE);
             break;
         default:
-            console_clear();
             std::println(stderr, "BŁĄD: Wybierz jedną z dostępnych opcji!");
             wait_s(2);
             continue;
@@ -169,31 +164,25 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1: 
-        console_clear();
         combat_system(player, game, enemy);
         return;
     case 2:
-        console_clear();
         healing_menu(player);
         return;
     case 3:
-        console_clear();
         equipment(player);
         return;
     case 4:
-        console_clear();
         bazar_menu(player, bprice);
         return;
     case 5:
-        console_clear();
         stats(player, game);
         return;
     case 0: {
-        console_clear();
         char exit_choice{};
         print_divider(0, 1, 40, '=');
         std::print("             WYJŚCIE Z GRY              \n");
@@ -212,10 +201,9 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         }
 
         hide_console_cursor();
-        input_clear();
+        clear_all();
 
         if (exit_choice == 'Y' || exit_choice == 'y') {
-            console_clear();
             std::println(
                 "\n Dziękujemy za grę w {}!\n"
                 " Mamy nadzieję, że jeszcze do nas wrócisz :3",
@@ -232,11 +220,9 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     }
     case 19062009:
         if (player.get_nickname() == "Melka") {
-            console_clear();
             dev_info(player, game);
             return;
         } else {
-            console_clear();
             return;
         }
     case 31:
@@ -271,18 +257,15 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         healing_system(player);
         return false;
     case 2:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
@@ -301,34 +284,27 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     }
 
     hide_console_cursor();
-    input_clear();
+    clear_all();
 
     switch (choice) {
     case 1:
-        console_clear();
         bazar_smith(player, bprice);
         return false;
     case 2:
-        console_clear();
         bazar_wizard(player, bprice);
         return false;
     case 3:
-        console_clear();
         bazar_tracker(player, bprice);
         return false;
     case 4:
-        console_clear();
         bazar_hustler(player, bprice);
         return false;
     case 5:
-        console_clear();
         bazar_alchemist_potion(player, bprice);
         return false;
     case 0:
-        console_clear();
         return true;
     default:
-        console_clear();
         return false;
     }
 
