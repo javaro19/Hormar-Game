@@ -19,31 +19,28 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 	while (true) {
 		console_clear();
 
-		std::print(
-			"========================================\n"
-			"              {}\n"
-			"========================================\n\n"
-			"  Postać: {}\n"
+		print_divider(0, 1, 40, '=');
+		std::print("              {}", to_upper(static_cast<std::string>(game.get_name_idx(0))));
+		print_divider(1, 2, 40, '=');
+		std::print("  Postać: {}\n"
 			"  Akt: {} / 4\n"
 			"  Mora: {}\n"
 			"  Poziom postaci: {}\n"
-			"  HP: {} / 100\n\n"
-			"========================================\n\n"
-			"  1. Walka\n"
-			"  2. Apteczka\n"
-			"  3. Ekwipunek\n"
-			"  4. Bazar\n"
-			"  5. Statystyki\n"
-			"  0. Wyjście\n\n"
-			"----------------------------------------\n"
-			" > ",
-			to_upper(static_cast<std::string>(game.get_name_idx(0))),
+			"  HP: {} / 100",
 			player.get_nickname(),
 			game.get_chapter(),
 			player.get_mora(),
 			player.get_lvl(),
-			player.get_hp()
-		);
+			player.get_hp());
+		print_divider(2, 2, 40, '=');
+		std::print("  1. Walka\n"
+			"  2. Apteczka\n"
+			"  3. Ekwipunek\n"
+			"  4. Bazar\n"
+			"  5. Statystyki\n"
+			"  0. Wyjście");
+		print_divider(2, 1, 40);
+		std::print(" > ");
 
 		menu_choice(player, game, enemy, bprice);
 	}
@@ -246,39 +243,35 @@ void equipment(Player& player) {
 		}
 	});
 
-	std::print(
-		"========================================\n"
-		"             EKWIPUNEK                 \n"
-		"========================================\n\n"
-		"  Mikstura zdrowia: x{}\n"
+	print_divider(0, 1, 40, '=');
+	std::print("             EKWIPUNEK");
+	print_divider(1, 2, 40, '=');
+	std::print("  Mikstura zdrowia: x{}\n"
 		"  Los na loterie: x{}\n"
 		"  Sztylet: x{}\n"
 		"  Kusza: x{}\n"
 		"  Jad Potwora: x{}\n"
 		"  Kolczuga: x{}\n"
-		"  Ostrze: x{}\n\n"
-		"----------------------------------------\n\n"
-		" Kliknij przycisk [ ENTER ] aby wrócić",
+		"  Ostrze: x{}",
 		player.get_health_potions(),
 		player.get_lottery_tickets(),
 		sztylet_count,
 		kusza_count,
 		jad_potwora_count,
 		kolczuga_count,
-		ostrze_count
-	);
+		ostrze_count);
+	print_divider(2, 2, 40);
+	print_continue_prompt();
 
 	get();
-
 	return;
 }
 
 void stats(Player& player, Game& game) {
-	std::print(
-		"========================================\n"
-		"             STATYSTYKI                 \n"
-		"========================================\n\n"
-		"  Nick: {}\n"
+	print_divider(0, 1, 40, '=');
+	std::print("               STATYSTYKI");
+	print_divider(1, 2, 40, '=');
+	std::print("  Nick: {}\n"
 		"  Akt: {}\n"
 		"  Mora: {}\n"
 		"  Poziom postaci: {}\n"
@@ -290,9 +283,7 @@ void stats(Player& player, Game& game) {
 		"  Wygrane walki: {}\n"
 		"  Zremisowane walki: {}\n"
 		"  Porzucone walki: {}\n"
-		"  Użyte mikstury leczenia: {}\n\n"
-		"----------------------------------------\n\n"
-		" Kliknij przycisk [ ENTER ] aby wrócić",
+		"  Użyte mikstury leczenia: {}",
 		player.get_nickname(),
 		game.get_chapter(),
 		player.get_mora(),
@@ -305,11 +296,11 @@ void stats(Player& player, Game& game) {
 		player.get_wins(),
 		player.get_draws(),
 		player.get_escapes(),
-		player.get_heals()
-	);
+		player.get_heals());
+	print_divider(2, 2, 40);
+	print_continue_prompt();
 
 	get();
-
 	return;
 }
 
@@ -317,20 +308,18 @@ void healing_menu(Player& player) {
 	while (true) {
 		console_clear();
 
-		std::print(
-			"========================================\n"
-			"                APTECZKA                \n"
-			"========================================\n\n"
-			"  HP: {} / 100\n"
-			"  Mikstura zdrowia: x{}\n\n"
-			"========================================\n\n"
-			"  1. Użyj mikstury\n"
-			"  2. Powrót\n\n"
-			"----------------------------------------\n"
-			" > ",
+		print_divider(0, 1, 40, '=');
+		std::print("                APTECZKA");
+		print_divider(1, 2, 40, '=');
+		std::print("  HP: {} / 100\n"
+			"  Mikstura zdrowia: x{}",
 			player.get_hp(),
-			player.get_health_potions()
-		);
+			player.get_health_potions());
+		print_divider(2, 2, 40, '=');
+		std::print("  1. Użyj mikstury\n"
+			"  2. Powrót");
+		print_divider(2, 1, 40);
+		std::print(" > ");
 
 		if (healing_choice(player)) {
 			return;
@@ -342,19 +331,17 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 	while(true) {
 		console_clear();
 
-		std::print(
-			"========================================\n"
-			"                 BAZAR                  \n"
-			"========================================\n\n"
-			"  1. Kowal Borko\n"
+		print_divider(0, 1, 40, '=');
+		std::print("                 BAZAR");
+		print_divider(1, 2, 40, '=');
+		std::print("  1. Kowal Borko\n"
 			"  2. Mag Lahib\n"
 			"  3. Tropicielka Zireael\n"
 			"  4. Kanciarz Mietek\n"
 			"  5. Alchemik Ronin\n"
-			"  0. Powrót\n\n"
-			"----------------------------------------\n"
-			" > "
-		);
+			"  0. Powrót");
+		print_divider(2, 1, 40);
+		std::print(" > ");
 
 		if (bazar_choice(player, bprice)) {
 			return;
@@ -363,28 +350,25 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 }
 
 void print_combat_intro(Player& player, Enemy& enemy, std::size_t enemy_idx, std::uint32_t enemy_hit_power) {
-	std::print("========================================\n"
-		"                 WALKA                  \n"
-		"========================================\n\n"
-		" Przeciwnik: {}\n"
+	print_divider(0, 1, 40, '=');
+	std::print("                 WALKA");
+	print_divider(1, 2, 40, '=');
+	std::print(" Przeciwnik: {}\n"
 		" Twoje obrażenia: {} pkt.\n"
 		" Obrażenia wroga: {} pkt.\n\n"
 		"   [ X ] Rozpocznij walkę\n"
-		"   [ E ] Ucieknij z pola walki\n\n"
-		"----------------------------------------\n"
-		" > ",
+		"   [ E ] Ucieknij z pola walki",
 		enemy.get_enemy_idx(enemy_idx),
 		player.get_hit_power(),
-		enemy_hit_power
-	);
+		enemy_hit_power);
+	print_divider(2, 1, 40);
+	std::print(" > ");
 }
 
 void print_turn_header(std::size_t turn) {
-	std::print("========================================\n"
-		"              TURA {}               \n"
-		"========================================\n\n",
-		turn
-	);
+	print_divider(0, 1, 40, '=');
+	std::print("                TURA {}", turn);
+	print_divider(1, 2, 40, '=');
 }
 
 void print_divider(std::size_t before_newlines, std::size_t after_newlines, std::size_t dash_count, char symbol) {
