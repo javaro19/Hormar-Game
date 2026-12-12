@@ -59,10 +59,10 @@ void player_nickname_choice(Player& player) {
         console_clear();
 
         print_divider(0, 1, 40, '=');
-        std::print("          TWORZENIE POSTACI            \n");
-        print_divider(0, 1, 40, '=');
-        std::print(" Podaj imię swojej postaci:\n\n");
-        print_divider(0, 1, 40);
+        std::print("           TWORZENIE POSTACI");
+        print_divider(1, 1, 40, '=');
+        std::print(" Podaj imię swojej postaci:");
+        print_divider(2, 1, 40);
         std::print(" > ");
 
         show_console_cursor();
@@ -114,14 +114,13 @@ void player_gender_choice(Player& player) {
     while (true) {
         console_clear();
         std::int32_t choice{};
-
         print_divider(0, 1, 40, '=');
-        std::print("          TWORZENIE POSTACI            \n");
-        print_divider(0, 1, 40, '=');
+        std::print("           TWORZENIE POSTACI");
+        print_divider(1, 1, 40, '=');
         std::print(" Wybierz płeć swojej postaci:\n\n"
             "   [1] Kobieta\n"
-            "   [2] Mężczyzna\n\n");
-        print_divider(0, 1, 40);
+            "   [2] Mężczyzna");
+        print_divider(2, 1, 40);
         std::print(" > ");
 
         show_console_cursor();
@@ -185,12 +184,12 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     case 0: {
         char exit_choice{};
         print_divider(0, 1, 40, '=');
-        std::print("             WYJŚCIE Z GRY              \n");
-        print_divider(0, 1, 40, '=');
+        std::print("             WYJŚCIE Z GRY");
+        print_divider(1, 1, 40, '=');
         std::print(" Na pewno chcesz wyjść z gry?\n"
             " Twoje postępy zostaną utracone!\n\n"
-            "   [ Y ] Tak      [ N ] Nie\n\n");
-        print_divider(0, 1, 40);
+            "   [ Y ] Tak      [ N ] Nie");
+        print_divider(2, 1, 40);
         std::print(" > ");
         show_console_cursor();
         if (!(std::cin >> exit_choice)) {
@@ -204,11 +203,9 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         clear_all();
 
         if (exit_choice == 'Y' || exit_choice == 'y') {
-            std::println(
-                "\n Dziękujemy za grę w {}!\n"
+            std::println( "\n Dziękujemy za grę w {}!\n"
                 " Mamy nadzieję, że jeszcze do nas wrócisz :3",
-                game.get_name_idx(0)
-            );
+                game.get_name_idx(0));
             get();
             show_console_cursor();
             console_clear();
