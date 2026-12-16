@@ -151,7 +151,7 @@ void player_gender_choice(Player& player) {
     }
 }
 
-void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void menu_choice(Player& player, Game& game, Enemy& enemy) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -176,7 +176,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
         equipment(player);
         return;
     case 4:
-        bazar_menu(player, bprice);
+        bazar_menu(player);
         return;
     case 5:
         stats(player, game);
@@ -269,7 +269,7 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
     return false;
 }
 
-[[nodiscard]] bool bazar_choice(Player& player, BazarPrice bprice) {
+[[nodiscard]] bool bazar_choice(Player& player) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -285,19 +285,19 @@ void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 
     switch (choice) {
     case 1:
-        bazar_smith(player, bprice);
+        bazar_smith(player);
         return false;
     case 2:
-        bazar_wizard(player, bprice);
+        bazar_wizard(player);
         return false;
     case 3:
-        bazar_tracker(player, bprice);
+        bazar_tracker(player);
         return false;
     case 4:
-        bazar_hustler(player, bprice);
+        bazar_hustler(player);
         return false;
     case 5:
-        bazar_alchemist_potion(player, bprice);
+        bazar_alchemist_potion(player);
         return false;
     case 0:
         return true;
