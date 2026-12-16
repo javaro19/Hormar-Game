@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <cstdint>
 
-void bazar_smith(Player& player, BazarPrice bprice) {
+void bazar_smith(Player& player) {
     while(true) {
 		console_clear();
 
@@ -28,13 +28,13 @@ void bazar_smith(Player& player, BazarPrice bprice) {
         print_divider(2, 1, 40);
         std::print(" > ");
 
-        if (bazar_smith_choice(player, bprice)) {
+        if (bazar_smith_choice(player)) {
             return;
         }
 	}
 }
 
-[[nodiscard]] bool bazar_smith_choice(Player& player, BazarPrice bprice) {
+[[nodiscard]] bool bazar_smith_choice(Player& player) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -50,10 +50,10 @@ void bazar_smith(Player& player, BazarPrice bprice) {
 
     switch (choice) {
     case 1:
-        bazar_smith_ostrze(player, bprice);
+        bazar_smith_ostrze(player);
         return false;
     case 2:
-        bazar_smith_sztylet(player, bprice);
+        bazar_smith_sztylet(player);
         return false;
     case 0:
         return true;
@@ -64,7 +64,7 @@ void bazar_smith(Player& player, BazarPrice bprice) {
     return false;
 }
 
-void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
+void bazar_smith_ostrze(Player& player) {
     while (true) {
         std::size_t ostrze_count{ 0 };
 
@@ -82,9 +82,9 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
             "              Kowal Borko");
         print_divider(1, 2, 40, '=');
         std::print("   Ostrze x1 = {} MORA\n"
-            "   Posiadasz Ostrze: x{}", bprice.OSTRZE, ostrze_count);
+            "   Posiadasz Ostrze: x{}", BazarPrice::OSTRZE, ostrze_count);
         print_divider(2, 1, 40);
-        std::print(" Borko: Dam ci {} za sztuke. Ile ich dla mnie masz? : ", bprice.OSTRZE);
+        std::print(" Borko: Dam ci {} za sztuke. Ile ich dla mnie masz? : ", BazarPrice::OSTRZE);
 
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -104,7 +104,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
                 return;
             }
 
-            std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.OSTRZE };
+            std::uint32_t profit{ static_cast<std::uint32_t>(count) * BazarPrice::OSTRZE };
             player.add_mora(profit);
 
             print_divider(0, 1, 40, '=');
@@ -128,7 +128,7 @@ void bazar_smith_ostrze(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
+void bazar_smith_sztylet(Player& player) {
     while (true) {
         std::size_t sztylet_count{ 0 };
 
@@ -146,9 +146,9 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
             "              Kowal Borko");
         print_divider(1, 2, 40, '=');
         std::print("   Sztylet x1 = {} MORA\n"
-            "   Posiadasz Sztylet: x{}", bprice.SZTYLET, sztylet_count);
+            "   Posiadasz Sztylet: x{}", BazarPrice::SZTYLET, sztylet_count);
         print_divider(2, 1, 40);
-        std::print(" Borko: Dam ci {} za sztukę. Ile ich dla mnie masz? : ", bprice.SZTYLET);
+        std::print(" Borko: Dam ci {} za sztukę. Ile ich dla mnie masz? : ", BazarPrice::SZTYLET);
 
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -168,7 +168,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
                 return;
             }
 
-            std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.SZTYLET };
+            std::uint32_t profit{ static_cast<std::uint32_t>(count) * BazarPrice::SZTYLET };
             player.add_mora(profit);
 
             print_divider(0, 1, 40, '=');
@@ -192,7 +192,7 @@ void bazar_smith_sztylet(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_wizard(Player& player, BazarPrice bprice) {
+void bazar_wizard(Player& player) {
     while(true) {
         console_clear();
 
@@ -206,13 +206,13 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
         print_divider(2, 1, 40);
         std::print(" > ");
 
-        if (bazar_wizard_choice(player, bprice)) {
+        if (bazar_wizard_choice(player)) {
             return;
         }
     }
 }
 
-[[nodiscard]] bool bazar_wizard_choice(Player& player, BazarPrice bprice) {
+[[nodiscard]] bool bazar_wizard_choice(Player& player) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -228,10 +228,10 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
 
     switch (choice) {
     case 1:
-        bazar_wizard_venom(player, bprice);
+        bazar_wizard_venom(player);
         return false;
     case 2:
-        bazar_wizard_amulet(player, bprice);
+        bazar_wizard_amulet(player);
         return false;
     case 0:
         return true;
@@ -242,7 +242,7 @@ void bazar_wizard(Player& player, BazarPrice bprice) {
     return false;
 }
 
-void bazar_wizard_venom(Player& player, BazarPrice bprice) {
+void bazar_wizard_venom(Player& player) {
     while (true) {
         std::size_t jad_potwora_count{ 0 };
 
@@ -260,9 +260,9 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
             "               Mag Lahib");
         print_divider(1, 2, 40, '=');
         std::print("   Jad Potwora x1 = {} MORA\n"
-            "   Posiadasz Jad Potwora: x{}", bprice.JAD_POTWORA, jad_potwora_count);
+            "   Posiadasz Jad Potwora: x{}", BazarPrice::JAD_POTWORA, jad_potwora_count);
         print_divider(2, 1, 40);
-        std::print(" Lahib: Dam ci {} za fiolkę. Ile udało ci sie ich zebrać? : ", bprice.JAD_POTWORA);
+        std::print(" Lahib: Dam ci {} za fiolkę. Ile udało ci sie ich zebrać? : ", BazarPrice::JAD_POTWORA);
         
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -281,7 +281,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
             }
 
-            std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.JAD_POTWORA };
+            std::uint32_t profit{ static_cast<std::uint32_t>(count) * BazarPrice::JAD_POTWORA };
             player.add_mora(profit);
 
             print_divider(0, 1, 40, '=');
@@ -305,7 +305,7 @@ void bazar_wizard_venom(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
+void bazar_wizard_amulet(Player& player) {
     while (true) {
         std::int32_t amulet_count{};
 
@@ -316,7 +316,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
             "               Mag Lahib");
         print_divider(1, 2, 40, '=');
         std::print("   Amulet Wilka x1 = {} MORA\n"
-            "   Posiadasz: {} MORA", bprice.POWER_AMULET, player.get_mora());
+            "   Posiadasz: {} MORA", BazarPrice::POWER_AMULET, player.get_mora());
         print_divider(2, 1, 40);
         std::print(" Lahib: W tych amuletach drzemie ogromna moc. Ile ich potrzebujesz? : ");
 
@@ -340,7 +340,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
             return;
         }
 
-        const auto cost{ static_cast<std::uint64_t>(amulet_count) * bprice.POWER_AMULET };
+        const auto cost{ static_cast<std::uint64_t>(amulet_count) * BazarPrice::POWER_AMULET };
 
         if (cost > player.get_mora()) {
             console_clear();
@@ -400,7 +400,7 @@ void bazar_wizard_amulet(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_tracker(Player& player, BazarPrice bprice) {
+void bazar_tracker(Player& player) {
     while(true) {
         console_clear();
 
@@ -414,13 +414,13 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
         print_divider(2, 1, 40);
         std::print(" > ");
 
-        if (bazar_tracker_choice(player, bprice)) {
+        if (bazar_tracker_choice(player)) {
             return;
         }
     }
 }
 
-[[nodiscard]] bool bazar_tracker_choice(Player& player, BazarPrice bprice) {
+[[nodiscard]] bool bazar_tracker_choice(Player& player) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -436,10 +436,10 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
 
     switch (choice) {
     case 1:
-        bazar_tracker_kolczuga(player, bprice);
+        bazar_tracker_kolczuga(player);
         return false;
     case 2:
-        bazar_tracker_kusza(player, bprice);
+        bazar_tracker_kusza(player);
         return false;
     case 0:
         return true;
@@ -450,7 +450,7 @@ void bazar_tracker(Player& player, BazarPrice bprice) {
     return false;
 }
 
-void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
+void bazar_tracker_kolczuga(Player& player) {
     while (true) {
         std::size_t kolczuga_count{ 0 };
 
@@ -468,9 +468,9 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
             "          Tropicielka Zireael");
         print_divider(1, 2, 40, '=');
         std::print("   Kolczuga x1 = {} MORA\n"
-            "   Posiadasz Kolczuga: x{}", bprice.KOLCZUGA, kolczuga_count);
+            "   Posiadasz Kolczuga: x{}", BazarPrice::KOLCZUGA, kolczuga_count);
         print_divider(2, 1, 40);
-        std::print(" Zireael: Za solidną kolczugę jestem w stanie dać ci {}. Ile jesteś ich w stanie sprzedać? : ", bprice.KOLCZUGA);
+        std::print(" Zireael: Za solidną kolczugę jestem w stanie dać ci {}. Ile jesteś ich w stanie sprzedać? : ", BazarPrice::KOLCZUGA);
 
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -489,7 +489,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
             }
 
-            std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.KOLCZUGA };
+            std::uint32_t profit{ static_cast<std::uint32_t>(count) * BazarPrice::KOLCZUGA };
             player.add_mora(profit);
 
             print_divider(0, 1, 40, '=');
@@ -517,7 +517,7 @@ void bazar_tracker_kolczuga(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
+void bazar_tracker_kusza(Player& player) {
     while (true) {
         std::size_t kusza_count{ 0 };
 
@@ -535,9 +535,9 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
             "          Tropicielka Zireael");
         print_divider(1, 2, 40, '=');
         std::print("   Kusza x1 = {} MORA\n"
-            "   Posiadasz Kusza: x{}", bprice.KUSZA, kusza_count);
+            "   Posiadasz Kusza: x{}", BazarPrice::KUSZA, kusza_count);
         print_divider(2, 1, 40);
-        std::print(" Zireael: Za kuszę dam ci {}. Ile jesteś ich w stanie sprzedać? : ", bprice.KUSZA);
+        std::print(" Zireael: Za kuszę dam ci {}. Ile jesteś ich w stanie sprzedać? : ", BazarPrice::KUSZA);
 
         show_console_cursor();
         if (!(std::cin >> choice)) {
@@ -556,7 +556,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
                 std::println(stderr, "BŁĄD: Nie udało się poprawnie usunąć łupów z ekwipunku!");
             }
 
-            std::uint32_t profit{ static_cast<std::uint32_t>(count) * bprice.KUSZA };
+            std::uint32_t profit{ static_cast<std::uint32_t>(count) * BazarPrice::KUSZA };
             player.add_mora(profit);
 
             print_divider(0, 1, 40, '=');
@@ -584,7 +584,7 @@ void bazar_tracker_kusza(Player& player, BazarPrice bprice) {
     }
 }
 
-void bazar_hustler(Player& player, BazarPrice bprice) {
+void bazar_hustler(Player& player) {
     while(true) {
         console_clear();
 
@@ -596,18 +596,18 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
             "   Posiadasz los: x{}\n\n"
             "   1. Kup los na loterię\n"
             "   2. Wykorzystaj los\n"
-            "   0. Powrót", bprice.LOTTERY_TICKET, player.get_lottery_tickets());
+            "   0. Powrót", BazarPrice::LOTTERY_TICKET, player.get_lottery_tickets());
         print_divider(2, 1, 40);
         std::print(" Mietek: Bonjour! Co {} sobie życzy? : ",
             (player.get_gender() == Gender::FEMALE) ? "Pani" : "Pan");
 
-        if (bazar_hustler_choice(player, bprice)) {
+        if (bazar_hustler_choice(player)) {
             return;
         }
     }
 }
 
-[[nodiscard]] bool bazar_hustler_choice(Player& player, BazarPrice bprice) {
+[[nodiscard]] bool bazar_hustler_choice(Player& player) {
     std::int32_t choice{};
 
     show_console_cursor();
@@ -623,7 +623,7 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
 
     switch (choice) {
     case 1:
-        bazar_hustler_buy(player, bprice);
+        bazar_hustler_buy(player);
         return false;
     case 2:
         if (player.get_lottery_tickets() < 1) {
@@ -643,7 +643,7 @@ void bazar_hustler(Player& player, BazarPrice bprice) {
     return false;
 }
 
-void bazar_hustler_buy(Player& player, BazarPrice bprice) {
+void bazar_hustler_buy(Player& player) {
     console_clear();
     std::int32_t ticket_count{};
     
@@ -652,7 +652,7 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
         "            Kanciarz Mietek");
     print_divider(1, 2, 40, '=');
     std::print("   Los x1 = {} MORA\n"
-        "   Posiadasz: {} MORA", bprice.LOTTERY_TICKET, player.get_mora());
+        "   Posiadasz: {} MORA", BazarPrice::LOTTERY_TICKET, player.get_mora());
     print_divider(2, 1, 40);
     std::print(" Mietek: {}! Ile losów Ci potrzeba? : ",
         (player.get_gender() == Gender::FEMALE) ? "Szefowo" : "Szefie");
@@ -677,7 +677,7 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
         return;
     }
 
-    const auto cost{ static_cast<std::uint64_t>(ticket_count) * bprice.LOTTERY_TICKET };
+    const auto cost{ static_cast<std::uint64_t>(ticket_count) * BazarPrice::LOTTERY_TICKET };
 
     if (cost > player.get_mora()) {
         console_clear();
@@ -737,7 +737,7 @@ void bazar_hustler_buy(Player& player, BazarPrice bprice) {
     return;
 }
 
-void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
+void bazar_alchemist_potion(Player& player) {
     while (true) {
         char choice{};
         std::int32_t potion_count{};
@@ -751,7 +751,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
         std::print("   Mikstura Zdrowia x1 = {} MORA\n"
             "   Posiadasz: Mikstura Zdrowia x{}\n"
             "   Posiadasz: {} MORA",
-            bprice.HEAL_POTION, player.get_health_potions(), player.get_mora());
+            BazarPrice::HEAL_POTION, player.get_health_potions(), player.get_mora());
         print_divider(2, 1, 40);
         std::print(" Ronin: Ile fiolek tego specyfiku potrzebujesz? : ");
 
@@ -775,7 +775,7 @@ void bazar_alchemist_potion(Player& player, BazarPrice bprice) {
             return;
         }
 
-        const auto cost{ static_cast<std::uint64_t>(potion_count) * bprice.HEAL_POTION };
+        const auto cost{ static_cast<std::uint64_t>(potion_count) * BazarPrice::HEAL_POTION };
 
         if (cost > player.get_mora()) {
             console_clear();
