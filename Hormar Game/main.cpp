@@ -11,8 +11,16 @@
 #include "screen.hpp"
 #include "exitcodes.hpp"
 #include "objects.hpp"
+
+#ifndef NDEBUG
+	#include "tests.hpp"
+#endif
  
 int main() {
+	#ifndef NDEBUG
+		run_all_tests();
+	#endif
+
 	console_setup("Hormar Game");
 
 	Player player{};
