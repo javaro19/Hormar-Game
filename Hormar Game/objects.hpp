@@ -9,6 +9,7 @@
 #include <utility>
 #include <cstdint>
 #include <cstddef>
+#include <algorithm>
 
 enum class Gender {
 	NONE,
@@ -39,7 +40,7 @@ public:
 	[[nodiscard]] std::string_view get_uid() const noexcept { return uid_; }
 	[[nodiscard]] Gender get_gender() const noexcept { return gender_; }
 	[[nodiscard]] std::uint32_t get_mora() const noexcept { return mora_; }
-	[[nodiscard]] std::int32_t get_hp() const noexcept { return hp_; }
+	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
 	[[nodiscard]] std::uint32_t get_max_hp() const noexcept { return max_hp_; }
 	[[nodiscard]] std::uint32_t get_exp() const noexcept { return exp_; }
 	[[nodiscard]] std::uint32_t get_lvl() const noexcept { return lvl_; }
@@ -51,6 +52,7 @@ public:
 	[[nodiscard]] std::uint32_t get_draws() const noexcept { return draws_; }
 	[[nodiscard]] std::uint32_t get_escapes() const noexcept { return escapes_; }
 	[[nodiscard]] std::uint32_t get_heals() const noexcept { return heals_; }
+	[[nodiscard]] std::uint32_t get_honor() const noexcept { return honor_; }
 	[[nodiscard]] const std::array<std::uint32_t, 12>& get_equipment() const noexcept { return equipment_; }
 	[[nodiscard]] double get_power_score() const noexcept {
 		return static_cast<double>(hit_power_) * static_cast<double>(hit_power_) / (static_cast<double>(max_hp_) + 50.0);
@@ -60,10 +62,7 @@ public:
 	void set_uid(std::string uid) noexcept { uid_ = std::move(uid); }
 	void set_gender(Gender gender) noexcept { gender_ = gender; }
 	void set_mora(std::uint32_t mora) noexcept { mora_ = mora; }
-	void set_hp(std::uint32_t hp) noexcept {
-		hp_ = static_cast<std::int32_t>(hp);
-		if (hp_ > static_cast<std::int32_t>(max_hp_)) { hp_ = static_cast<std::int32_t>(max_hp_); }
-	}
+	void set_hp(std::uint32_t hp) noexcept { hp_ = std::min(hp, max_hp_); }
 	void set_exp(std::uint32_t exp) noexcept { exp_ = exp; }
 	void set_lvl(std::uint32_t lvl) noexcept { lvl_ = lvl; }
 	void set_health_potions(std::uint32_t potions) noexcept { health_potions_ = potions; }
@@ -81,12 +80,11 @@ public:
 	[[nodiscard]] bool is_alive() const noexcept { return hp_ > 0; }
 
 	[[nodiscard]] bool take_damage(std::uint32_t damage) noexcept {
-		hp_ -= static_cast<std::int32_t>(damage);
-		if (hp_ < 0) { hp_ = 0; }
+		hp_ -= std::min(hp_, damage);
 		return is_alive();
 	}
 
-	void heal() noexcept { hp_ = static_cast<std::int32_t>(max_hp_); }
+	void heal() noexcept { hp_ = static_cast<std::uint32_t>(max_hp_); }
 
 	[[nodiscard]] bool use_health_potion() noexcept {
 		if (health_potions_ == 0) { return false; }
@@ -99,7 +97,7 @@ public:
 	void add_exp(std::uint32_t amount) noexcept { exp_ += amount; }
 
 	[[nodiscard]] bool spend_exp(std::uint32_t value) noexcept {
-		if (exp_ < value) { return false; }
+		if (value > exp_) { return false; }
 		exp_ -= value;
 		return true;
 	}
@@ -124,6 +122,10 @@ public:
 
 	void add_health_potions(std::uint32_t potions = 1) noexcept { health_potions_ += potions; }
 
+	void add_honor(std::uint32_t points) noexcept { honor_ += points; }
+
+	void spend_honor(std::uint32_t points) noexcept { honor_ -= std::min(honor_, points); }
+
 	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t item_id) noexcept {
 		if (idx >= equipment_.size()) { return false; }
 		equipment_[idx] = item_id;
@@ -146,7 +148,7 @@ private:
 	std::string uid_{};
 	Gender gender_{ Gender::NONE };
 	std::uint32_t mora_{ 1000 };
-	std::int32_t hp_{ 100 };
+	std::uint32_t hp_{ 100 };
 	std::uint32_t max_hp_{ 100 };
 	std::uint32_t exp_{ 100 };
 	std::uint32_t lvl_{ 1 };
@@ -158,7 +160,7 @@ private:
 	std::uint32_t draws_{ 0 };
 	std::uint32_t escapes_{ 0 };
 	std::uint32_t heals_{ 0 };
-	[[maybe_unused]] std::int32_t reputation_{ 100 };
+	std::uint32_t honor_{ 100 };
 	std::array<std::uint32_t, 12> equipment_{ 0,0,0,0,0,0,0,0,0,0,0,0 };
 };
 
@@ -167,7 +169,9 @@ public:
 	Game() = default;
 
 	[[nodiscard]] const std::array<std::string_view, 2>& get_name() const noexcept { return NAME_; }
-	[[nodiscard]] std::string_view get_name_idx(std::size_t idx) const noexcept { return NAME_[idx]; }
+	[[nodiscard]] std::string_view get_name_idx(std::size_t idx) const noexcept { 
+		return (idx < NAME_.size()) ? NAME_[idx] : NAME_[0];
+	}
 	[[nodiscard]] std::string_view get_author() const noexcept { return AUTHOR_; }
 	[[nodiscard]] std::string_view get_studio() const noexcept { return STUDIO_; }
 	[[nodiscard]] std::string_view get_version() const noexcept { return VERSION_; }
@@ -189,7 +193,7 @@ public:
 	[[nodiscard]] std::uint32_t get_hit_power_base() const noexcept { return hit_power_base_; }
 	[[nodiscard]] const std::array<std::string_view, 10>& get_enemies_list() const noexcept { return ENEMIES_LIST_; }
 	[[nodiscard]] std::string_view get_enemy_idx(std::size_t idx) const noexcept { return ENEMIES_LIST_[idx]; }
-	[[nodiscard]] std::int32_t get_hp() const noexcept { return hp_; }
+	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
 
 	void set_max_hp() noexcept { hp_ = 100; }
 
@@ -198,24 +202,23 @@ public:
 	[[nodiscard]] bool is_alive() const noexcept { return hp_ > 0; }
 
 	[[nodiscard]] bool take_damage(std::uint32_t damage) noexcept {
-		hp_ -= static_cast<std::int32_t>(damage);
-		if (hp_ < 0) { hp_ = 0; }
+		hp_ -= std::min(hp_, damage);
 		return is_alive();
 	}
 private:
-	std::int32_t hp_{ 100 };
+	std::uint32_t hp_{ 100 };
 	std::uint32_t hit_power_base_{ 5 };
 	std::array<std::string_view, 10> ENEMIES_LIST_{ "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Ozhi", "Szkielet", "Szerp" };
 	[[maybe_unused]] std::array<std::string_view, 5> HEROES_LIST_{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
 };
 
 struct BazarPrice {
-	const std::uint32_t SZTYLET{ 260 };
-	const std::uint32_t KUSZA{ 713 };
-	const std::uint32_t JAD_POTWORA{ 415 };
-	const std::uint32_t KOLCZUGA{ 432 };
-	const std::uint32_t OSTRZE{ 245 };
-	const std::uint32_t HEAL_POTION{ 540 };
-	const std::uint32_t LOTTERY_TICKET{ 450 };
-	const std::uint32_t POWER_AMULET{ 3500 };
+	static constexpr std::uint32_t SZTYLET{ 260 };
+	static constexpr std::uint32_t KUSZA{ 713 };
+	static constexpr std::uint32_t JAD_POTWORA{ 415 };
+	static constexpr std::uint32_t KOLCZUGA{ 432 };
+	static constexpr std::uint32_t OSTRZE{ 245 };
+	static constexpr std::uint32_t HEAL_POTION{ 540 };
+	static constexpr std::uint32_t LOTTERY_TICKET{ 450 };
+	static constexpr std::uint32_t POWER_AMULET{ 3500 };
 };
