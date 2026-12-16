@@ -15,7 +15,7 @@
 #include <algorithm>
 #include <cstdint>
 
-void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
+void game_menu(Player& player, Game& game, Enemy& enemy) {
 	while (true) {
 		console_clear();
 
@@ -42,7 +42,7 @@ void game_menu(Player& player, Game& game, Enemy& enemy, BazarPrice bprice) {
 		print_divider(2, 1, 40);
 		std::print(" > ");
 
-		menu_choice(player, game, enemy, bprice);
+		menu_choice(player, game, enemy);
 	}
 }
 
@@ -276,6 +276,7 @@ void stats(Player& player, Game& game) {
 		"  Mora: {}\n"
 		"  Poziom postaci: {}\n"
 		"  Punkty doświadczenia: {}\n"
+		"  Punkty honoru: {}\n"
 		"  HP: {} / 100\n"
 		"  Siła uderzenia: {}\n"
 		"  Wskaźnik mocy: {:.2f}\n"
@@ -289,6 +290,7 @@ void stats(Player& player, Game& game) {
 		player.get_mora(),
 		player.get_lvl(),
 		player.get_exp(),
+		player.get_honor(),
 		player.get_hp(),
 		player.get_hit_power(),
 		player.get_power_score(),
@@ -327,7 +329,7 @@ void healing_menu(Player& player) {
 	}
 }
 
-void bazar_menu(Player& player, BazarPrice bprice) {
+void bazar_menu(Player& player) {
 	while(true) {
 		console_clear();
 
@@ -343,7 +345,7 @@ void bazar_menu(Player& player, BazarPrice bprice) {
 		print_divider(2, 1, 40);
 		std::print(" > ");
 
-		if (bazar_choice(player, bprice)) {
+		if (bazar_choice(player)) {
 			return;
 		}
 	}
