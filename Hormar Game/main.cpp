@@ -26,7 +26,6 @@ int main() {
 	Player player{};
 	Game game{};
 	Enemy enemy{};
-	BazarPrice bprice{};
 
 	welcome_screen(game);
 
@@ -38,7 +37,7 @@ int main() {
 
 	start_history(player, game);
 
-	game_menu(player, game, enemy, bprice);
+	game_menu(player, game, enemy);
 
 	return OK;
 }
