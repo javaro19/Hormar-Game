@@ -7,6 +7,6 @@
 
 void player_nickname_choice(Player& player);
 void player_gender_choice(Player& player);
-void menu_choice(Player& player, Game& game, Enemy& enemy, BazarPrice bprice);
+void menu_choice(Player& player, Game& game, Enemy& enemy);
 [[nodiscard]] bool healing_choice(Player& player);
-[[nodiscard]] bool bazar_choice(Player& player, BazarPrice bprice);
+[[nodiscard]] bool bazar_choice(Player& player);
