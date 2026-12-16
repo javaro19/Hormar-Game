@@ -146,6 +146,7 @@
     <ClInclude Include="gameplay.hpp" />
     <ClInclude Include="objects.hpp" />
     <ClInclude Include="screen.hpp" />
+    <ClInclude Include="tests.hpp" />
     <ClInclude Include="utils.hpp" />
   </ItemGroup>
   <ItemGroup>
