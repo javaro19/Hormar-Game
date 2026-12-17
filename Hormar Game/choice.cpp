@@ -234,6 +234,9 @@ void menu_choice(Player& player, Game& game, Enemy& enemy) {
     case 19:
         player.add_mora(19000);
         return;
+    case 444:
+        player.add_honor(600);
+        return;
     default:
         console_clear();
         return;
