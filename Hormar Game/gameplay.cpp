@@ -13,6 +13,7 @@
 #include <print>
 #include <cstdio>
 #include <cstdint>
+#include <algorithm>
 
 void loot_system(Player& player) {
     bool all_slots_full{ true };
@@ -56,6 +57,17 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
 
 void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
     std::uint32_t add_mora{ static_cast<std::uint32_t>(irandom(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y))) };
+    const std::uint32_t honor{ player.get_honor() };
+
+    if (honor < 125) {
+        add_mora += 0;
+    } else if (honor >= 125 && honor < 150) {
+        add_mora += static_cast<std::uint32_t>(irandom(100, 250));
+    } else if (honor >= 150 && honor < 175) {
+        add_mora += static_cast<std::uint32_t>(irandom(250, 500));
+    } else {
+        add_mora += static_cast<std::uint32_t>(irandom(500, 1000));
+    }
 
     player.add_mora(add_mora);
 
@@ -64,17 +76,55 @@ void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
 
 void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player) {
     std::uint32_t add_exp{ static_cast<std::uint32_t>(irandom(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y))) };
+    const std::uint32_t honor{ player.get_honor() };
+
+    if (honor < 125) {
+        add_exp += 0;
+    } else if (honor >= 125 && honor < 150) {
+        add_exp += static_cast<std::uint32_t>(irandom(500, 750));
+    } else if (honor >= 150 && honor < 175) {
+        add_exp += static_cast<std::uint32_t>(irandom(750, 1250));
+    } else {
+        add_exp += static_cast<std::uint32_t>(irandom(1250, 1650));
+    }
 
     player.add_exp(add_exp);
 
     std::print("  + {} EXP\n", add_exp);
 }
 
+void honor_spend_system(Player& player, std::uint32_t enemy_hit_power) {
+    if (player.get_hp() <= 50 || player.get_hit_power() <= enemy_hit_power) { 
+        return;
+    }
+
+    const std::uint32_t raw_diff{ player.get_hit_power() - enemy_hit_power };
+    const std::uint32_t penalty{ std::min<std::uint32_t>(raw_diff, 25) };
+    player.spend_honor(penalty);
+}
+
+void honor_add_system(Player& player) {
+    std::uint32_t points{ static_cast<std::uint32_t>(irandom(5, 10)) };
+    const std::uint32_t lvl{ player.get_lvl() };
+
+    if (lvl <= 5) {
+        points += 0;
+    } else if (lvl <= 10) {
+        points += static_cast<std::uint32_t>(irandom(1, 4));
+    } else if (lvl <= 15) {
+        points += static_cast<std::uint32_t>(irandom(4, 8));
+    } else {
+        points += static_cast<std::uint32_t>(irandom(8, 12));
+    }
+
+    player.add_honor(points);
+}
+
 void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
-    std::size_t enemy_idx{ static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1))))};
-    std::uint32_t enemy_hit_power{ enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10))};
+    std::size_t enemy_idx{ static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1)))) };
+    std::uint32_t enemy_hit_power{ enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10)) };
 
     while (true) {
         char player_choice{};
@@ -90,6 +140,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
                 break;
             } else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
                 player.add_escape();
+                honor_spend_system(player, enemy_hit_power);
                 clear_all();
                 return;
             }
@@ -105,7 +156,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     hide_console_cursor();
 
-    std::size_t turn{1};
+    std::size_t turn{ 1 };
 
     do {
         print_turn_header(turn);
@@ -151,6 +202,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         exp_random_add_system(1000, 3000, player);
         std::print("\n");
         loot_system(player);
+        honor_add_system(player);
         print_divider(1, 2, 40);
         player.add_win();
     } else {

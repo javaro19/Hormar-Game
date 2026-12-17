@@ -11,6 +11,8 @@ void loot_system(Player& player);
 void lvl_system(Player& player, Game& game, Enemy& enemy);
 void mora_random_add_system(std::uint32_t x, std::uint32_t y, Player& player);
 void exp_random_add_system(std::uint32_t x, std::uint32_t y, Player& player);
+void honor_spend_system(Player& player, std::uint32_t enemy_hit_power);
+void honor_add_system(Player& player);
 void combat_system(Player& player, Game& game, Enemy& enemy);
 void healing_system(Player& player);
 void lottery_system(Player& player);
