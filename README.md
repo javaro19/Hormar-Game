@@ -2,7 +2,7 @@
 
 # Hormar Game
 
-![Version](https://img.shields.io/badge/Version-1.2-ff7aa2?style=for-the-badge&labelColor=24292f)
+![Version](https://img.shields.io/badge/Version-1.3-ff7aa2?style=for-the-badge&labelColor=24292f)
 ![Status](https://img.shields.io/badge/Status-Early_Access-f59e0b?style=for-the-badge&labelColor=24292f)
 ![C++](https://img.shields.io/badge/C++-23-38bdf8?style=for-the-badge&labelColor=24292f&logo=c%2B%2B)
 ![Platform](https://img.shields.io/badge/Platform-Console-a78bfa?style=for-the-badge&labelColor=24292f)
@@ -72,7 +72,7 @@ make clean  # remove the compiled binary
 
 | Command | Description |
 | :--- | :--- |
-| `make` / `make all` | Compiles all `.cpp` files from the `Hormar Game` folder with `g++` (`-Wall -Wextra -std=c++23`) into the `HormarGame` binary |
+| `make` / `make all` | Compiles all `.cpp` files from the `Hormar Game` folder with `g++` (`-Wall -Wextra -O2 -std=c++23`) into the `HormarGame` binary |
 | `make run` | Builds the game (if needed) and runs `./HormarGame` |
 | `make clean` | Removes the compiled `HormarGame` binary |
 
