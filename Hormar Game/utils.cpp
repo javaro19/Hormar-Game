@@ -191,6 +191,7 @@ void dev_info(Player& player, Game& game) {
 		"   PL_Exp : {}\n"
 		"   PL_Mora : {}\n"
 		"   PL_Hp : {}\n"
+		"   PL_Honor: {}\n"
 		"   PL_Health_Potions : {}\n"
 		"   PL_Lottery_Tickets : {}\n"
 		"   PL_Hit_Power : {}\n"
@@ -204,9 +205,10 @@ void dev_info(Player& player, Game& game) {
 		"   Game_Chapter : {}\n"
 		"   PL_Equipment : ",
 		player.get_uid(), player.get_nickname(), player.get_lvl(), player.get_exp(), player.get_mora(),
-		player.get_hp(), player.get_health_potions(), player.get_lottery_tickets(), player.get_hit_power(),
-		player.get_power_score(), player.get_matches(), player.get_wins(), player.get_draws(), player.get_escapes(),
-		player.get_heals(), (player.get_gender() == Gender::FEMALE) ? "Woman" : ((player.get_gender() == Gender::MALE ? "Man" : "None")),
+		player.get_hp(), player.get_honor(), player.get_health_potions(), player.get_lottery_tickets(),
+		player.get_hit_power(), player.get_power_score(), player.get_matches(), player.get_wins(), player.get_draws(),
+		player.get_escapes(), player.get_heals(),
+		(player.get_gender() == Gender::FEMALE) ? "Woman" : ((player.get_gender() == Gender::MALE ? "Man" : "None")),
 		game.get_chapter()
 	);
 
