@@ -127,7 +127,7 @@ public:
 	void spend_honor(std::uint32_t points) noexcept { honor_ -= std::min(honor_, points); }
 
 	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t item_id) noexcept {
-		if (idx >= equipment_.size()) { return false; }
+		if (idx >= equipment_.size() || (item_id < 1 || item_id > 5)) { return false; }
 		equipment_[idx] = item_id;
 		return true;
 	}
