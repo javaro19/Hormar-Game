@@ -275,8 +275,8 @@ void stats(Player& player, Game& game) {
 		"  Akt: {}\n"
 		"  Mora: {}\n"
 		"  Poziom postaci: {}\n"
-		"  Punkty doświadczenia: {}\n"
 		"  Punkty honoru: {}\n"
+		"  Punkty doświadczenia: {}\n"
 		"  HP: {} / 100\n"
 		"  Siła uderzenia: {}\n"
 		"  Wskaźnik mocy: {:.2f}\n"
@@ -289,8 +289,8 @@ void stats(Player& player, Game& game) {
 		game.get_chapter(),
 		player.get_mora(),
 		player.get_lvl(),
-		player.get_exp(),
 		player.get_honor(),
+		player.get_exp(),
 		player.get_hp(),
 		player.get_hit_power(),
 		player.get_power_score(),
