@@ -1,6 +1,6 @@
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++23
+CXXFLAGS = -Wall -Wextra -O2 -std=c++23
 
 # Output binary name and source files
 TARGET = HormarGame
