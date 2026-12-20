@@ -33,6 +33,14 @@ It is a hobby project that I began writing out of boredom, and later decided to 
 
 ---
 
+## Game Mechanics
+
+Want to know how combat, honor, rewards, and the bazaar work? Check out the full guide: **[MECHANICS.md](MECHANICS.md)**
+
+> **Spoiler warning:** The guide explains the rules and formulas behind the game. If you'd rather discover everything on your own, skip it!
+
+---
+
 ## Requirements
 
 - A compiler with C++23 support (`g++` on Linux, MSVC on Windows)
