@@ -236,9 +236,9 @@ Selling an item frees up its inventory slot, so you can find new loot.
 
 1. Buy a ticket from Mietek (450 Mora), then choose **2. Use a ticket**.
 2. Pick a number from **1 to 10**. Each play uses up one ticket.
-3. A number from 1 to 10 is drawn. If it matches yours, you win **1500 Mora**.
+3. A number from 1 to 10 is drawn. If it matches yours, you win **4200 Mora**.
 
-Your chance of winning is **1 in 10**. A ticket costs 450 Mora and the prize is 1500, so on average you lose money. Treat the lottery as fun, not as a way to make money.
+Your chance of winning is 1 in 10. A ticket costs 450 Mora and the prize is 4200 Mora, so it's best to treat the lottery as fun rather than a guaranteed profit.
 
 ---
 
