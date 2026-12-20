@@ -53,6 +53,7 @@ public:
 	[[nodiscard]] std::uint32_t get_escapes() const noexcept { return escapes_; }
 	[[nodiscard]] std::uint32_t get_heals() const noexcept { return heals_; }
 	[[nodiscard]] std::uint32_t get_honor() const noexcept { return honor_; }
+	[[nodiscard]] std::uint32_t get_low_honor_threshold() const noexcept { return low_honor_threshold_; }
 	[[nodiscard]] const std::array<std::uint32_t, 12>& get_equipment() const noexcept { return equipment_; }
 	[[nodiscard]] double get_power_score() const noexcept {
 		return static_cast<double>(hit_power_) * static_cast<double>(hit_power_) / (static_cast<double>(max_hp_) + 50.0);
@@ -68,6 +69,7 @@ public:
 	void set_health_potions(std::uint32_t potions) noexcept { health_potions_ = potions; }
 	void set_lottery_tickets(std::uint32_t tickets) noexcept { lottery_tickets_ = tickets; }
 	void set_hit_power(std::uint32_t hit_power) noexcept { hit_power_ = hit_power; }
+	void set_honor(std::uint32_t points) noexcept { honor_ = points; }
 
 	void add_mora(std::uint32_t amount) noexcept { mora_ += amount; }
 
@@ -143,6 +145,8 @@ public:
 		}
 		return removed_count;
 	}
+
+	[[nodiscar]] bool has_low_honor() const noexcept { return honor_ <= low_honor_threshold_; }
 private:
 	std::string nickname_{};
 	std::string uid_{};
@@ -161,6 +165,7 @@ private:
 	std::uint32_t escapes_{ 0 };
 	std::uint32_t heals_{ 0 };
 	std::uint32_t honor_{ 100 };
+	std::uint32_t low_honor_threshold_{ 50 };
 	std::array<std::uint32_t, 12> equipment_{ 0,0,0,0,0,0,0,0,0,0,0,0 };
 };
 
