@@ -125,6 +125,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
     std::size_t enemy_idx{ static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1)))) };
     std::uint32_t enemy_hit_power{ enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10)) };
+    if (player.has_low_honor()) { enemy_hit_power += static_cast<std::uint32_t>(irandom(1, 3)); }
 
     while (true) {
         char player_choice{};
