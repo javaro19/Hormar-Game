@@ -197,7 +197,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         print_divider(0, 1, 40, '=');
         std::print("              ZWYCIĘSTWO\n");
         print_divider(0, 2, 40, '=');
-        std::print(" Zwycięzko z walki wyszedł Gracz!\n\n");
+        std::print(" Zwycięsko z walki wyszedł Gracz!\n\n");
         mora_random_add_system(500, 2000, player);
         std::print("\n");
         exp_random_add_system(1000, 3000, player);
@@ -210,7 +210,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         print_divider(0, 1, 40, '=');
         std::print("                PORAŻKA\n");
         print_divider(0, 2, 40, '=');
-        std::print(" Zwycięzko z walki wyszedł Przeciwnik!\n\n");
+        std::print(" Zwycięsko z walki wyszedł Przeciwnik!\n\n");
         print_divider(1, 2, 40);
         print_continue_prompt();
 

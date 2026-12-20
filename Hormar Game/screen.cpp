@@ -72,13 +72,13 @@ void start_history(Player& player, Game& game) {
 
 		text2 = " Dzielna łowczyni bez zbędnego wahania wyruszyła w drogę.\n Pierwszym przystankiem był zagajnik Ghuli,\n gdzieś na południe od miasta zwanego Torneg.\n Przy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
 
-		text3 = " W trakcie wyprawy napotkała ona jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiała stawić im czola.\n Los miał jednak co do niej inne plany...";
+		text3 = " W trakcie wyprawy napotkała ona jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiała stawić im czoła.\n Los miał jednak co do niej inne plany...";
 	} else {
 		text1 = "\n Pewnego razu " + static_cast<std::string>(player.get_nickname()) + ", najlepszy wojownik królestwa,\n dostał zadanie od dowódcy: zabić smoka zwanego Kribblerem,\n który terroryzował pobliskie wioski.\n Zadanie było ekstremalnie niebezpieczne,\n ale on nie zawahał się ani przez chwilę.";
 
 		text2 = " Dzielny łowca bez zbędnego wahania wyruszył w drogę.\n Pierwszym przystankiem był zagajnik Ghuli,\n gdzieś na południe od miasta zwanego Torneg.\n Przy dobrych wiatrach podróż powinna trwać nie dłużej niż dwa tygodnie.";
 
-		text3 = " W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiał stawić im czola.\n Los miał jednak co do niego inne plany...";
+		text3 = " W trakcie wyprawy napotkał on jednak wiele niebezpieczeństw.\n By pokonać Kribblera, musiał stawić im czoła.\n Los miał jednak co do niego inne plany...";
 	}
 
 	std::string text4{ "\n Gra " + static_cast<std::string>(game.get_name_idx(0)) + " opiera się na klasycznym systemie RPG.\n Producentem i wydawcą jest studio " + static_cast<std::string>(game.get_studio()) + "\n Wszelkie prawa zastrzeżone." };
@@ -158,7 +158,7 @@ void game_over_screen(Player& player, Game& game) {
 	} else {
 		text1 = "\n Mimo że " + static_cast<std::string>(player.get_nickname()) + " poległ podczas swojej\n bohaterskiej wędrówki, jego odwaga pozostanie w pamięci.\n Królestwo opłakuje swojego najlepszego wojownika.";
 
-		text2 =  "Kribbler, smok z piekła rodem, odebrał mu życie.\n Ale legenda o dzielnym łowcy potworów nigdy nie zginie.";
+		text2 =  " Kribbler, smok z piekła rodem, odebrał mu życie.\n Ale legenda o dzielnym łowcy potworów nigdy nie zginie.";
 
 		text3 = " Wioski, które miał chronić, wspominają go z szacunkiem.\n " + static_cast<std::string>(player.get_nickname()) + " stał się symbolem odwagi, nawet w śmierci.\n Królestwo nigdy o nim nie zapomni.";
 	}
