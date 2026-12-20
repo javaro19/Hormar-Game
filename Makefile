@@ -1,20 +1,33 @@
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -Wall -Wextra -O2 -std=c++23
+BASEFLAGS = -Wall -Wextra -std=c++23
 
 # Output binary name and source files
 TARGET = HormarGame
 SRC = "Hormar Game"/*.cpp
 
-.PHONY: all run clean
+.PHONY: all debug release run run-debug clean
 .SILENT:
 
-# Build the project
-all:
+# Default build is release
+all: release
+
+# Debug build
+debug: CXXFLAGS = $(BASEFLAGS) -O0
+debug:
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
 
-# Build and run the project
-run: all
+# Release build
+release: CXXFLAGS = $(BASEFLAGS) -O2 -DNDEBUG
+release:
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+
+# Build and run (release)
+run: release
+	./$(TARGET)
+
+# Build and run (Debug)
+run-debug: debug
 	./$(TARGET)
 
 # Remove compiled binary
