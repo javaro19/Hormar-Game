@@ -13,7 +13,7 @@ void bazar_smith_sztylet(Player& player);
 void bazar_wizard(Player& player);
 [[nodiscard]] bool bazar_wizard_choice(Player& player);
 void bazar_wizard_venom(Player& player);
-void bazar_wizard_amulet(Player& player);
+void bazar_wizard_essence(Player& player);
 
 void bazar_tracker(Player& player);
 [[nodiscard]] bool bazar_tracker_choice(Player& player);

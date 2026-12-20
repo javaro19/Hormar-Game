@@ -201,7 +201,7 @@ void bazar_wizard(Player& player) {
             "               Mag Lahib");
         print_divider(1, 2, 40, '=');
         std::print("  1. Jad potwora\n"
-            "  2. Amulet wilka\n"
+            "  2. Esencja Furii\n"
             "  0. Powrót");
         print_divider(2, 1, 40);
         std::print(" > ");
@@ -231,7 +231,7 @@ void bazar_wizard(Player& player) {
         bazar_wizard_venom(player);
         return false;
     case 2:
-        bazar_wizard_amulet(player);
+        bazar_wizard_essence(player);
         return false;
     case 0:
         return true;
@@ -305,9 +305,9 @@ void bazar_wizard_venom(Player& player) {
     }
 }
 
-void bazar_wizard_amulet(Player& player) {
+void bazar_wizard_essence(Player& player) {
     while (true) {
-        std::int32_t amulet_count{};
+        std::int32_t essence_count{};
 
         console_clear();
 
@@ -315,13 +315,13 @@ void bazar_wizard_amulet(Player& player) {
         std::print("                 BAZAR\n"
             "               Mag Lahib");
         print_divider(1, 2, 40, '=');
-        std::print("   Amulet Wilka x1 = {} MORA\n"
-            "   Posiadasz: {} MORA", BazarPrice::POWER_AMULET, player.get_mora());
+        std::print("   Esencja Furii x1 = {} MORA\n"
+            "   Posiadasz: {} MORA", BazarPrice::FURY_ESSENCE, player.get_mora());
         print_divider(2, 1, 40);
-        std::print(" Lahib: W tych amuletach drzemie ogromna moc. Ile ich potrzebujesz? : ");
+        std::print(" Lahib: W tej esencji drzemie ogromna moc. Ile jej potrzebujesz? : ");
 
         show_console_cursor();
-        if (!(std::cin >> amulet_count)) {
+        if (!(std::cin >> essence_count)) {
             clear_all();
             std::println(stderr, "BŁĄD: Nie udało się wczytać danych!");
             wait_s(2);
@@ -331,16 +331,16 @@ void bazar_wizard_amulet(Player& player) {
         hide_console_cursor();
         input_clear();
 
-        if (amulet_count < 0) {
+        if (essence_count < 0) {
             console_clear();
             std::print(" Lahib: Mnie nie oszukasz.\n");
             wait_s(3);
             continue;
-        } else if (amulet_count == 0) {
+        } else if (essence_count == 0) {
             return;
         }
 
-        const auto cost{ static_cast<std::uint64_t>(amulet_count) * BazarPrice::POWER_AMULET };
+        const auto cost{ static_cast<std::uint64_t>(essence_count) * BazarPrice::FURY_ESSENCE };
 
         if (cost > player.get_mora()) {
             console_clear();
@@ -358,9 +358,9 @@ void bazar_wizard_amulet(Player& player) {
         print_divider(0, 1, 40, '=');
         std::print("           POTWIERDZENIE ZAKUPU");
         print_divider(1, 1, 40, '=');
-        std::print(" Koszt {} amuletów to: {} MORA\n"
+        std::print(" Koszt {} esencji to: {} MORA\n"
             " Czy na pewno chcesz dokonać zakupu?\n\n"
-            "   [ Y ] Tak      [ N ] Nie", amulet_count, final_cost);
+            "   [ Y ] Tak      [ N ] Nie", essence_count, final_cost);
         print_divider(2, 1, 40);
         std::print(" > ");
 
@@ -377,7 +377,7 @@ void bazar_wizard_amulet(Player& player) {
 
         if (choice == 'Y' || choice == 'y') {
             if (player.spend_mora(final_cost)) {
-                const std::uint32_t final_power{ static_cast<std::uint32_t>(amulet_count) * 5 };
+                const std::uint32_t final_power{ static_cast<std::uint32_t>(essence_count) * 5 };
                 player.add_hit_power(final_power);
 
                 print_divider(0, 1, 40, '=');

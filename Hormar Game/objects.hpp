@@ -225,5 +225,5 @@ struct BazarPrice {
 	static constexpr std::uint32_t OSTRZE{ 245 };
 	static constexpr std::uint32_t HEAL_POTION{ 540 };
 	static constexpr std::uint32_t LOTTERY_TICKET{ 450 };
-	static constexpr std::uint32_t POWER_AMULET{ 3500 };
+	static constexpr std::uint32_t FURY_ESSENCE{ 3500 };
 };
