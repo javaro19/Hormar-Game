@@ -60,21 +60,35 @@ cd Hormar-Game
 ## Build and Run
 
 ### Linux
-The project is built with the included `Makefile`:
+The project is built with the included `Makefile`. It has two build modes: **release** (optimized, unit tests disabled) and **debug** (unoptimized, unit tests run at startup).
 
 ```bash
-make        # build the game
-make run    # build and run the game
-make clean  # remove the compiled binary
+make              # build the game (release)
+make run          # build (release) and run the game
+make debug        # build the game (debug)
+make run-debug    # build (debug) and run the game
+make clean        # remove the compiled binary
 ```
 
 #### Makefile Commands
 
 | Command | Description |
 | :--- | :--- |
-| `make` / `make all` | Compiles all `.cpp` files from the `Hormar Game` folder with `g++` (`-Wall -Wextra -O2 -std=c++23`) into the `HormarGame` binary |
-| `make run` | Builds the game (if needed) and runs `./HormarGame` |
+| `make` / `make all` | Same as `make release`. Release is the default build mode |
+| `make release` | Compiles all `.cpp` files from the `Hormar Game` folder with `g++` (`-Wall -Wextra -std=c++23 -O2 -DNDEBUG`) into the `HormarGame` binary. Optimized build, unit tests are **disabled** |
+| `make debug` | Compiles all `.cpp` files from the `Hormar Game` folder with `g++` (`-Wall -Wextra -std=c++23 -O0`) into the `HormarGame` binary. Unoptimized build, unit tests are **enabled** and run on startup |
+| `make run` | Builds the game in release mode and runs `./HormarGame` |
+| `make run-debug` | Builds the game in debug mode and runs `./HormarGame` |
 | `make clean` | Removes the compiled `HormarGame` binary |
+
+#### Build Modes
+
+| Mode | Optimization | `NDEBUG` | Unit tests |
+| :--- | :--- | :--- | :--- |
+| **Release** | `-O2` | defined | disabled |
+| **Debug** | `-O0` | not defined | enabled |
+
+> **Note:** Both modes produce the same `HormarGame` binary, so each build overwrites the previous one.
 
 ### Windows
 Open `Hormar Game.sln` in Visual Studio and build the project (`Ctrl+Shift+B`).
