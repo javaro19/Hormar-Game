@@ -49,7 +49,6 @@ public:
 	[[nodiscard]] std::uint32_t get_hit_power() const noexcept { return hit_power_; }
 	[[nodiscard]] std::uint32_t get_matches() const noexcept { return matches_; }
 	[[nodiscard]] std::uint32_t get_wins() const noexcept { return wins_; }
-	[[nodiscard]] std::uint32_t get_draws() const noexcept { return draws_; }
 	[[nodiscard]] std::uint32_t get_escapes() const noexcept { return escapes_; }
 	[[nodiscard]] std::uint32_t get_heals() const noexcept { return heals_; }
 	[[nodiscard]] std::uint32_t get_honor() const noexcept { return honor_; }
@@ -116,8 +115,6 @@ public:
 
 	void add_win(std::uint32_t wins = 1) noexcept { wins_ += wins; }
 
-	void add_draw(std::uint32_t draws = 1) noexcept { draws_ += draws; }
-
 	void add_escape(std::uint32_t escapes = 1) noexcept { escapes_ += escapes; }
 
 	void add_heal(std::uint32_t heals = 1) noexcept { heals_ += heals; }
@@ -161,7 +158,6 @@ private:
 	std::uint32_t hit_power_{ 15 };
 	std::uint32_t matches_{ 0 };
 	std::uint32_t wins_{ 0 };
-	std::uint32_t draws_{ 0 };
 	std::uint32_t escapes_{ 0 };
 	std::uint32_t heals_{ 0 };
 	std::uint32_t honor_{ 100 };

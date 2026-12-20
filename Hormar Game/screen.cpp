@@ -282,7 +282,6 @@ void stats(Player& player, Game& game) {
 		"  Wskaźnik mocy: {:.2f}\n"
 		"  Rozegrane walki: {}\n"
 		"  Wygrane walki: {}\n"
-		"  Zremisowane walki: {}\n"
 		"  Porzucone walki: {}\n"
 		"  Użyte mikstury leczenia: {}",
 		player.get_nickname(),
@@ -296,7 +295,6 @@ void stats(Player& player, Game& game) {
 		player.get_power_score(),
 		player.get_matches(),
 		player.get_wins(),
-		player.get_draws(),
 		player.get_escapes(),
 		player.get_heals());
 	print_divider(2, 2, 40);
