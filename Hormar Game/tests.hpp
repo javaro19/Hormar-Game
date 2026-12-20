@@ -20,7 +20,7 @@ inline void run_all_tests() {
 	{
 		Player p{};
 		assert(p.get_hp() == 100);
-		assert(p.take_damage(std::numeric_limits<std::uint32_t>::max()) == false);
+		assert(!p.take_damage(std::numeric_limits<std::uint32_t>::max()));
 		assert(p.get_hp() == 0);
 	}
 
@@ -68,9 +68,9 @@ inline void run_all_tests() {
 
 	{
 		Player p{};
-		assert(p.add_item(19, 9) == false);
-		assert(p.add_item(2, 2) == true);
-		assert(p.add_item(19, 2) == false);
+		assert(!p.add_item(19, 9));
+		assert(p.add_item(2, 2));
+		assert(!p.add_item(19, 2));
 	}
 
 	{
@@ -90,12 +90,28 @@ inline void run_all_tests() {
 	{
 		Enemy e{};
 		assert(e.get_hp() == 100);
-		assert(e.take_damage(std::numeric_limits<std::uint32_t>::max()) == false);
+		assert(!e.take_damage(std::numeric_limits<std::uint32_t>::max()));
 		assert(e.get_hp() == 0);
 	}
 	
 	{
 		Enemy e{};
 		assert(e.get_enemies_list().size() == 10);
+	}
+
+	{
+		Player p{};
+		p.set_honor(51);
+		assert(!p.has_low_honor());
+		p.set_honor(50);
+		assert(p.has_low_honor());
+		p.set_honor(49);
+		assert(p.has_low_honor());
+	}
+
+	{
+		Player p{};
+		p.set_gender(Gender::MALE);
+		assert(p.get_gender() != Gender::NONE);
 	}
 }
