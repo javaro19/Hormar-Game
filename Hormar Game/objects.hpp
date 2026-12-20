@@ -146,7 +146,7 @@ public:
 		return removed_count;
 	}
 
-	[[nodiscar]] bool has_low_honor() const noexcept { return honor_ <= low_honor_threshold_; }
+	[[nodiscard]] bool has_low_honor() const noexcept { return honor_ <= low_honor_threshold_; }
 private:
 	std::string nickname_{};
 	std::string uid_{};
@@ -187,7 +187,7 @@ private:
 	std::array<std::string_view, 2> NAME_{ "Hormar Game", "Hormar - Game" };
 	std::string_view AUTHOR_{ "Mela" };
 	std::string_view STUDIO_{ "Mela S.A." };
-	std::string_view VERSION_{ "1.1" };
+	std::string_view VERSION_{ "1.3" };
 	std::uint32_t chapter_{ 1 };
 };
 
