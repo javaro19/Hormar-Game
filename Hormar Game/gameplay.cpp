@@ -250,7 +250,7 @@ void lottery_system(Player& player) {
     while (true) {
         std::uint32_t choice{};
         const std::uint32_t win_number{ static_cast<std::uint32_t>(irandom(1, 10))};
-        constexpr std::uint32_t WIN_REWARD{ 1500 };
+        constexpr std::uint32_t WIN_REWARD{ 4200 };
 
         console_clear();
 
