@@ -195,8 +195,8 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
 
     if (player.is_alive()) {
         print_divider(0, 1, 40, '=');
-        std::print("              ZWYCIĘSTWO\n");
-        print_divider(0, 2, 40, '=');
+        std::print("              ZWYCIĘSTWO");
+        print_divider(1, 2, 40, '=');
         std::print(" Zwycięsko z walki wyszedł Gracz!\n\n");
         mora_random_add_system(500, 2000, player);
         std::print("\n");
@@ -208,10 +208,10 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         player.add_win();
     } else {
         print_divider(0, 1, 40, '=');
-        std::print("                PORAŻKA\n");
-        print_divider(0, 2, 40, '=');
-        std::print(" Zwycięsko z walki wyszedł Przeciwnik!\n\n");
-        print_divider(1, 2, 40);
+        std::print("                PORAŻKA");
+        print_divider(1, 2, 40, '=');
+        std::print(" Zwycięsko z walki wyszedł Przeciwnik!");
+        print_divider(3, 2, 40);
         print_continue_prompt();
 
         input_clear();
@@ -275,17 +275,17 @@ void lottery_system(Player& player) {
         player.spend_lottery_tickets();
 
         print_divider(0, 1, 40, '=');
-        std::print("                LOTERIA\n");
-        print_divider(0, 2, 40, '=');
-        std::print( "  - Los na loterię x1\n");
-        print_divider(1, 0, 40);
+        std::print("                LOTERIA");
+        print_divider(1, 2, 40, '=');
+        std::print( "  - Los na loterię x1");
+        print_divider(2, 0, 40);
 
         wait_s(2);
         console_clear();
 
         print_divider(0, 1, 40, '=');
-        std::print("                LOTERIA\n");
-        print_divider(0, 2, 40, '=');
+        std::print("                LOTERIA");
+        print_divider(1, 2, 40, '=');
         std::print(" Obstawiona liczba: {}\n\n", choice);
 
         wait_s(3);
@@ -295,18 +295,19 @@ void lottery_system(Player& player) {
         wait_s(1);
 
         if (choice == win_number) {
-            std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!\n");
+            std::print(" Mietek: Nie wierzę! Tym razem ci się udało, ale następnym wygram JA!");
+            print_divider(2, 0, 40);
             player.add_mora(WIN_REWARD);
             wait_s(4);
             console_clear();
             print_divider(0, 1, 40, '=');
-            std::print("                LOTERIA\n");
-            print_divider(0, 2, 40, '=');
-            std::print("  + {} MORA\n", WIN_REWARD);
+            std::print("                LOTERIA");
+            print_divider(1, 2, 40, '=');
+            std::print("  + {} MORA", WIN_REWARD);
         } else {
-            std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!\n");
+            std::print(" Mietek: HAHA! I co? Szczęście jest dziś po mojej stronie!");
         }
-        print_divider(1, 2, 40);
+        print_divider(2, 2, 40);
         print_continue_prompt();
         get();
         console_clear();
