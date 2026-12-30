@@ -2,7 +2,7 @@
 
 # Hormar Game: Game Mechanics
 
-![Version](https://img.shields.io/badge/Version-1.3-ff7aa2?style=for-the-badge&labelColor=24292f)
+![Version](https://img.shields.io/badge/Version-1.4-ff7aa2?style=for-the-badge&labelColor=24292f)
 ![Type](https://img.shields.io/badge/Guide-Player_Handbook-38bdf8?style=for-the-badge&labelColor=24292f)
 
 **Everything you need to know about how the game works**

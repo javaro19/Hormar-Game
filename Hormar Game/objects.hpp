@@ -183,7 +183,7 @@ private:
 	std::array<std::string_view, 2> NAME_{ "Hormar Game", "Hormar - Game" };
 	std::string_view AUTHOR_{ "Mela" };
 	std::string_view STUDIO_{ "Mela S.A." };
-	std::string_view VERSION_{ "1.3" };
+	std::string_view VERSION_{ "1.4" };
 	std::uint32_t chapter_{ 1 };
 };
 
