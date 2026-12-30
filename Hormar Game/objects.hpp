@@ -196,7 +196,7 @@ public:
 	[[nodiscard]] std::string_view get_enemy_idx(std::size_t idx) const noexcept { return ENEMIES_LIST_[idx]; }
 	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
 
-	void set_max_hp() noexcept { hp_ = 100; }
+	void set_max_hp() noexcept { hp_ = max_hp_; }
 
 	void add_hit_power(std::uint32_t power) noexcept { hit_power_base_ += power; }
 
@@ -208,10 +208,29 @@ public:
 	}
 private:
 	std::uint32_t hp_{ 100 };
+	std::uint32_t max_hp_{ 100 };
 	std::uint32_t hit_power_base_{ 5 };
 	std::array<std::string_view, 10> ENEMIES_LIST_{ "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Ozhi", "Szkielet", "Szerp" };
 	[[maybe_unused]] std::array<std::string_view, 5> HEROES_LIST_{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
 };
+
+// ======================================== WIP ========================================
+
+class Kribbler {
+public:
+	Kribbler() = default;
+
+	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
+	[[nodiscard]] std::uint32_t get_rage() const noexcept { return rage_; }
+
+	void set_max_hp() noexcept { hp_ = max_hp_; }
+private:
+	std::uint32_t hp_{ 1000 };
+	std::uint32_t max_hp_{ 1000 };
+	std::uint32_t rage_{ 100 };
+};
+
+// ======================================== WIP ========================================
 
 struct BazarPrice {
 	static constexpr std::uint32_t SZTYLET{ 260 };
