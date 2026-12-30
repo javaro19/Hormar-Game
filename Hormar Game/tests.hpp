@@ -114,4 +114,42 @@ inline void run_all_tests() {
 		p.set_gender(Gender::MALE);
 		assert(p.get_gender() != Gender::NONE);
 	}
+
+	{
+		Enemy e{};
+		assert(e.get_max_hp() == 100);
+	}
+
+	{
+		Enemy e{};
+		assert(e.get_hp() == e.get_max_hp());
+	}
+
+	{
+		Enemy e{};
+		assert(e.take_damage(99));
+		assert(e.get_hp() == 1);
+		e.set_max_hp();
+		assert(e.get_hp() == e.get_max_hp());
+	}
+
+	{
+		Kribbler k{};
+		assert(k.get_max_hp() == 1000);
+		assert(k.get_hp() == k.get_max_hp());
+	}
+
+	{
+		Kribbler k{};
+		k.set_hp(1919);
+		assert(k.get_hp() == k.get_max_hp());
+	}
+
+	{
+		Kribbler k{};
+		k.set_hp(900);
+		assert(k.get_hp() == 900);
+		k.set_max_hp();
+		assert(k.get_hp() == k.get_max_hp());
+	}
 }
