@@ -195,6 +195,7 @@ public:
 	[[nodiscard]] const std::array<std::string_view, 10>& get_enemies_list() const noexcept { return ENEMIES_LIST_; }
 	[[nodiscard]] std::string_view get_enemy_idx(std::size_t idx) const noexcept { return ENEMIES_LIST_[idx]; }
 	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
+	[[nodiscard]] std::uint32_t get_max_hp() const noexcept { return max_hp_; }
 
 	void set_max_hp() noexcept { hp_ = max_hp_; }
 
