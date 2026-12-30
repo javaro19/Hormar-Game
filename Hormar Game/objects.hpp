@@ -222,9 +222,11 @@ public:
 	Kribbler() = default;
 
 	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
+	[[nodiscard]] std::uint32_t get_max_hp() const noexcept { return max_hp_; }
 	[[nodiscard]] std::uint32_t get_rage() const noexcept { return rage_; }
 
 	void set_max_hp() noexcept { hp_ = max_hp_; }
+	void set_hp(std::uint32_t hp) noexcept { hp_ = std::min(hp, max_hp_); }
 private:
 	std::uint32_t hp_{ 1000 };
 	std::uint32_t max_hp_{ 1000 };
