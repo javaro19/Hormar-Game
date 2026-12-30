@@ -207,7 +207,7 @@ void dev_info(Player& player, Game& game) {
 		player.get_hp(), player.get_honor(), player.get_health_potions(), player.get_lottery_tickets(),
 		player.get_hit_power(), player.get_power_score(), player.get_matches(), player.get_wins(),
 		player.get_escapes(), player.get_heals(),
-		(player.get_gender() == Gender::FEMALE) ? "Woman" : ((player.get_gender() == Gender::MALE ? "Man" : "None")),
+		(player.get_gender() == Gender::FEMALE) ? "Woman" : (player.get_gender() == Gender::MALE ? "Man" : "None"),
 		game.get_chapter()
 	);
 
