@@ -152,4 +152,32 @@ inline void run_all_tests() {
 		k.set_max_hp();
 		assert(k.get_hp() == k.get_max_hp());
 	}
+
+	{
+		Kribbler k{};
+		assert(k.get_rage() == 100);
+		assert(k.get_min_rage() == 100);
+		assert(k.get_rage() == k.get_min_rage());
+	}
+
+	{
+		Kribbler k{};
+		k.set_rage(444);
+		assert(k.get_rage() == 444);
+	}
+
+	{
+		Kribbler k{};
+		assert(k.get_rage() == k.get_min_rage());
+		k.set_rage(69);
+		assert(k.get_rage() == k.get_min_rage());
+	}
+
+	{
+		Kribbler k{};
+		k.set_rage(2026);
+		assert(k.get_rage() == 2026);
+		k.reset_rage();
+		assert(k.get_rage() == k.get_min_rage());
+	}
 }
