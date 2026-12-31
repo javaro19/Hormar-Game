@@ -104,25 +104,15 @@ public:
 	}
 
 	void add_lvl(std::uint32_t value = 1) noexcept { lvl_ += value; }
-
 	void add_lottery_tickets(std::uint32_t tickets) noexcept { lottery_tickets_ += tickets; }
-
 	void spend_lottery_tickets(std::uint32_t tickets = 1) noexcept { lottery_tickets_ -= tickets; }
-
 	void add_hit_power(std::uint32_t power) noexcept { hit_power_ += power; }
-
 	void add_match(std::uint32_t matches = 1) noexcept { matches_ += matches; }
-
 	void add_win(std::uint32_t wins = 1) noexcept { wins_ += wins; }
-
 	void add_escape(std::uint32_t escapes = 1) noexcept { escapes_ += escapes; }
-
 	void add_heal(std::uint32_t heals = 1) noexcept { heals_ += heals; }
-
 	void add_health_potions(std::uint32_t potions = 1) noexcept { health_potions_ += potions; }
-
 	void add_honor(std::uint32_t points) noexcept { honor_ += points; }
-
 	void spend_honor(std::uint32_t points) noexcept { honor_ -= std::min(honor_, points); }
 
 	[[nodiscard]] bool add_item(std::size_t idx, std::uint32_t item_id) noexcept {
@@ -224,13 +214,18 @@ public:
 	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
 	[[nodiscard]] std::uint32_t get_max_hp() const noexcept { return max_hp_; }
 	[[nodiscard]] std::uint32_t get_rage() const noexcept { return rage_; }
+	[[nodiscard]] std::uint32_t get_min_rage() const noexcept { return min_rage_; }
 
 	void set_max_hp() noexcept { hp_ = max_hp_; }
 	void set_hp(std::uint32_t hp) noexcept { hp_ = std::min(hp, max_hp_); }
+	void set_rage(std::uint32_t rage) noexcept { rage_ = std::max(rage, min_rage_); }
+
+	void reset_rage() noexcept { rage_ = min_rage_; }
 private:
 	std::uint32_t hp_{ 1000 };
 	std::uint32_t max_hp_{ 1000 };
 	std::uint32_t rage_{ 100 };
+	std::uint32_t min_rage_{ 100 };
 };
 
 // ======================================== WIP ========================================
