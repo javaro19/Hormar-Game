@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Amelia Misiek (Mela)
+// Copyright (C) 2026-2027 Amelia Misiek (Mela)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "gameplay.hpp"
@@ -185,6 +185,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
                 std::print(" Graczowi zostało {} hp!\n", player.get_hp());
             }
         }
+
         print_divider(1, 0, 40);
 
         wait_s(2);
