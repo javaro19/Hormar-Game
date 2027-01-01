@@ -1,0 +1,15 @@
+.git/
+.env
+.env.*
+x64/
+.vs/
+Debug/
+Release/
+*.obj
+*.o
+*.exe
+*.out
+*.user
+*.suo
+*.dat
+workshop.txt
