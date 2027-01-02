@@ -1,12 +1,13 @@
-// Copyright (C) 2026 Amelia Misiek (Mela)
+// Copyright (C) 2026-2027 Amelia Misiek (Mela)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
 
-#include "objects.hpp"
-
 #include <cstdint>
 #include <string>
+
+class Player;
+class Game;
 
 void console_clear();
 void wait_ms(std::uint32_t ms);
