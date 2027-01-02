@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Amelia Misiek (Mela)
+// Copyright (C) 2026-2027 Amelia Misiek (Mela)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -35,13 +35,13 @@ inline void run_all_tests() {
 		Player p{};
 		p.spend_honor(std::numeric_limits<std::uint32_t>::max());
 		assert(p.get_honor() == 0);
-		honor_add_system(p);
+		honor_add_system(p, false);
 		assert(p.get_honor() > 0);
 	}
 
 	{
 		Player p{};
-		honor_add_system(p);
+		honor_add_system(p, false);
 		assert(p.get_honor() >= 105 && p.get_honor() <= 110);
 	}
 
@@ -129,7 +129,7 @@ inline void run_all_tests() {
 		Enemy e{};
 		assert(e.take_damage(99));
 		assert(e.get_hp() == 1);
-		e.set_max_hp();
+		e.reset_hp();
 		assert(e.get_hp() == e.get_max_hp());
 	}
 
@@ -179,5 +179,31 @@ inline void run_all_tests() {
 		assert(k.get_rage() == 2026);
 		k.reset_rage();
 		assert(k.get_rage() == k.get_min_rage());
+	}
+
+	{
+		Enemy e{};
+		assert(e.get_heroes_hit_power_base() == 20);
+	}
+
+	{
+		Enemy e{};
+		assert(e.get_heroes_list().size() == 5);
+	}
+
+	{
+		Player p{};
+		p.set_honor(0);
+		assert(p.get_honor() == 0);
+		honor_add_system(p, false);
+		assert(p.get_honor() >= 5 && p.get_honor() <= 10);
+	}
+
+	{
+		Player p{};
+		p.set_honor(0);
+		assert(p.get_honor() == 0);
+		honor_add_system(p, true);
+		assert(p.get_honor() >= 15 && p.get_honor() <= 30);
 	}
 }
