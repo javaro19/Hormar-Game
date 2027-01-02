@@ -42,7 +42,8 @@ void lvl_system(Player& player, Game& game, Enemy& enemy) {
     if (player.spend_exp(3500)) {
         player.add_lvl(1);
         player.add_hit_power(5);
-        enemy.add_hit_power(10);
+        enemy.add_hit_power_base(10);
+        enemy.add_heroes_hit_power_base(10);
         player.add_mora(1500);
 
         if (player.get_lvl() == 5) {
@@ -103,7 +104,7 @@ void honor_spend_system(Player& player, std::uint32_t enemy_hit_power) {
     player.spend_honor(penalty);
 }
 
-void honor_add_system(Player& player) {
+void honor_add_system(Player& player, bool is_hero) {
     std::uint32_t points{ static_cast<std::uint32_t>(irandom(5, 10)) };
     const std::uint32_t lvl{ player.get_lvl() };
 
@@ -117,31 +118,42 @@ void honor_add_system(Player& player) {
         points += static_cast<std::uint32_t>(irandom(8, 12));
     }
 
+    if (is_hero) { points += static_cast<std::uint32_t>(irandom(10, 20)); }
+
     player.add_honor(points);
 }
 
 void combat_system(Player& player, Game& game, Enemy& enemy) {
     constexpr std::array<char, 2> COMBAT_BUTTON{ 'X', 'x' };
     constexpr std::array<char, 2> ESCAPE_BUTTON{ 'E', 'e' };
-    std::size_t enemy_idx{ static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>((enemy.get_enemies_list().size() - 1)))) };
-    std::uint32_t enemy_hit_power{ enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10)) };
-    if (player.has_low_honor()) { enemy_hit_power += static_cast<std::uint32_t>(irandom(1, 3)); }
+    std::size_t enemy_idx{};
+    std::uint32_t enemy_hit_power{};
+    bool is_hero{ enemy.is_hero() };
+    if (!is_hero) {
+        enemy_idx = static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>(enemy.get_enemies_list().size() - 1)));
+        enemy_hit_power = enemy.get_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10));
+        if (player.has_low_honor()) { enemy_hit_power += static_cast<std::uint32_t>(irandom(1, 3)); }
+    } else {
+        enemy_idx = static_cast<std::size_t>(irandom(0, static_cast<std::int32_t>(enemy.get_heroes_list().size() - 1)));
+        enemy_hit_power = enemy.get_heroes_hit_power_base() + static_cast<std::uint32_t>(irandom(1, 10));
+        if (player.has_low_honor()) { enemy_hit_power += static_cast<std::uint32_t>(irandom(1, 6)); }
+    }
 
     while (true) {
         char player_choice{};
 
-        print_combat_intro(player, enemy, enemy_idx, enemy_hit_power);
+        print_combat_intro(player, enemy, enemy_idx, enemy_hit_power, is_hero);
 
         show_console_cursor();
         if (std::cin >> player_choice) {
             if (player_choice == COMBAT_BUTTON[0] || player_choice == COMBAT_BUTTON[1]) {
                 player.add_match();
-                enemy.set_max_hp();
+                enemy.reset_hp();
                 console_clear();
                 break;
             } else if (player_choice == ESCAPE_BUTTON[0] || player_choice == ESCAPE_BUTTON[1]) {
                 player.add_escape();
-                honor_spend_system(player, enemy_hit_power);
+                if(!is_hero) { honor_spend_system(player, enemy_hit_power); }
                 clear_all();
                 return;
             }
@@ -199,12 +211,12 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         std::print("              ZWYCIĘSTWO");
         print_divider(1, 2, 40, '=');
         std::print(" Zwycięsko z walki wyszedł Gracz!\n\n");
-        mora_random_add_system(500, 2000, player);
+        is_hero ? mora_random_add_system(1000, 3500, player) : mora_random_add_system(500, 2000, player);
         std::print("\n");
-        exp_random_add_system(1000, 3000, player);
+        is_hero ? exp_random_add_system(2000, 4000, player) : exp_random_add_system(1000, 3000, player);
         std::print("\n");
         loot_system(player);
-        honor_add_system(player);
+        honor_add_system(player, is_hero);
         print_divider(1, 2, 40);
         player.add_win();
     } else {
@@ -212,7 +224,7 @@ void combat_system(Player& player, Game& game, Enemy& enemy) {
         std::print("                PORAŻKA");
         print_divider(1, 2, 40, '=');
         std::print(" Zwycięsko z walki wyszedł Przeciwnik!");
-        print_divider(3, 2, 40);
+        print_divider(2, 2, 40);
         print_continue_prompt();
 
         input_clear();
