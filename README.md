@@ -2,11 +2,14 @@
 
 # Hormar Game
 
-![Version](https://img.shields.io/badge/Version-1.4-ff7aa2?style=for-the-badge&labelColor=24292f)
-![Status](https://img.shields.io/badge/Status-Early_Access-f59e0b?style=for-the-badge&labelColor=24292f)
-![C++](https://img.shields.io/badge/C++-23-38bdf8?style=for-the-badge&labelColor=24292f&logo=c%2B%2B)
-![Platform](https://img.shields.io/badge/Platform-Console-a78bfa?style=for-the-badge&labelColor=24292f)
-![License](https://img.shields.io/badge/License-GPLv3-34d399?style=for-the-badge&labelColor=24292f)
+![Version](https://img.shields.io/badge/Version-1.4-FF2D78?style=for-the-badge&labelColor=24292f)
+![Status](https://img.shields.io/badge/Status-Early_Access-FF9F00?style=for-the-badge&labelColor=24292f)
+![C++](https://img.shields.io/badge/C++-23-0059B3?style=for-the-badge&labelColor=24292f&logo=c%2B%2B&logoColor=white)
+
+![Platform](https://img.shields.io/badge/Platform-Console-9D4DFF?style=for-the-badge&labelColor=24292f)
+![Docker](https://img.shields.io/badge/Docker-Supported-007BFF?style=for-the-badge&labelColor=24292f&logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-GPLv3-FF3B30?style=for-the-badge&labelColor=24292f)
+![Code Size](https://img.shields.io/github/languages/code-size/javaro19/Hormar-Game?style=for-the-badge&labelColor=24292f&color=FF3DCB)
 
 **Console RPG written in modern C++23**
 
@@ -103,6 +106,28 @@ Open `Hormar Game.sln` in Visual Studio and build the project (`Ctrl+Shift+B`).
 
 ---
 
+## Docker
+
+You can also build and run the game in a container, without installing a compiler on your machine.
+
+```bash
+docker build -t hormar:latest .
+docker run -it --rm hormar:latest
+```
+
+> **Note:** The `-it` flags are required. The game reads input from the console, so it needs an interactive terminal.
+
+### How the image is built
+
+The `Dockerfile` uses a multi-stage build:
+
+| Stage | Base image | Purpose |
+| :--- | :--- | :--- |
+| **builder** | `gcc:14` | Compiles the game in release mode (`make release`) |
+| **runtime** | `debian:trixie-slim` | Contains only the compiled `HormarGame` binary, which keeps the image small |
+
+---
+
 ## Accounts
 
 The game stores player nicknames and unique session UIDs in the `registry.dat` file, one entry per line in the format:
@@ -127,6 +152,6 @@ melcia : 010101
 
 <div align="center">
 
-&copy; 2026 Amelia Misiek
+&copy; 2026-2027 Amelia Misiek
 
 </div>
