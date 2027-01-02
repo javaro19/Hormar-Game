@@ -1,7 +1,9 @@
-// Copyright (C) 2026 Amelia Misiek (Mela)
+// Copyright (C) 2026-2027 Amelia Misiek (Mela)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
+
+#include "utils.hpp"
 
 #include <string>
 #include <string_view>
@@ -183,13 +185,18 @@ public:
 
 	[[nodiscard]] std::uint32_t get_hit_power_base() const noexcept { return hit_power_base_; }
 	[[nodiscard]] const std::array<std::string_view, 10>& get_enemies_list() const noexcept { return ENEMIES_LIST_; }
+	[[nodiscard]] const std::array<std::string_view, 5>& get_heroes_list() const noexcept { return HEROES_LIST_; }
 	[[nodiscard]] std::string_view get_enemy_idx(std::size_t idx) const noexcept { return ENEMIES_LIST_[idx]; }
+	[[nodiscard]] std::string_view get_heroes_idx(std::size_t idx) const noexcept { return HEROES_LIST_[idx]; }
 	[[nodiscard]] std::uint32_t get_hp() const noexcept { return hp_; }
 	[[nodiscard]] std::uint32_t get_max_hp() const noexcept { return max_hp_; }
+	[[nodiscard]] std::uint32_t get_heroes_hit_power_base() const noexcept { return heroes_hit_power_base_; }
 
-	void set_max_hp() noexcept { hp_ = max_hp_; }
+	void reset_hp() noexcept { hp_ = max_hp_; }
 
-	void add_hit_power(std::uint32_t power) noexcept { hit_power_base_ += power; }
+	void add_hit_power_base(std::uint32_t power) noexcept { hit_power_base_ += power; }
+
+	void add_heroes_hit_power_base(std::uint32_t power) noexcept { heroes_hit_power_base_ += power; }
 
 	[[nodiscard]] bool is_alive() const noexcept { return hp_ > 0; }
 
@@ -197,12 +204,20 @@ public:
 		hp_ -= std::min(hp_, damage);
 		return is_alive();
 	}
+
+	[[nodiscard]] bool is_hero() const noexcept {
+		std::uint32_t random_number{ static_cast<std::uint32_t>(irandom(1, 25)) };
+		if (random_number == 1) { return true; }
+
+		return false;
+	}
 private:
 	std::uint32_t hp_{ 100 };
 	std::uint32_t max_hp_{ 100 };
 	std::uint32_t hit_power_base_{ 5 };
+	std::uint32_t heroes_hit_power_base_{ 20 };
 	std::array<std::string_view, 10> ENEMIES_LIST_{ "Ghul", "Mulus", "Tirgios", "Cerber", "Maddok", "Barbatos", "Naheila", "Ozhi", "Szkielet", "Szerp" };
-	[[maybe_unused]] std::array<std::string_view, 5> HEROES_LIST_{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
+	std::array<std::string_view, 5> HEROES_LIST_{ "Lunar Ecalim", "Prime Domine", "Javar", "Yuki", "Edar" };
 };
 
 // ======================================== WIP ========================================
