@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Amelia Misiek (Mela)
+// Copyright (C) 2026-2027 Amelia Misiek (Mela)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "screen.hpp"
@@ -349,16 +349,19 @@ void bazar_menu(Player& player) {
 	}
 }
 
-void print_combat_intro(Player& player, Enemy& enemy, std::size_t enemy_idx, std::uint32_t enemy_hit_power) {
+void print_combat_intro(Player& player, Enemy& enemy, std::size_t enemy_idx, std::uint32_t enemy_hit_power, bool is_hero) {
+	const std::string_view prefix{ is_hero ? "[ HEROS ] " : "" };
+	const std::string_view name{ is_hero ? enemy.get_heroes_idx(enemy_idx) : enemy.get_enemy_idx(enemy_idx) };
 	print_divider(0, 1, 40, '=');
 	std::print("                 WALKA");
 	print_divider(1, 2, 40, '=');
-	std::print(" Przeciwnik: {}\n"
+	std::print(" Przeciwnik: {}{}\n"
 		" Twoje obrażenia: {} pkt.\n"
 		" Obrażenia wroga: {} pkt.\n\n"
 		"   [ X ] Rozpocznij walkę\n"
 		"   [ E ] Ucieknij z pola walki",
-		enemy.get_enemy_idx(enemy_idx),
+		prefix,
+		name,
 		player.get_hit_power(),
 		enemy_hit_power);
 	print_divider(2, 1, 40);
